@@ -1,0 +1,47 @@
+package odmkit.app;
+
+import java.util.concurrent.Callable;
+import odmkit.app.logging.StdoutGuard;
+import odmkit.app.mcp.McpMain;
+import picocli.CommandLine;
+import picocli.CommandLine.Command;
+
+/** The odmkit command line. Rule work happens through the MCP server; the commands here start it and support it. */
+@Command(
+    name = "odmkit",
+    mixinStandardHelpOptions = true,
+    versionProvider = Main.VersionProvider.class,
+    description = "Assistant tooling for IBM ODM rule projects.",
+    subcommands = {Main.Mcp.class})
+public final class Main implements Callable<Integer> {
+
+  public static void main(String[] args) {
+    // Nothing but the MCP protocol may reach stdout; claim it before anything else runs.
+    StdoutGuard.install();
+    int code = new CommandLine(new Main()).setOut(StdoutGuard.console()).execute(args);
+    System.exit(code);
+  }
+
+  @Override
+  public Integer call() {
+    new CommandLine(this).usage(StdoutGuard.console());
+    return 0;
+  }
+
+  /** Starts the MCP server over stdio. Assistants run this; it isn't meant to be run by hand. */
+  @Command(name = "mcp", description = "Run the MCP server over stdio (started by your assistant).")
+  static final class Mcp implements Callable<Integer> {
+    @Override
+    public Integer call() throws Exception {
+      McpMain.serve(System.in, StdoutGuard.protocolOut());
+      return 0;
+    }
+  }
+
+  static final class VersionProvider implements CommandLine.IVersionProvider {
+    @Override
+    public String[] getVersion() {
+      return new String[] {"odmkit " + Version.get()};
+    }
+  }
+}

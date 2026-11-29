@@ -5,3 +5,4 @@ rulebase-report.html
 *.sqlite
 *.sqlite-wal
 *.sqlite-shm
+target
