@@ -1,7 +1,5 @@
-node_modules
 *.log
 .DS_Store
-rulebase-report.html
 *.sqlite
 *.sqlite-wal
 *.sqlite-shm

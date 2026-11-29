@@ -67,6 +67,21 @@ class GoldenTest {
     return node;
   }
 
+  /** The Java writer reproduces every golden file; with -Dodmkit.golden.record=true it re-records them. */
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("cases")
+  void writerReproducesGolden(String golden, String folder) throws Exception {
+    Path file = ROOT.resolve("golden").resolve(golden);
+    JsonNode doc = GoldenWriter.document(ROOT.resolve(folder), ROOT.resolve("fixtures"));
+    if (Boolean.getBoolean("odmkit.golden.record")) {
+      GoldenWriter.write(file, doc);
+      return;
+    }
+    List<String> diffs = new ArrayList<>();
+    diff("", ModelExporter.canonical(ModelExporter.JSON.readTree(Files.readString(file))), doc, diffs);
+    assertTrue(diffs.isEmpty(), diffs.size() + " differences:\n" + String.join("\n", diffs.subList(0, Math.min(20, diffs.size()))));
+  }
+
   static void diff(String path, JsonNode a, JsonNode b, List<String> out) {
     if (a.equals(b)) return;
     if (a.isNumber() && b.isNumber() && a.asDouble() == b.asDouble()) return;

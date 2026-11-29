@@ -54,7 +54,7 @@ public final class Indexer {
   }
 
   public static Glossary loadGlossary(Path root, String configured) {
-    Path file = root.resolve(configured != null ? configured : "rulebase.glossary.yaml").normalize();
+    Path file = root.resolve(configured != null ? configured : ".odmkit/glossary.yaml").normalize();
     if (!Files.exists(file)) return new Glossary(new ArrayList<>(), null, "", new ArrayList<>());
     String text;
     try {

@@ -284,6 +284,21 @@ public final class Tools {
   }
 
   static McpSchema.CallToolResult call(String name, BiFunction<Object, Map<String, Object>, ObjectNode> run, Map<String, Object> args) {
+    long start = System.nanoTime();
+    McpSchema.CallToolResult result = answer(name, run, args);
+    Object ds = args.get("decision_service");
+    String outcome = Boolean.TRUE.equals(result.isError()) ? "error " + errorCodeOf(result) : "ok";
+    odmkit.app.logging.FileLog.event("tool", name + " ds=" + (ds == null ? "-" : ds) + " ms=" + (System.nanoTime() - start) / 1_000_000 + " " + outcome);
+    return result;
+  }
+
+  @SuppressWarnings("unchecked")
+  private static String errorCodeOf(McpSchema.CallToolResult result) {
+    if (result.structuredContent() instanceof Map<?, ?> m && m.get("error") instanceof Map<?, ?> e) return String.valueOf(e.get("code"));
+    return "?";
+  }
+
+  private static McpSchema.CallToolResult answer(String name, BiFunction<Object, Map<String, Object>, ObjectNode> run, Map<String, Object> args) {
     try {
       ObjectNode answer = run.apply(null, args);
       if (answer.has("error") && answer.get("error").isString()) return error(errorCode(answer.get("error").asString()), answer);

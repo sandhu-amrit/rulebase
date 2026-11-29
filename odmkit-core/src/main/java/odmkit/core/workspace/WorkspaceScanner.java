@@ -72,14 +72,14 @@ public final class WorkspaceScanner {
   record Loaded(WorkspaceConfig config, String hash, List<Warning> warnings) {}
 
   static Loaded loadConfig(Path root) {
-    Path file = root.resolve("rulebase.yaml");
+    Path file = root.resolve(".odmkit").resolve("config.yaml");
     if (!Files.exists(file)) return new Loaded(new WorkspaceConfig(), "", new ArrayList<>());
     String text;
     try {
       text = Files.readString(file, StandardCharsets.UTF_8);
     } catch (IOException e) {
       List<Warning> w = new ArrayList<>();
-      w.add(Warning.error("rulebase.yaml", "cannot read: " + e.getMessage()));
+      w.add(Warning.error(".odmkit/config.yaml", "cannot read: " + e.getMessage()));
       return new Loaded(new WorkspaceConfig(), "", w);
     }
     try {
@@ -90,7 +90,7 @@ public final class WorkspaceScanner {
       return new Loaded(config == null ? new WorkspaceConfig() : config, sha(text), new ArrayList<>());
     } catch (RuntimeException e) {
       List<Warning> w = new ArrayList<>();
-      w.add(Warning.error("rulebase.yaml", "not valid YAML: " + e.getMessage()));
+      w.add(Warning.error(".odmkit/config.yaml", "not valid YAML: " + e.getMessage()));
       return new Loaded(new WorkspaceConfig(), sha(text), w);
     }
   }
@@ -329,7 +329,7 @@ public final class WorkspaceScanner {
     Path root = rootInput.toAbsolutePath().normalize();
     if (!Files.isDirectory(root)) throw new ScanException("Workspace folder not found: " + root);
     String chosenFolder = null;
-    if (Files.exists(root.resolve(".ruleproject")) && !Files.exists(root.resolve("rulebase.yaml"))) {
+    if (Files.exists(root.resolve(".ruleproject")) && !Files.exists(root.resolve(".odmkit").resolve("config.yaml"))) {
       chosenFolder = root.getFileName().toString();
       root = root.getParent();
     }
@@ -380,7 +380,7 @@ public final class WorkspaceScanner {
       service = byName.get(config.decisionService);
       if (service == null)
         throw new ScanException(
-            "rulebase.yaml names decision service '"
+            ".odmkit/config.yaml names decision service '"
                 + config.decisionService
                 + "', which is not in the workspace");
     } else if (services.size() == 1) {
@@ -393,7 +393,7 @@ public final class WorkspaceScanner {
               + String.join(", ", services.stream().map(p -> p.name).toList())
               + ". Point odmkit at one of their folders (e.g. "
               + root.resolve(services.get(0).folder)
-              + "), or set 'decisionService:' in rulebase.yaml.");
+              + "), or set 'decisionService:' in .odmkit/config.yaml.");
     } else {
       Set<String> referenced = new java.util.HashSet<>();
       for (ProjectInfo p : all) referenced.addAll(p.references);
@@ -410,7 +410,7 @@ public final class WorkspaceScanner {
                 + tops.size()
                 + " projects are not referenced by any other ("
                 + String.join(", ", tops.stream().map(p -> p.name).toList())
-                + "). Point odmkit at the main project's folder, or set 'decisionService:' in rulebase.yaml.");
+                + "). Point odmkit at the main project's folder, or set 'decisionService:' in .odmkit/config.yaml.");
       }
     }
 
@@ -420,13 +420,13 @@ public final class WorkspaceScanner {
       for (String name : config.include) {
         ProjectInfo project = byName.get(name);
         if (project != null) visit(project, byName, included);
-        else warnings.add(Warning.error("rulebase.yaml", "include names unknown project '" + name + "'"));
+        else warnings.add(Warning.error(".odmkit/config.yaml", "include names unknown project '" + name + "'"));
       }
     }
     if (config.exclude != null) {
       for (String name : config.exclude) {
         if (name.equals(service.name)) {
-          warnings.add(Warning.error("rulebase.yaml", "the decision service itself cannot be excluded"));
+          warnings.add(Warning.error(".odmkit/config.yaml", "the decision service itself cannot be excluded"));
           continue;
         }
         included.remove(name);

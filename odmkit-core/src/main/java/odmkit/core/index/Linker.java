@@ -577,7 +577,7 @@ public final class Linker {
         boolean found = matcher.match(tokens, env).stream().anyMatch(m -> m.from == 0 && m.to == tokens.size());
         if (!found)
           warnings.add(
-              Warning.error("rulebase.glossary.yaml", "'" + entry.phrase + "' means '" + target + "', which is not a vocabulary term"));
+              Warning.error(".odmkit/glossary.yaml", "'" + entry.phrase + "' means '" + target + "', which is not a vocabulary term"));
       }
     }
     return new Linked(
@@ -717,7 +717,7 @@ public final class Linker {
       if (!vocs.isEmpty() && vocs.stream().noneMatch(v -> localeMatches(v.locale(), input.locale())))
         warnings.add(
             Warning.error(
-                "rulebase.yaml",
+                ".odmkit/config.yaml",
                 "locale '" + input.locale() + "' has no vocabulary file (found: " + (available.isEmpty() ? "none" : String.join(", ", available)) + ")"));
       return input.locale();
     }
@@ -731,15 +731,15 @@ public final class Linker {
       if (available.size() > 1)
         warnings.add(
             Warning.info(
-                "rulebase.yaml",
+                ".odmkit/config.yaml",
                 "vocabulary has locales " + String.join(", ", available) + "; using " + ruleLocale + ", the locale most rules use"));
       return ruleLocale;
     }
     if (available.size() > 1)
       warnings.add(
           Warning.error(
-              "rulebase.yaml",
-              "vocabulary has locales " + String.join(", ", available) + " and none matches the rules; set 'locale:' in rulebase.yaml"));
+              ".odmkit/config.yaml",
+              "vocabulary has locales " + String.join(", ", available) + " and none matches the rules; set 'locale:' in .odmkit/config.yaml"));
     return available.isEmpty() ? null : available.get(0);
   }
 

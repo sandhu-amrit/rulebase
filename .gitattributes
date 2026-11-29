@@ -1,9 +1,7 @@
 # Fixtures are byte-exact: line endings and encodings are part of what is tested.
 fixtures/** -text
-# Compiled output: committed so `npm install -g github:...` needs no build step. The gate checks it matches src/.
-dist/** linguist-generated=true -diff
 # Skills ship byte-identical on every platform (frontmatter parsers expect LF).
-skills/** text eol=lf
+assistant/** text eol=lf
 # Windows scripts keep CRLF; the Unix wrapper keeps LF.
 *.cmd text eol=crlf
 mvnw text eol=lf

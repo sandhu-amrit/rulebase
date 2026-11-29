@@ -2,7 +2,7 @@ package odmkit.core.workspace;
 
 import java.util.List;
 
-/** The optional {@code rulebase.yaml} at a workspace root. */
+/** The optional {@code .odmkit/config.yaml} of a workspace: settings that override the defaults for it. */
 public final class WorkspaceConfig {
   public String decisionService;
   public List<String> include;

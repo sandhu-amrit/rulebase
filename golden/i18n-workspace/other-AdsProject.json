@@ -1,168 +1,141 @@
 {
- "answers": {
-  "findChangeCandidates": {
-   "": {
-    "add": [],
-    "modify": [],
-    "requested": [],
-    "vocabularyGaps": []
-   },
-   "something that is not there": {
-    "add": [],
-    "modify": [],
-    "requested": [],
-    "vocabularyGaps": [
-     {
-      "closest": [],
-      "meaning": "not in the vocabulary: a BOM change is needed before a rule can use it",
-      "term": "something that is not there"
-     }
-    ]
-   }
-  },
-  "findTerms": {
-   "debt ratio": {
-    "glossary": [],
-    "note": "No term matched. Try other words, or browse with list_terms: if a term is not listed there, it is not in the vocabulary.",
-    "query": "debt ratio",
-    "terms": []
-   },
-   "zzz unknown words": {
-    "glossary": [],
-    "note": "No term matched. Try other words, or browse with list_terms: if a term is not listed there, it is not in the vocabulary.",
-    "query": "zzz unknown words",
-    "terms": []
-   }
-  },
-  "getArtifact": {},
-  "listTerms": {
-   "": {
-    "classes": [],
-    "hint": "Call list_terms with class=<fqn> to see its members and phrases.",
-    "offset": 0,
-    "total": 0
-   }
-  },
-  "searchRules": {
-   "eligibility check": [],
-   "minimum": []
-  },
-  "validatePhrases": {
-   "the colour of the moon is blue": {
-    "ok": false,
-    "results": [
-     {
-      "note": "No vocabulary term found in this phrase.",
-      "ok": false,
-      "phrase": "the colour of the moon is blue",
-      "suggestions": {},
-      "terms": [],
-      "unknownWords": [
-       "colour",
-       "moon",
-       "blue"
-      ]
-     }
-    ]
-   }
-  }
- },
- "decisionService": "AdsProject",
- "derived": {
-  "decisionServices": {
-   "counts": {
-    "classes": 0,
-    "glossaryEntries": 0,
-    "members": 0,
-    "phrases": 0,
-    "rulesetParameters": 0,
-    "virtualMembers": 0
-   },
-   "decisionService": "AdsProject",
-   "notIndexed": {
-    ".dmo": 1
-   },
-   "projects": [
-    {
-     "decisionService": true,
-     "folder": "AdsProject",
-     "name": "AdsProject",
-     "references": []
+  "answers" : {
+    "findChangeCandidates" : {
+      "" : {
+        "add" : [ ],
+        "modify" : [ ],
+        "requested" : [ ],
+        "vocabularyGaps" : [ ]
+      },
+      "something that is not there" : {
+        "add" : [ ],
+        "modify" : [ ],
+        "requested" : [ ],
+        "vocabularyGaps" : [ {
+          "closest" : [ ],
+          "meaning" : "not in the vocabulary: a BOM change is needed before a rule can use it",
+          "term" : "something that is not there"
+        } ]
+      }
+    },
+    "findTerms" : {
+      "debt ratio" : {
+        "glossary" : [ ],
+        "note" : "No term matched. Try other words, or browse with list_terms: if a term is not listed there, it is not in the vocabulary.",
+        "query" : "debt ratio",
+        "terms" : [ ]
+      },
+      "zzz unknown words" : {
+        "glossary" : [ ],
+        "note" : "No term matched. Try other words, or browse with list_terms: if a term is not listed there, it is not in the vocabulary.",
+        "query" : "zzz unknown words",
+        "terms" : [ ]
+      }
+    },
+    "getArtifact" : { },
+    "listTerms" : {
+      "" : {
+        "classes" : [ ],
+        "hint" : "Call list_terms with class=<fqn> to see its members and phrases.",
+        "offset" : 0,
+        "total" : 0
+      }
+    },
+    "searchRules" : {
+      "eligibility check" : [ ],
+      "minimum" : [ ]
+    },
+    "validatePhrases" : {
+      "the colour of the moon is blue" : {
+        "ok" : false,
+        "results" : [ {
+          "note" : "No vocabulary term found in this phrase.",
+          "ok" : false,
+          "phrase" : "the colour of the moon is blue",
+          "suggestions" : { },
+          "terms" : [ ],
+          "unknownWords" : [ "colour", "moon", "blue" ]
+        } ]
+      }
     }
-   ],
-   "warnings": {
-    "errors": [
-     "AdsProject/.ruleproject: this is an Automation Decision Services (ADS) project, not an ODM rule project: its decision models are not read",
-     "AgentProject/.ruleproject: this is a Decision Server Insights rule agent, not an ODM rule project: its event rules are not read"
-    ],
-    "infoCount": 1
-   },
-   "workspace": "<fixtures>/i18n-workspace/other"
   },
-  "impact": {},
-  "operations": {},
-  "ruleflowPaths": {},
-  "runs": {},
-  "warnings": [
-   {
-    "message": "this is an Automation Decision Services (ADS) project, not an ODM rule project: its decision models are not read",
-    "path": "AdsProject/.ruleproject",
-    "severity": "error"
-   },
-   {
-    "message": "this is a Decision Server Insights rule agent, not an ODM rule project: its event rules are not read",
-    "path": "AgentProject/.ruleproject",
-    "severity": "error"
-   },
-   {
-    "message": "file type '.dmo' is not indexed",
-    "path": "AdsProject/rules/node_1/model.dmo",
-    "severity": "info"
-   }
-  ]
- },
- "model": {
-  "artifacts": [],
-  "classes": [],
-  "edges": [],
-  "glossary": [],
-  "members": [],
-  "phrases": [],
-  "uses": {},
-  "variables": [],
-  "warnings": [
-   {
-    "message": "this is an Automation Decision Services (ADS) project, not an ODM rule project: its decision models are not read",
-    "path": "AdsProject/.ruleproject",
-    "severity": "error"
-   },
-   {
-    "message": "file type '.dmo' is not indexed",
-    "path": "AdsProject/rules/node_1/model.dmo",
-    "severity": "info"
-   },
-   {
-    "message": "this is a Decision Server Insights rule agent, not an ODM rule project: its event rules are not read",
-    "path": "AgentProject/.ruleproject",
-    "severity": "error"
-   }
-  ]
- },
- "projects": [
-  {
-   "bomFolders": [
-    "bom"
-   ],
-   "folder": "AdsProject",
-   "isDecisionService": true,
-   "name": "AdsProject",
-   "references": [],
-   "sourceFolders": [
-    "rules"
-   ]
+  "decisionService" : "AdsProject",
+  "derived" : {
+    "decisionServices" : {
+      "counts" : {
+        "classes" : 0,
+        "glossaryEntries" : 0,
+        "members" : 0,
+        "phrases" : 0,
+        "rulesetParameters" : 0,
+        "virtualMembers" : 0
+      },
+      "decisionService" : "AdsProject",
+      "notIndexed" : {
+        ".dmo" : 1
+      },
+      "projects" : [ {
+        "decisionService" : true,
+        "folder" : "AdsProject",
+        "name" : "AdsProject",
+        "references" : [ ]
+      } ],
+      "warnings" : {
+        "errors" : [ "AdsProject/.ruleproject: this is an Automation Decision Services (ADS) project, not an ODM rule project: its decision models are not read", "AgentProject/.ruleproject: this is a Decision Server Insights rule agent, not an ODM rule project: its event rules are not read" ],
+        "infoCount" : 1
+      },
+      "workspace" : "<fixtures>/i18n-workspace/other"
+    },
+    "impact" : { },
+    "operations" : { },
+    "ruleflowPaths" : { },
+    "runs" : { },
+    "warnings" : [ {
+      "message" : "this is an Automation Decision Services (ADS) project, not an ODM rule project: its decision models are not read",
+      "path" : "AdsProject/.ruleproject",
+      "severity" : "error"
+    }, {
+      "message" : "this is a Decision Server Insights rule agent, not an ODM rule project: its event rules are not read",
+      "path" : "AgentProject/.ruleproject",
+      "severity" : "error"
+    }, {
+      "message" : "file type '.dmo' is not indexed",
+      "path" : "AdsProject/rules/node_1/model.dmo",
+      "severity" : "info"
+    } ]
+  },
+  "model" : {
+    "artifacts" : [ ],
+    "classes" : [ ],
+    "edges" : [ ],
+    "glossary" : [ ],
+    "members" : [ ],
+    "phrases" : [ ],
+    "uses" : { },
+    "variables" : [ ],
+    "warnings" : [ {
+      "message" : "this is an Automation Decision Services (ADS) project, not an ODM rule project: its decision models are not read",
+      "path" : "AdsProject/.ruleproject",
+      "severity" : "error"
+    }, {
+      "message" : "file type '.dmo' is not indexed",
+      "path" : "AdsProject/rules/node_1/model.dmo",
+      "severity" : "info"
+    }, {
+      "message" : "this is a Decision Server Insights rule agent, not an ODM rule project: its event rules are not read",
+      "path" : "AgentProject/.ruleproject",
+      "severity" : "error"
+    } ]
+  },
+  "projects" : [ {
+    "bomFolders" : [ "bom" ],
+    "folder" : "AdsProject",
+    "isDecisionService" : true,
+    "name" : "AdsProject",
+    "references" : [ ],
+    "sourceFolders" : [ "rules" ]
+  } ],
+  "skipped" : {
+    ".dmo" : 1
   }
- ],
- "skipped": {
-  ".dmo": 1
- }
 }

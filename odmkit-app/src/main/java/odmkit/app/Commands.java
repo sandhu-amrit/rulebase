@@ -122,7 +122,7 @@ final class Commands {
     }
   }
 
-  @Command(name = "uninstall", description = "Disconnect assistants and remove skills, cache and workspace settings. Asks before deleting your history.")
+  @Command(name = "uninstall", description = "Disconnect assistants and remove skills, the cache and workspace ids. Asks before deleting your history.")
   static final class Uninstall implements Callable<Integer> {
     @Option(names = "--delete-history", description = "Also delete requirements, changes and personal settings, without asking.")
     boolean deleteHistory;
@@ -142,8 +142,8 @@ final class Commands {
       if (java.nio.file.Files.exists(Paths.config())) config.save(Paths.config());
       o.println("Disconnected the assistants and removed the odmkit skills.");
       deleteTree(Paths.cache());
-      for (Config.Workspace w : config.workspaces) deleteTree(Path.of(w.path).resolve(".odmkit"));
-      o.println("Removed the cache and the .odmkit folder of each workspace.");
+      for (Config.Workspace w : config.workspaces) Files.deleteIfExists(Path.of(w.path).resolve(".odmkit").resolve("id"));
+      o.println("Removed the cache and each workspace's .odmkit/id; workspace settings and glossaries are kept.");
       boolean delete = deleteHistory;
       if (!deleteHistory && !keepHistory) {
         o.print("Delete your history (requirements, changes) and personal settings in " + Paths.home() + "? [y/N] ");

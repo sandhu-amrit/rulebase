@@ -364,7 +364,7 @@ public final class Anonymizer {
         a.write(target, file.path, text, d.encoding());
         files++;
       }
-      Path config = root.resolve("rulebase.yaml");
+      Path config = root.resolve(".odmkit/config.yaml");
       if (Files.exists(config)) {
         List<String> lines = new ArrayList<>();
         for (String line : Files.readString(config, StandardCharsets.UTF_8).split("\n", -1)) {
@@ -372,7 +372,7 @@ public final class Anonymizer {
           if (colon < 0 || line.strip().startsWith("locale")) lines.add(line.startsWith("  -") || line.startsWith("-") ? a.text(line) : line);
           else lines.add(line.substring(0, colon + 1) + a.text(line.substring(colon + 1)));
         }
-        a.write(target, "rulebase.yaml", String.join("\n", lines), "utf-8");
+        a.write(target, ".odmkit/config.yaml", String.join("\n", lines), "utf-8");
         files++;
       }
       KnowledgeBase original = KnowledgeBase.of(Indexer.build(input));
@@ -396,7 +396,7 @@ public final class Anonymizer {
 
   private void write(Path target, String rel, String text, String encoding) throws IOException {
     String mappedRel;
-    if (rel.equals("rulebase.yaml") || rel.equals("rulebase.glossary.yaml")) mappedRel = rel;
+    if (rel.equals(".odmkit/config.yaml") || rel.equals(".odmkit/glossary.yaml")) mappedRel = rel;
     else {
       List<String> parts = new ArrayList<>();
       for (String segment : rel.split("/", -1))

@@ -34,6 +34,7 @@ public final class McpMain {
             .capabilities(McpSchema.ServerCapabilities.builder().tools(false).build())
             .tools(Tools.specs(registry))
             .build();
+    odmkit.app.logging.FileLog.event("start", "odmkit " + Version.get() + " serving " + registry.entries().size() + " decision service(s)");
     try {
       closed.await();
     } finally {
