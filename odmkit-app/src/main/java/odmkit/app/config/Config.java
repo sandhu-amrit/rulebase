@@ -1,0 +1,105 @@
+package odmkit.app.config;
+
+import com.fasterxml.jackson.annotation.JsonInclude;
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import tools.jackson.databind.DeserializationFeature;
+import tools.jackson.dataformat.yaml.YAMLMapper;
+
+/** Personal settings: {@code ~/odmkit/config.yaml}. Unknown fields are refused, so a typo is never ignored. */
+@JsonInclude(JsonInclude.Include.NON_NULL)
+public final class Config {
+  public static final int SCHEMA_VERSION = 1;
+
+  public int schemaVersion = SCHEMA_VERSION;
+  public List<Workspace> workspaces = new ArrayList<>();
+  public Odm odm = new Odm();
+  public List<Assistant> assistants = new ArrayList<>();
+  public Defaults defaults = new Defaults();
+
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  public static final class Workspace {
+    public String id;
+    public String path;
+    public List<String> extraProjects = new ArrayList<>();
+    public List<String> projectUuids = new ArrayList<>();
+    public Map<String, String> aliases = new LinkedHashMap<>();
+  }
+
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  public static final class Odm {
+    public String ruleDesigner;
+    public String buildCommand;
+  }
+
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  public static final class Assistant {
+    /** claude-code | copilot-vscode | generic */
+    public String name;
+    /** command | config-file */
+    public String connectedVia;
+
+    public String skillsVersion;
+  }
+
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  public static final class Defaults {
+    public String locale = "en_US";
+    public int jobWaitSeconds = 50;
+  }
+
+  static final YAMLMapper YAML =
+      YAMLMapper.builder().enable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES).build();
+
+  /** Thrown with a message that names the file and what's wrong. */
+  public static final class ConfigException extends RuntimeException {
+    private static final long serialVersionUID = 1L;
+
+    public ConfigException(String message) {
+      super(message);
+    }
+  }
+
+  public static Config load(Path file) {
+    if (!Files.exists(file)) return new Config();
+    try {
+      String text = Files.readString(file, StandardCharsets.UTF_8);
+      if (text.isBlank()) return new Config();
+      Config c = YAML.readValue(text, Config.class);
+      if (c.schemaVersion != SCHEMA_VERSION)
+        throw new ConfigException(
+            file + " has schemaVersion " + c.schemaVersion + "; this odmkit reads " + SCHEMA_VERSION + ". Run 'odmkit setup' again.");
+      return c;
+    } catch (IOException e) {
+      throw new UncheckedIOException(e);
+    } catch (ConfigException e) {
+      throw e;
+    } catch (RuntimeException e) {
+      throw new ConfigException(file + " is not valid: " + e.getMessage());
+    }
+  }
+
+  public void save(Path file) {
+    try {
+      Files.createDirectories(file.getParent());
+      Path tmp = file.resolveSibling(file.getFileName() + ".tmp");
+      Files.writeString(tmp, YAML.writeValueAsString(this), StandardCharsets.UTF_8);
+      Files.move(tmp, file, java.nio.file.StandardCopyOption.REPLACE_EXISTING, java.nio.file.StandardCopyOption.ATOMIC_MOVE);
+    } catch (IOException e) {
+      throw new UncheckedIOException(e);
+    }
+  }
+
+  public Workspace workspace(Path path) {
+    String p = path.toAbsolutePath().normalize().toString();
+    for (Workspace w : workspaces) if (Path.of(w.path).toAbsolutePath().normalize().toString().equals(p)) return w;
+    return null;
+  }
+}

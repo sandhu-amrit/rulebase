@@ -115,6 +115,44 @@ public final class WorkspaceScanner {
     return found;
   }
 
+  /**
+   * Rule projects imported into the Eclipse workspace from another folder (a Decision Center checkout,
+   * a git clone): Eclipse records each one's location in
+   * {@code .metadata/.plugins/org.eclipse.core.resources/.projects/<name>/.location}.
+   */
+  public static List<Path> eclipseProjectLocations(Path root) {
+    Path projects = root.resolve(".metadata").resolve(".plugins").resolve("org.eclipse.core.resources").resolve(".projects");
+    List<Path> out = new ArrayList<>();
+    List<Path> entries = list(projects);
+    if (entries == null) return out;
+    entries.sort(Comparator.comparing(Path::toString));
+    for (Path entry : entries) {
+      Path location = entry.resolve(".location");
+      if (!Files.isRegularFile(location)) continue;
+      try {
+        Path folder = parseLocation(Files.readAllBytes(location));
+        if (folder != null && Files.exists(folder.resolve(".ruleproject"))) out.add(folder.toAbsolutePath().normalize());
+      } catch (IOException | RuntimeException e) {
+        // an unreadable record: the project is simply not found this way
+      }
+    }
+    return out;
+  }
+
+  private static final Pattern LOCATION_URI = Pattern.compile("URI//(file:[^\\u0000]+)");
+
+  /** The folder named in a .location record (a binary header, then a length-prefixed "URI//file:..." string). */
+  static Path parseLocation(byte[] bytes) {
+    Matcher m = LOCATION_URI.matcher(new String(bytes, StandardCharsets.ISO_8859_1));
+    if (!m.find()) return null;
+    String uri = new String(m.group(1).getBytes(StandardCharsets.ISO_8859_1), StandardCharsets.UTF_8);
+    try {
+      return Path.of(java.net.URI.create(uri.replace(" ", "%20")));
+    } catch (RuntimeException e) {
+      return null;
+    }
+  }
+
   private static void walkProjects(Path dir, int depth, int maxDepth, List<Path> found) {
     List<Path> entries = list(dir);
     if (entries == null) return;
@@ -261,6 +299,33 @@ public final class WorkspaceScanner {
 
   /** Scans a workspace folder, or a project folder (that project is then the decision service). */
   public static WorkspaceScan scan(Path rootInput, Map<String, FileStat> previous) {
+    return scan(rootInput, null, previous);
+  }
+
+  /** The decision services of a workspace: projects marked as one, or else the single top-level project. */
+  public static List<String> decisionServices(Path rootInput) {
+    Path root = rootInput.toAbsolutePath().normalize();
+    List<Warning> ignored = new ArrayList<>();
+    List<Path> folders = new ArrayList<>(findProjectFolders(root, 4));
+    for (Path external : eclipseProjectLocations(root)) if (!folders.contains(external)) folders.add(external);
+    List<ProjectInfo> all = new ArrayList<>();
+    for (Path folder : folders) {
+      ProjectInfo info = readProject(root, folder, ignored);
+      if (info != null) all.add(info);
+    }
+    List<String> services = new ArrayList<>();
+    for (ProjectInfo p : all) if (p.isDecisionService && !services.contains(p.name)) services.add(p.name);
+    if (services.isEmpty()) {
+      Set<String> referenced = new java.util.HashSet<>();
+      for (ProjectInfo p : all) referenced.addAll(p.references);
+      for (ProjectInfo p : all) if (!referenced.contains(p.name) && !services.contains(p.name)) services.add(p.name);
+    }
+    services.sort(COLLATOR::compare);
+    return services;
+  }
+
+  /** Scans for one named decision service (null: the workspace's only one). */
+  public static WorkspaceScan scan(Path rootInput, String wanted, Map<String, FileStat> previous) {
     Path root = rootInput.toAbsolutePath().normalize();
     if (!Files.isDirectory(root)) throw new ScanException("Workspace folder not found: " + root);
     String chosenFolder = null;
@@ -272,7 +337,13 @@ public final class WorkspaceScanner {
     WorkspaceConfig config = loaded.config();
     List<Warning> warnings = loaded.warnings();
     List<ProjectInfo> all = new ArrayList<>();
-    for (Path folder : findProjectFolders(root, chosenFolder != null ? 1 : 4)) {
+    List<Path> folders = new ArrayList<>(findProjectFolders(root, chosenFolder != null ? 1 : 4));
+    for (Path external : eclipseProjectLocations(root)) {
+      boolean known = false;
+      for (Path f : folders) if (key(f).equals(key(external))) known = true;
+      if (!known) folders.add(external);
+    }
+    for (Path folder : folders) {
       ProjectInfo info = readProject(root, folder, warnings);
       if (info != null) all.add(info);
     }
@@ -295,7 +366,10 @@ public final class WorkspaceScanner {
     final String chosenName = chosenFolder;
     ProjectInfo chosen =
         chosenName != null ? all.stream().filter(p -> p.folder.equals(chosenName)).findFirst().orElse(null) : null;
-    if (chosen != null) {
+    if (wanted != null) {
+      service = byName.get(wanted);
+      if (service == null) throw new ScanException("No decision service '" + wanted + "' in " + root);
+    } else if (chosen != null) {
       service = chosen;
       if (!chosen.isDecisionService)
         warnings.add(
@@ -359,7 +433,7 @@ public final class WorkspaceScanner {
       }
     }
     for (ProjectInfo project : all) {
-      if (!included.containsKey(project.name) && chosenFolder == null) {
+      if (!included.containsKey(project.name) && chosenFolder == null && !(wanted != null && project.isDecisionService)) {
         warnings.add(
             Warning.info(
                 project.folder + "/.ruleproject",

@@ -3,7 +3,6 @@ package odmkit.app.mcp;
 import io.modelcontextprotocol.json.McpJsonDefaults;
 import io.modelcontextprotocol.json.McpJsonMapper;
 import io.modelcontextprotocol.server.McpServer;
-import io.modelcontextprotocol.server.McpServerFeatures.SyncToolSpecification;
 import io.modelcontextprotocol.server.McpSyncServer;
 import io.modelcontextprotocol.server.transport.StdioServerTransportProvider;
 import io.modelcontextprotocol.spec.McpSchema;
@@ -16,14 +15,14 @@ import odmkit.app.Version;
 
 /** The MCP server over stdio: the SDK's synchronous server with odmkit's tools registered. */
 public final class McpMain {
-  static final String INSTRUCTIONS =
-      "odmkit answers questions about IBM ODM rule projects and carries rule changes from requirement"
-          + " to hand-off. Every answer cites its source files.";
-
   private McpMain() {}
 
   /** Serves until the client closes the input stream. */
   public static void serve(InputStream in, OutputStream out) throws InterruptedException {
+    serve(in, out, new odmkit.app.Registry(List.of(), Map.of()));
+  }
+
+  public static void serve(InputStream in, OutputStream out, odmkit.app.Registry registry) throws InterruptedException {
     McpJsonMapper json = McpJsonDefaults.getMapper();
     CountDownLatch closed = new CountDownLatch(1);
     StdioServerTransportProvider transport =
@@ -31,33 +30,14 @@ public final class McpMain {
     McpSyncServer server =
         McpServer.sync(transport)
             .serverInfo("odmkit", Version.get())
-            .instructions(INSTRUCTIONS)
+            .instructions(Tools.INSTRUCTIONS)
             .capabilities(McpSchema.ServerCapabilities.builder().tools(false).build())
-            .tools(tools())
+            .tools(Tools.specs(registry))
             .build();
     try {
       closed.await();
     } finally {
       server.closeGracefully();
     }
-  }
-
-  static List<SyncToolSpecification> tools() {
-    McpSchema.Tool version =
-        McpSchema.Tool.builder("odmkit_version", Map.of("type", "object", "properties", Map.of()))
-            .title("odmkit version")
-            .description("The running odmkit version. Use it to check the assistant is connected.")
-            .annotations(new McpSchema.ToolAnnotations(null, true, false, true, false, null))
-            .build();
-    return List.of(
-        SyncToolSpecification.builder()
-            .tool(version)
-            .callHandler(
-                (exchange, request) ->
-                    McpSchema.CallToolResult.builder()
-                        .structuredContent(Map.of("version", Version.get()))
-                        .addTextContent("odmkit " + Version.get())
-                        .build())
-            .build());
   }
 }
