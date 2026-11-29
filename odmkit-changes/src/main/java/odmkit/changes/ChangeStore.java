@@ -16,14 +16,25 @@ import tools.jackson.databind.node.ObjectNode;
 
 /**
  * Change records in the home folder: {@code changes/C<n>/} with {@code change.json} (the proposal's
- * exact edits, their hash and the change's history) and {@code proposal.md}, the preview odmkit renders
- * from those edits. An approval names the hash it approved, so it covers exactly what was shown.
+ * exact edits, the files they write with their hashes before and after, and the change's history),
+ * {@code proposal.md}, the preview odmkit renders from those edits, and {@code diff.patch}. An approval
+ * names the hash it approved, which covers the edits and the exact bytes of every file they write.
+ *
+ * <p>Stages: proposed → approved → applied, then reverted (undone) or closed (kept for good). Ends that
+ * leave the workspace untouched: rejected, superseded, discarded, build-failed. overwritten: someone
+ * else changed a file while it was being written.
  */
 public final class ChangeStore {
   public static final String PROPOSED = "proposed";
   public static final String APPROVED = "approved";
   public static final String REJECTED = "rejected";
   public static final String SUPERSEDED = "superseded";
+  public static final String DISCARDED = "discarded";
+  public static final String APPLIED = "applied";
+  public static final String BUILD_FAILED = "build-failed";
+  public static final String REVERTED = "reverted";
+  public static final String OVERWRITTEN = "overwritten";
+  public static final String CLOSED = "closed";
 
   private final Path root;
 
@@ -52,16 +63,31 @@ public final class ChangeStore {
     return Records.ids(root, "C");
   }
 
-  /** The hash of what an approval covers: the decision service and the exact edits. */
-  public static String hash(String decisionService, JsonNode edits) {
+  /** The hash of what an approval covers: the decision service, the exact edits and the files they write. */
+  public static String hash(String decisionService, JsonNode edits, JsonNode files) {
     ObjectNode o = ModelExporter.JSON.createObjectNode();
     o.put("decisionService", decisionService);
     o.set("edits", edits);
+    o.set("files", files);
     return "sha256:" + WorkspaceScanner.sha(ModelExporter.JSON.writeValueAsString(o));
   }
 
+  /** The files part of a record: path, hash before (null for a new file) and hash after, in write order. */
+  public static ArrayNode files(List<odmkit.author.Authoring.FileChange> changes) {
+    ArrayNode out = ModelExporter.JSON.createArrayNode();
+    for (odmkit.author.Authoring.FileChange f : changes) {
+      ObjectNode x = out.addObject();
+      x.put("path", f.path());
+      if (f.before() == null) x.putNull("before");
+      else x.put("before", f.beforeHash());
+      x.put("after", f.afterHash());
+    }
+    return out;
+  }
+
   /** Saves a checked proposal as C<n>; an earlier open proposal for the same requirement is superseded. */
-  public ObjectNode propose(String decisionService, String requirement, String summary, ArrayNode edits, JsonNode unchanged, List<String> warnings) {
+  public ObjectNode propose(
+      String decisionService, String requirement, String summary, ArrayNode edits, List<odmkit.author.Authoring.FileChange> fileChanges, JsonNode unchanged, List<String> warnings) {
     String supersedes = null;
     if (requirement != null)
       for (String other : ids()) {
@@ -81,14 +107,53 @@ public final class ChangeStore {
     if (requirement != null) c.put("requirement", requirement);
     c.put("summary", summary == null ? "" : summary);
     c.put("status", PROPOSED);
-    c.put("hash", hash(decisionService, edits));
+    ArrayNode files = files(fileChanges);
+    c.put("hash", hash(decisionService, edits, files));
     if (supersedes != null) c.put("supersedes", supersedes);
     c.set("edits", edits);
+    c.set("files", files);
     c.set("unchanged", unchanged == null || unchanged.isNull() ? ModelExporter.JSON.createArrayNode() : unchanged);
     c.set("warnings", ModelExporter.JSON.valueToTree(warnings));
     history(c, PROPOSED, null, null);
     save(id, c);
+    Records.write(root.resolve(id).resolve("diff.patch"), odmkit.author.UnifiedDiff.of(fileChanges));
     return c;
+  }
+
+  /** Moves a change to a new stage, recording why; {@code extra} adds fields to the record. */
+  public ObjectNode transition(String id, String to, String note, java.util.function.Consumer<ObjectNode> extra) {
+    ObjectNode c = read(id);
+    c.put("status", to);
+    if (extra != null) extra.accept(c);
+    history(c, to, "odmkit", note);
+    save(id, c);
+    return c;
+  }
+
+  /** Records a note without changing the stage. */
+  public void note(String id, String event, String note, java.util.function.Consumer<ObjectNode> extra) {
+    ObjectNode c = read(id);
+    if (extra != null) extra.accept(c);
+    history(c, event, "odmkit", note);
+    save(id, c);
+  }
+
+  /** Every change of one decision service, oldest first. */
+  public List<ObjectNode> of(String decisionService) {
+    List<ObjectNode> out = new java.util.ArrayList<>();
+    for (String id : ids()) {
+      try {
+        ObjectNode c = read(id);
+        if (decisionService.equals(c.path("decisionService").asString())) out.add(c);
+      } catch (ChangeException e) {
+        // a record from another version: listed by change_status, never acted on
+      }
+    }
+    return out;
+  }
+
+  public Path root() {
+    return root;
   }
 
   public void approve(String id, String hash, String via, String comment) {

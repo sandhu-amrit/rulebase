@@ -36,6 +36,7 @@ public final class Doctor {
     if (Paths.windows()) blocked(out);
     if (Paths.windows()) longPaths(out, config);
     odm(out, config);
+    build(out, config);
     for (Config.Workspace w : config.workspaces) workspace(out, w);
     if (config.workspaces.isEmpty()) out.add(new Check(Status.WARN, "Workspaces", "none registered", "odmkit add <workspace folder>"));
     assistants(out, config);
@@ -131,6 +132,27 @@ public final class Doctor {
     if (version == null) out.add(new Check(Status.FAIL, "ODM", "no ODM rule engine found in " + path, "odmkit setup --odm <Rule Designer folder>"));
     else if (!version.startsWith("9.6")) out.add(new Check(Status.WARN, "ODM", "ODM " + version + " at " + path + "; odmkit supports 9.6", "Use an ODM 9.6 install"));
     else out.add(new Check(Status.PASS, "ODM", "ODM " + version + " at " + path, null));
+  }
+
+  /**
+   * IBM's build, which every apply and undo needs: which tool runs, on which JDK, and whether its
+   * command line is still odmkit's default (to be confirmed on a work laptop with the build tool).
+   */
+  static void build(List<Check> out, Config config) {
+    odmkit.odm.Build build = new odmkit.odm.Build(config.odm.settings(), Paths.cache());
+    try {
+      odmkit.odm.Build.Tool tool = build.tool();
+      if (tool.kind().equals("compiler") && config.odm.settings().compilerDefaults())
+        out.add(
+            new Check(
+                Status.WARN,
+                "IBM build",
+                tool.label() + ". Its command line is odmkit's reading of IBM's Build Command and is not yet confirmed",
+                "Ask the assistant to run odmkit's 'build' tool once; if it fails because of the command line, set odm.compilerArgs and odm.compilerProperties in config.yaml"));
+      else out.add(new Check(Status.PASS, "IBM build", tool.label(), null));
+    } catch (odmkit.odm.Build.Unavailable e) {
+      out.add(new Check(Status.WARN, "IBM build", e.getMessage() + " Without it, changes can be proposed and approved but not applied", "Set odm.buildCommand (rules-compiler.jar) or odm.ruleDesigner and odm.ruleDesignerArgs in config.yaml"));
+    }
   }
 
   private static void workspace(List<Check> out, Config.Workspace w) {

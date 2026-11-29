@@ -61,6 +61,8 @@ public interface KnowledgeBase extends AutoCloseable {
 
 ## 3.3 Authoring (C3): `odmkit.author` in `odmkit-changes`
 
+As built in 0.3: `Xml` (a positional XML reader: every element keeps the offsets of its tags, attributes and CDATA), `TextFile` (decode, and refuse a file whose bytes don't come back exactly), `Writers` (one pure function per 0.3 edit type), `Authoring` (runs the writers on a proposal's files, reads them back and checks them; writes a file through a temporary file and an atomic move) and `UnifiedDiff`. The interfaces below are the target as more edit types arrive.
+
 Writers are pure functions from the file's current bytes and one edit to new bytes, so they're tested without a workspace. A writer **splices**: it replaces only the byte ranges the edit covers, using the spans the parser recorded, and every other byte of the file stays as it was. Diffs stay minimal, and Rule Designer and Decision Center see only the intended change.
 
 ```java
@@ -84,6 +86,8 @@ public interface PreviewRenderer<E extends Edit> {
 
 ## 3.4 ODM bridge (C4): `odmkit.odm` in `odmkit-changes`, and `odmkit-runner`
 
+As built in 0.3: `OdmSettings` (the `odm` section of `config.yaml`), `Jdks` (the Java version a jar needs, from its manifest or its main class, and an installed JDK of exactly that version), `ProjectSet` (the decision service's rule projects and XOM, their listing and hash, the scratch copy, a Java project's classes packaged into a jar in the cache) and `Build` (finds the rules compiler or Rule Designer, writes the properties, runs the command with a timeout, and passes only with a ruleset archive).
+
 odmkit never loads IBM classes into its own JVM. The build runs IBM's rules compiler as a separate process (decision D15). For running rules, `odmkit.odm` starts a child JVM running `odmkit-runner` on **the Java that ships with the ODM or Rule Designer install** (ODM 9.6's engine is compiled for Java 21, while odmkit itself runs on Java 17 or later), with the ODM jars and the XOM classpath (`mvn dependency:build-classpath`) on its classpath, and talks to it over stdin and stdout in JSON Lines.
 
 | Package                                             | Main types                                                                                                                                                                                                                                                                                                                                                                                                                           |
@@ -95,6 +99,8 @@ odmkit never loads IBM classes into its own JVM. The build runs IBM's rules comp
 The runner's own Jackson is shaded, so it never clashes with a Jackson version the XOM brings. `odmkit-runner` depends on no other odmkit module; `odmkit.odm` shares only the protocol classes with it, as JSON.
 
 ## 3.5 Changes and approval (C2): `odmkit.changes` in `odmkit-changes`
+
+As built in 0.3: `Proposals` (checks, and `prepare` with the writers), `ChangeStore` (the record and its stages), `Preview`, `odmkit.changes.apply.ApplyCoordinator` (check, lock, scratch build, journal, write, verify, undo, recovery), `odmkit.changes.apply.LockFiles` and `odmkit.changes.jobs.Jobs`. The approval question is asked by `change_approve` in the app, not by `change_apply`.
 
 | Package                   | Main types                                                                                                                                                                                        |
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

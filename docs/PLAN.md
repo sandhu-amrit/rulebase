@@ -39,7 +39,7 @@ Out of scope for now: creating new decision services from scratch, deploying to 
 4. **Analysis.** Each clause is grounded in the vocabulary, its candidates and impact are found, and it is classified: change existing, new rule, already true, vocabulary gap, out of scope.
 5. **Proposal.** `change_propose` saves the exact edits for the whole requirement. odmkit checks every edit against the files as they are on disk (the artifact exists, the text being replaced is its current text, every condition and action validates, a new rule's package is run by a ruleflow) and checks that every clause is covered. odmkit renders the proposal itself.
 6. **Approval.** odmkit shows the person the proposal and asks: approve these edits, or reject with a comment. A file that changes after the proposal makes it stale.
-7. **Apply and build.** odmkit writes the edits, all or nothing, and runs IBM's build. On failure, every file is restored.
+7. **Apply and build.** odmkit runs IBM's build on a scratch copy holding the new files; only if it passes does it write them into the workspace, all or nothing, through a journal. A failed build writes nothing. Undo is proven by a build the same way.
 8. **Test.** Scenarios run on the build: pass/fail and fired rules.
 9. **Hand-off.** A package for Decision Center: what changed and why, the edits, the test results, and whether the XOM must be deployed with the ruleset.
 
@@ -76,8 +76,8 @@ Each release installs from its own zip and adds a complete capability.
 |---|---|---|
 | 0.1 Ask | Install, setup, connecting Claude Code or Copilot, and asking anything about the rules across every decision service: terms, rules, whether a rule runs, ruleflow paths, impact | Available |
 | 0.2 Requirements | A requirement in any shape becomes confirmed clauses with their source quotes and answered questions; then one checked proposal with the exact edits, covering every clause, which the person approves. Nothing is written to the workspace yet | Available |
-| 0.3 Apply changes | An approved proposal is written, proven by IBM's rules compiler, and restored on failure; undo. Finding the rules compiler and its JDK; preparing the XOM (a Java project's classes packaged into a jar, a XOM jar, or a dynamic XSD XOM). Edits: rule text, new rules, table rows, enable or disable, ruleflow task selection | Next |
-| 0.4 Structural edits | Ruleflow structure; rename, move and delete, with every reference updated | Planned |
+| 0.3 Apply changes | An approved proposal is built by IBM's rules compiler on a scratch copy and written only if the build passes; undo, proven the same way; recovery of an interrupted write. Finding the rules compiler and its JDK; preparing the XOM (a Java project's classes packaged into a jar, a XOM jar, or a dynamic XSD XOM). Edits: rule text, new rules, table rows, enable or disable, ruleflow task selection | Available; the build's command line is confirmed at the work check |
+| 0.4 Structural edits | Ruleflow structure; rename, move and delete, with every reference updated | Next |
 | 0.5 New artifacts | New decision tables and columns, decision trees | Planned |
 | 0.6 BOM and XOM | New BOM members, vocabulary in every locale, virtual members, and the Java behind them, in one change | Planned |
 | 0.7 Test, try a case and hand-off | What the rules decide for an input; test scenarios in the proposal, run after approval; the hand-off package | Planned |
@@ -87,7 +87,8 @@ Each release is checked on the fixtures and on real workspaces before the next o
 
 ## Open questions
 
-1. How the rules compiler takes each kind of XOM: a Java project's class folder or a packaged jar, a XOM jar, a dynamic XSD XOM. (0.3)
-2. Whether Rule Designer rewrites rule files on open or refresh; if it does, the conflict guard compares parsed content instead of bytes. (0.3)
-3. Whether Decision Center keeps a rule's history across a rename or move with the same UUID; if not, odmkit advises renaming in Decision Center. (0.4)
-4. Whether each assistant shows odmkit's question in an interactive session. Copilot in VS Code supports it; a headless session that cancels the question gets no answer, and nothing is approved.
+1. The rules compiler's exact command line and properties, and how it takes each kind of XOM: a Java project's class folder or a packaged jar, a XOM jar, a dynamic XSD XOM. 0.3 runs it from templates in `config.yaml` with odmkit's best reading as the default; to be confirmed on a work laptop with the `build` tool, and the defaults corrected. (before 0.7)
+2. How Rule Designer stores a disabled rule. 0.3 reads and writes `<active>false</active>`; to be confirmed by disabling a rule in Rule Designer. (before 0.7)
+3. Whether Rule Designer rewrites rule files on open or refresh; if it does, the conflict guard compares parsed content instead of bytes.
+4. Whether Decision Center keeps a rule's history across a rename or move with the same UUID; if not, odmkit advises renaming in Decision Center. (0.4)
+5. Whether each assistant shows odmkit's question in an interactive session. Copilot in VS Code supports it; a headless session that cancels the question gets no answer, and nothing is approved.

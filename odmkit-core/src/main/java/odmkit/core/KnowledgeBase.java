@@ -990,6 +990,8 @@ public final class KnowledgeBase {
 
   /** Whether and how a rule runs, in words. */
   public Runs runsDescription(Artifact artifact) {
+    if (Boolean.TRUE.equals(artifact.disabled))
+      return new Runs(false, List.of("disabled (its 'active' property is false): it is left out of the ruleset and does not run"));
     RunPath path = runPath(artifact);
     List<String> lines = new ArrayList<>();
     boolean runs = false;

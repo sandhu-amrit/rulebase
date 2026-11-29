@@ -63,9 +63,11 @@ Record the result of each clause with `requirement_classify`:
 Once every clause is classified, call `change_propose` once for the whole requirement, with `requirement` set to its id:
 
 - **`edits`**: the exact edits, each naming the clauses it serves and why.
-  - Change a rule: `{"kind": "edit", "artifact": "rule", "ref": "<id or name>", "part": "if", "before": "<the exact current text, from get_artifact>", "after": "<the new text>", "clauses": ["R7.1"], "why": "..."}`.
+  - Change a rule: `{"kind": "edit", "artifact": "rule", "ref": "<id or name>", "part": "if", "before": "<the exact current text, from get_artifact, or a piece of it>", "after": "<what replaces exactly that text>", "clauses": ["R7.1"], "why": "..."}`. `after` replaces only `before`: to change "less than 600" to "less than 620", `before` is "less than 600" and `after` is "less than 620". odmkit validates the whole part as it will read.
   - New rule: `{"kind": "add", "artifact": "rule", "package": "<package>", "name": "<name>", "text": "<the whole BAL>", "clauses": ["R7.2"], "why": "..."}`. Pick a package a ruleflow runs.
   - What a ruleflow task runs: `{"kind": "edit", "artifact": "ruleflow", "ruleflow": "<id>", "task": "<task id>", "add": ["<package>"], "clauses": [...], "why": "..."}`.
+  - Enable or disable a rule or table: `{"kind": "edit", "artifact": "status", "ref": "<id or name>", "enabled": false, "clauses": [...], "why": "..."}`. Prefer disabling to deleting.
+  - A decision table row, with the row numbers and column ids `get_artifact` shows: change cells `{"kind": "edit", "artifact": "table-row", "ref": "<table>", "row": 3, "before": {"C0": ["30", "45"]}, "cells": {"C0": ["30", "40"]}, ...}`; remove a row `{"kind": "remove", "artifact": "table-row", "ref": "<table>", "row": 3, "before": {...}, ...}`; add a row `{"kind": "add", "artifact": "table-row", "ref": "<table>", "cells": {"C0": ["40", "100"], "A0": "\"high\""}, ...}` with a value for every condition column. Values are BAL literals (strings keep their double quotes), one per placeholder of the column. `null` disables an action cell. A merged condition cell (shared by several rows) can't be changed by odmkit yet: say so under open points.
 - **`unchanged`**: every clause without an edit, with the reason: already true (cite the rule), a vocabulary gap (BOM changes come later), out of scope.
 
 Merge clauses that change the same rule into one edit. Validate every new condition and action with `validate_phrases` first. odmkit checks everything again; if it answers `PROPOSAL_INVALID`, fix each listed problem and propose again.
@@ -79,4 +81,15 @@ Call `change_approve` with the change id. odmkit shows the person the proposal i
 - `STALE`: a file changed since the proposal. Read the rules again and propose again.
 - `NOT_NOW`: stop and wait.
 
-An approved change is applied in the next step of odmkit (writing the files and building them); until then nothing in the workspace changes. Tell the person what was approved, in two or three lines, and list any conflicts between clauses under open points without picking a side.
+Tell the person what was approved, in two or three lines, and list any conflicts between clauses under open points without picking a side. Until it is applied, nothing in the workspace changes.
+
+## 8. Apply it, when the person says so
+
+Applying writes rule files, so ask the person first ("Apply C4 now? Save or close these files in Rule Designer first: …"). Then call `change_apply`. odmkit runs IBM's build on a copy holding the new files and writes the workspace only if the build passes.
+
+- `applied`: say which files changed, and that the person should refresh the projects in Rule Designer and publish to Decision Center as usual. `change_undo` can still take it back (the most recent applied change first); `change_close` keeps it for good.
+- `build-failed`: nothing was written. Show the build's `errors` as they are, fix the edits, propose again and get approval again. Never edit files to get around it.
+- A `job` id with `state: running`: IBM's build is still going. Tell the person, then call `job_wait`.
+- `ODM_MISSING`: IBM's build isn't set up; nothing can be applied. Show the message; `odmkit doctor` says what to set.
+- `STALE`: a file changed since approval; read it again and propose again. `LOCKED`: another session is applying a change to the same projects; wait and try again.
+- `overwritten`: another program changed a file while odmkit wrote it; its edit was kept. Show `overwrittenFiles`.

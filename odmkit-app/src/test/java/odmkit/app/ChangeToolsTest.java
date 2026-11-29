@@ -59,7 +59,7 @@ class ChangeToolsTest {
   void proposesChecksAndApprovesTheExactEdits(@TempDir Path dir) throws Exception {
     Path ws = dir.resolve("miniloan");
     copy(Path.of("..", "fixtures", "miniloan").toAbsolutePath().normalize(), ws);
-    specs = Tools.specs(new Registry(List.of(ws), Map.of()));
+    specs = Tools.specs(new Registry(List.of(ws), Map.of()), dir.resolve("home"), dir.resolve("cache"), odmkit.odm.OdmSettings.none(), 5);
     byte[] original = Files.readAllBytes(ws.resolve(RULE));
 
     String id = String.valueOf(content(call("requirement_start", Map.of("text", "Borrowers with a credit score below 300 must be rejected."))).get("id"));
@@ -100,10 +100,11 @@ class ChangeToolsTest {
     assertEquals("CHANGE_STATE", error(call("change_approve", Map.of("change", change, "chat_approval", "again"))).get("code"));
     assertTrue(String.valueOf(call("change_status", Map.of("change", change)).structuredContent()).contains("approved"));
     assertEquals(new String(original), new String(Files.readAllBytes(ws.resolve(RULE))), "proposing and approving write nothing to the workspace");
+    assertEquals("ODM_MISSING", error(call("change_apply", Map.of("change", change))).get("code"), "without IBM's build nothing is applied");
 
     // A file that changes after the proposal makes the approval stale.
     String second =
-        String.valueOf(content(call("change_propose", Map.of("summary", "Reword", "edits", List.of(scoreEdit("less than 200", "the credit score of 'the borrower' is less than 250"))))).get("change"));
+        String.valueOf(content(call("change_propose", Map.of("summary", "Reword", "edits", List.of(scoreEdit("less than 200", "less than 250"))))).get("change"));
     Files.writeString(ws.resolve(RULE), new String(original).replace("200", "210"));
     assertEquals("STALE", error(call("change_approve", Map.of("change", second, "chat_approval", "yes"))).get("code"));
   }

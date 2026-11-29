@@ -164,6 +164,23 @@ final class Commands {
     }
   }
 
+  /** Changes still on an undo stack (applied) or with an apply or undo in progress (a journal). */
+  static List<String> openChanges(Path changes) {
+    List<String> out = new java.util.ArrayList<>();
+    odmkit.changes.ChangeStore store = new odmkit.changes.ChangeStore(changes);
+    for (String id : store.ids()) {
+      Path folder = changes.resolve(id);
+      try {
+        var c = store.read(id);
+        if (c.path("status").asString().equals(odmkit.changes.ChangeStore.APPLIED) || Files.exists(folder.resolve("apply.journal")))
+          out.add(c.path("decisionService").asString() + "/" + id);
+      } catch (RuntimeException e) {
+        if (Files.exists(folder.resolve("apply.journal"))) out.add(id);
+      }
+    }
+    return out;
+  }
+
   /** A version is one path component of letters, digits, dots, dashes and underscores, never "." or "..". */
   static final java.util.regex.Pattern SAFE_VERSION = java.util.regex.Pattern.compile("(?!\\.{1,2}$)[A-Za-z0-9][A-Za-z0-9._-]{0,63}");
 
@@ -177,6 +194,12 @@ final class Commands {
       PrintWriter o = out();
       if (Launcher.installed() == null) {
         o.println("odmkit is not installed as a program; run install.cmd or install.sh from the zip instead.");
+        return 1;
+      }
+      List<String> open = openChanges(Paths.home().resolve("changes"));
+      if (!open.isEmpty()) {
+        o.println("These changes are applied and can still be undone, or have an apply in progress: " + String.join(", ", open) + ".");
+        o.println("An upgrade may not be able to undo them. Undo them, or keep them for good (ask the assistant to close them), then upgrade.");
         return 1;
       }
       String version = null;

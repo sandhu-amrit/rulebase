@@ -28,14 +28,14 @@ public final class Checks {
     add(gates, "provenance", "Every rule has a UUID and a path", noProvenance, rules.size() + " rules");
     boolean anyFlow = kb.model.artifacts.values().stream().anyMatch(a -> a.type.equals("ruleflow"));
     List<String> unselected = new ArrayList<>();
-    if (anyFlow) for (Artifact r : rules) if (!kb.runsDescription(r).runs()) unselected.add(r.packageName + "." + r.name);
+    if (anyFlow) for (Artifact r : rules) if (!kb.runsDescription(r).runs()) unselected.add(r.packageName + "." + r.name + (Boolean.TRUE.equals(r.disabled) ? " (disabled)" : ""));
     gate(
         gates,
         "selection",
         "Every rule runs (selected by a task an operation runs, or an operation without ruleflow)",
         true,
         !unselected.isEmpty()
-            ? unselected.size() + " rule(s) are never selected (reported, not a failure)"
+            ? unselected.size() + " rule(s) never run: not selected, or disabled (reported, not a failure)"
             : anyFlow ? "all rules selected" : "no ruleflow: all rules run",
         unselected);
     List<String> emptyTables = new ArrayList<>();

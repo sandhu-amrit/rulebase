@@ -15,7 +15,8 @@ These hold after every change. When unsure, report (a warning, `resolved: false`
 3. **Strict over helpful.** A term that doesn't validate exactly is a vocabulary gap that says why, never the nearest similar term.
 4. **Deterministic.** The same workspace gives the same index and answers: stable orders, no clocks or randomness in results (`indexedAt` is the only timestamp).
 5. **Only protocol on stdout.** `StdoutGuard` points `System.out` at stderr before anything runs; nothing may write to the real stdout except the MCP transport.
-6. **No business data leaves the machine.** Fixtures are hand-written or public samples whose licence allows it (Miniloan is Apache-2.0). Test against a real workspace only through `odmkit anonymize`.
+6. **Only the apply coordinator writes rule files**, and only after IBM's build has passed on exactly the bytes it writes. A writer that can't place an edit exactly refuses it.
+7. **No business data leaves the machine.** Fixtures are hand-written or public samples whose licence allows it (Miniloan is Apache-2.0). Test against a real workspace only through `odmkit anonymize`.
 
 ## Where each change goes
 
@@ -33,6 +34,9 @@ The pipeline is: scan → parse (pure, one file at a time) → link (one model) 
 | An MCP tool's name, description or schema | `odmkit-app/.../mcp/Tools.java` (also update `docs/REFERENCE.md` and the skills) |
 | Reading a requirement, the standard format, requirement records | `odmkit-changes/.../requirements/` (`DocxReader`, `StandardFormat`, `RequirementStore`) |
 | Checking a proposal's edits, change records, the rendered proposal | `odmkit-changes/.../changes/` (`Proposals`, `ChangeStore`, `Preview`) |
+| How an edit is written into a file (byte-exact splicing, reading it back) | `odmkit-changes/.../author/` (`Writers`, `Authoring`, `Xml`, `TextFile`) |
+| Applying, undoing, recovering an interrupted apply; locks and jobs | `odmkit-changes/.../changes/apply/` (`ApplyCoordinator`, `LockFiles`), `.../changes/jobs/Jobs` |
+| Finding and running IBM's build, the JDK it needs, the project set and XOM | `odmkit-changes/.../odm/` (`Build`, `Jdks`, `ProjectSet`, `OdmSettings`) |
 | The requirement and change tools, odmkit's questions to the person | `odmkit-app/.../mcp/RequirementTools.java`, `ChangeTools.java` |
 | Which decision services are served | `odmkit-app/.../Registry.java` |
 | Setup, doctor, connectors, skills install | `odmkit-app/.../setup/` |
@@ -46,7 +50,7 @@ The pipeline is: scan → parse (pure, one file at a time) → link (one model) 
 JAVA_HOME=<a JDK 17> ./mvnw verify
 ```
 
-passes: every module compiles with warnings as errors, and every test passes, including `GoldenTest`. For changes to parsing, linking, search or the session, also run the benchmark and check every target says MET:
+passes (with a JDK 17 or 21, and a UTF-8 locale such as `LC_ALL=C.UTF-8`: the fixtures have accented file names): every module compiles with warnings as errors, and every test passes, including `GoldenTest`. Changes to writers or the apply coordinator are tested with the stand-in compiler in `odmkit-changes` tests (`StandInCompiler`), never against a real workspace. For changes to parsing, linking, search or the session, also run the benchmark and check every target says MET:
 
 ```text
 ./mvnw -pl odmkit-core test -Dtest=BenchmarkTest -Dodmkit.bench=5000

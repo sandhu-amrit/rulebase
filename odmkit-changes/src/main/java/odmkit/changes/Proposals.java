@@ -34,6 +34,17 @@ public final class Proposals {
 
   public record Checked(ArrayNode edits, List<String> problems, List<String> warnings) {}
 
+  /** A proposal ready to save: the checked edits and the exact files they write. */
+  public record Prepared(ArrayNode edits, List<odmkit.author.Authoring.FileChange> files, List<String> problems, List<String> warnings) {}
+
+  /** Checks the edits, then runs the writers on the files as they are now and reads the results back. */
+  public static Prepared prepare(KnowledgeBase kb, JsonNode edits) {
+    Checked c = check(kb, edits);
+    if (!c.problems().isEmpty()) return new Prepared(c.edits(), List.of(), c.problems(), c.warnings());
+    odmkit.author.Authoring.Plan plan = odmkit.author.Authoring.plan(Path.of(kb.meta.workspace()), c.edits());
+    return new Prepared(c.edits(), plan.files(), plan.problems(), c.warnings());
+  }
+
   static ObjectNode obj() {
     return odmkit.core.export.ModelExporter.JSON.createObjectNode();
   }
@@ -64,7 +75,11 @@ public final class Proposals {
       if (artifact.equals("rule") && kind.equals("edit")) ruleEdit(kb, e, norm, p);
       else if (artifact.equals("rule") && kind.equals("add")) ruleAdd(kb, e, norm, p, warnings, label);
       else if (artifact.equals("ruleflow") && kind.equals("edit")) selection(kb, e, norm, p);
-      else p.add("'" + kind + " " + artifact + "' is not an edit this version can make (rule edit, rule add, ruleflow edit of a task's selection)");
+      else if (artifact.equals("status") && kind.equals("edit")) status(kb, e, norm, p);
+      else if (artifact.equals("table-row") && Set.of("edit", "add", "remove").contains(kind)) tableRow(kb, e, norm, p, kind);
+      else
+        p.add(
+            "'" + kind + " " + artifact + "' is not an edit this version can make (rule edit, rule add, status edit, table-row edit/add/remove, ruleflow edit of a task's selection)");
       for (String x : p) problems.add(label + ": " + x);
       out.add(norm);
     }
@@ -139,9 +154,20 @@ public final class Proposals {
         case "actions" -> now.actions;
         default -> now.elseActions;
       };
-      if (current == null || !squash(current).contains(squash(before)))
+      if (current == null || !squash(current).contains(squash(before))) {
         p.add("'before' is not in the rule's '" + part + "' part as it is now; read it again with get_artifact (it says: " + (current == null ? "nothing" : shorten(current)) + ")");
-      if (!part.equals("definitions")) validate(kb, after, part.equals("if") ? "condition" : "action", definedIn(now.definitions), p);
+        return;
+      }
+      // 'before' may be a piece of the part: what must validate is the whole part as it will read.
+      String whole = squash(current);
+      String piece = squash(before);
+      if (whole.indexOf(piece) != whole.lastIndexOf(piece)) {
+        p.add("'before' appears more than once in the rule's '" + part + "' part; give more of the text so it names one place");
+        return;
+      }
+      String result = whole.replace(piece, squash(after));
+      norm.put("result", result);
+      if (!part.equals("definitions")) validate(kb, result, part.equals("if") ? "condition" : "action", definedIn(now.definitions), p);
     } catch (IOException ex) {
       p.add(a.provenance.path + " cannot be read: " + ex.getMessage());
     }
@@ -180,6 +206,165 @@ public final class Proposals {
     }
     String folder = rulesFolder(kb, pkg);
     if (folder != null) norm.put("path", folder + "/" + safeFileName(name) + ".brl");
+    else if (!pkg.isBlank() && kb.model.artifacts.get("pkg:" + pkg) != null) p.add("odmkit can't tell which folder holds package '" + pkg + "' (it has no rule or .rulepackage file yet)");
+    norm.put("enabled", !e.has("enabled") || e.path("enabled").asBoolean(true));
+    norm.put("uuid", java.util.UUID.randomUUID().toString());
+    String locale = null;
+    String eol = "lf";
+    for (Artifact r : kb.rules())
+      if (r.packageName.equals(pkg) && r.provenance.path.endsWith(".brl")) {
+        if (locale == null) locale = r.locale;
+        try {
+          if (Proposals.read(kb, r.provenance).text().contains("\r\n")) eol = "crlf";
+        } catch (IOException ex) {
+          // keep LF
+        }
+        break;
+      }
+    norm.put("locale", locale != null ? locale : "en_US");
+    norm.put("lineEnding", eol);
+  }
+
+  /** Rule kinds whose file carries Rule Designer's 'active' property. */
+  static final Set<String> FILE_RULES = Set.of("actionRule", "decisionTable", "decisionTree", "technicalRule");
+
+  private static void status(KnowledgeBase kb, JsonNode e, ObjectNode norm, List<String> p) {
+    Artifact a = resolve(kb, e.path("ref").asString(null), p, "rule");
+    if (a == null) return;
+    if (!FILE_RULES.contains(a.type)) {
+      p.add("'" + a.name + "' is a " + a.type + "; only rules and tables can be enabled or disabled");
+      return;
+    }
+    if (!e.has("enabled") || !e.get("enabled").isBoolean()) {
+      p.add("give 'enabled': true or false");
+      return;
+    }
+    boolean enabled = e.get("enabled").asBoolean();
+    norm.put("ref", a.id);
+    norm.put("name", a.packageName.isEmpty() ? a.name : a.packageName + "." + a.name);
+    norm.put("path", a.provenance.path);
+    norm.put("enabled", enabled);
+    if (enabled != Boolean.TRUE.equals(a.disabled)) p.add("'" + a.name + "' is already " + (enabled ? "enabled" : "disabled"));
+    try {
+      norm.put("fileBefore", read(kb, a.provenance).hash());
+    } catch (IOException ex) {
+      p.add(a.provenance.path + " cannot be read: " + ex.getMessage());
+    }
+  }
+
+  private static final Pattern PLACEHOLDER = Pattern.compile("<[^<>\\n]+>");
+
+  static int placeholders(String template) {
+    Matcher m = PLACEHOLDER.matcher(template == null ? "" : template);
+    int n = 0;
+    while (m.find()) n++;
+    return n;
+  }
+
+  static String fill(String template, List<String> values) {
+    Matcher m = PLACEHOLDER.matcher(template);
+    StringBuilder sb = new StringBuilder();
+    int i = 0;
+    while (m.find()) m.appendReplacement(sb, Matcher.quoteReplacement(i < values.size() ? values.get(i++) : "?"));
+    m.appendTail(sb);
+    return sb.toString().replaceAll("\\s+", " ").strip();
+  }
+
+  static List<String> values(JsonNode v) {
+    List<String> out = new ArrayList<>();
+    if (v.isArray()) for (JsonNode x : v) out.add(x.asString());
+    else if (!v.isNull()) out.add(v.asString());
+    return out;
+  }
+
+  private static void tableRow(KnowledgeBase kb, JsonNode e, ObjectNode norm, List<String> p, String kind) {
+    Artifact t = resolve(kb, e.path("ref").asString(null), p, "decision table");
+    if (t == null) return;
+    if (!t.type.equals("decisionTable")) {
+      p.add("'" + t.name + "' is a " + t.type + ", not a decision table");
+      return;
+    }
+    norm.put("ref", t.id);
+    norm.put("name", t.packageName.isEmpty() ? t.name : t.packageName + "." + t.name);
+    norm.put("path", t.provenance.path);
+    Map<String, odmkit.core.model.Model.TableColumn> columns = new java.util.LinkedHashMap<>();
+    ArrayNode actionColumns = odmkit.core.export.ModelExporter.JSON.createArrayNode();
+    if (t.columns != null)
+      for (odmkit.core.model.Model.TableColumn c : t.columns) {
+        columns.put(c.id, c);
+        if (c.kind.equals("action")) actionColumns.add(c.id);
+      }
+    if (kind.equals("edit") || kind.equals("remove")) {
+      int row = e.path("row").asInt(0);
+      int rows = t.rows == null ? 0 : t.rows.size();
+      if (row < 1 || row > rows) p.add("give 'row': a row number from get_artifact (the table has " + rows + ")");
+      norm.put("row", row);
+      if (!e.has("before") || !e.get("before").isObject() || e.get("before").isEmpty())
+        p.add("give the row's current cells in 'before', by column id, as get_artifact shows them");
+      else {
+        for (Map.Entry<String, JsonNode> b : e.get("before").properties())
+          if (!columns.containsKey(b.getKey())) p.add("the table has no column '" + b.getKey() + "' (its columns: " + String.join(", ", columns.keySet()) + ")");
+        norm.set("before", e.get("before"));
+      }
+    }
+    if (kind.equals("edit") || kind.equals("add")) {
+      JsonNode cells = e.path("cells");
+      if (!cells.isObject() || cells.isEmpty()) {
+        p.add("give the new cells in 'cells', by column id: a value, a list of values (one per placeholder), or null to disable an action cell");
+        return;
+      }
+      for (Map.Entry<String, JsonNode> c : cells.properties()) {
+        odmkit.core.model.Model.TableColumn col = columns.get(c.getKey());
+        if (col == null) {
+          p.add("the table has no column '" + c.getKey() + "' (its columns: " + String.join(", ", columns.keySet()) + ")");
+          continue;
+        }
+        if (c.getValue().isNull()) {
+          if (!col.kind.equals("action")) p.add("column " + c.getKey() + " is a condition; only an action cell can be disabled (null)");
+          continue;
+        }
+        List<String> vs = values(c.getValue());
+        int want = placeholders(col.template);
+        if (vs.size() != want) {
+          p.add("column " + c.getKey() + " takes " + want + " value(s) (" + col.template + "); " + vs.size() + " given");
+          continue;
+        }
+        cellPhrase(kb, t, col, vs, p);
+      }
+      norm.set("cells", cells);
+      if (kind.equals("add")) norm.set("actionColumns", actionColumns);
+    }
+    try {
+      norm.put("fileBefore", read(kb, t.provenance).hash());
+    } catch (IOException ex) {
+      p.add(t.provenance.path + " cannot be read: " + ex.getMessage());
+    }
+  }
+
+  /**
+   * A cell's phrase (the column's text filled with its values) must validate as well as the column's
+   * cells already do: any problem the existing cells don't have is reported.
+   */
+  private static void cellPhrase(KnowledgeBase kb, Artifact t, odmkit.core.model.Model.TableColumn col, List<String> vs, List<String> p) {
+    String what = col.kind.equals("condition") ? "condition" : "action";
+    List<String> now = new ArrayList<>();
+    validate(kb, fill(col.template, vs), what, Set.of(), now);
+    if (now.isEmpty()) return;
+    List<String> existing = new ArrayList<>();
+    odmkit.core.model.Model.TableCell sample = null;
+    if (t.rows != null)
+      for (odmkit.core.model.Model.TableRow r : t.rows) {
+        List<odmkit.core.model.Model.TableCell> all = new ArrayList<>(r.conditions);
+        all.addAll(r.actions);
+        for (odmkit.core.model.Model.TableCell c : all)
+          if (sample == null && c.columnId.equals(col.id) && c.template == null && c.params.size() == placeholders(col.template)) sample = c;
+      }
+    if (sample != null) validate(kb, fill(col.template, sample.params), what, Set.of(), existing);
+    List<String> mine = new ArrayList<>();
+    for (String x : now) mine.add(x.replaceFirst("\"[^\"]*\"", "\"…\""));
+    List<String> theirs = new ArrayList<>();
+    for (String x : existing) theirs.add(x.replaceFirst("\"[^\"]*\"", "\"…\""));
+    for (int i = 0; i < mine.size(); i++) if (!theirs.contains(mine.get(i))) p.add("column " + col.id + ": " + now.get(i));
   }
 
   private static void selection(KnowledgeBase kb, JsonNode e, ObjectNode norm, List<String> p) {

@@ -79,6 +79,12 @@ public final class Setup {
       String v = OdmLocator.version(Path.of(config.odm.ruleDesigner));
       out.println("   " + (v != null ? "ODM " + v : "no ODM rule engine found") + " at " + config.odm.ruleDesigner);
     } else out.println("   none");
+    odmkit.odm.Build build = new odmkit.odm.Build(config.odm.settings(), Paths.cache());
+    Path compiler = build.compilerJar();
+    if (compiler != null) {
+      if (config.odm.buildCommand == null) config.odm.buildCommand = compiler.toAbsolutePath().normalize().toString();
+      out.println("   IBM's rules compiler: " + compiler);
+    } else out.println("   IBM's rules compiler: not found (set odm.buildCommand to rules-compiler.jar in config.yaml; changes can't be applied without IBM's build)");
 
     out.println("4  Workspaces");
     List<Path> toAdd = new ArrayList<>(workspaces);

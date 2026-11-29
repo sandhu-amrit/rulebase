@@ -40,7 +40,7 @@ Setup walks through six steps and shows every change before it makes it:
 
 1. **Java**: the version odmkit runs on.
 2. **Folders**: `%USERPROFILE%\odmkit\` (settings, history, logs) and the index cache.
-3. **ODM**: your Rule Designer or ODM folder, if it finds one. Type `none` to skip: you can still ask questions and get proposals.
+3. **ODM**: your Rule Designer or ODM folder, if it finds one, and IBM's rules compiler (`buildcommand/rules-compiler/rules-compiler.jar` in the ODM install). Type `none` to skip: you can still ask questions and get proposals approved, but nothing can be applied without IBM's build.
 4. **Workspaces**: type each workspace folder. odmkit lists the decision services it finds in each one, including projects Eclipse imported from other folders.
 5. **Assistants**: Claude Code and Copilot in VS Code are connected through their own commands, or their config files when the command isn't there.
 6. **Skills**: the procedure the assistant follows is copied to the assistant's personal skills folder.
@@ -69,8 +69,12 @@ Give the assistant the requirement: *"Work this requirement: C:\requirements\loa
 2. It asks you the questions in the chat. Answer in your own words.
 3. odmkit asks **you** directly, in the assistant's window, whether the clauses say what the requirement means. The assistant can't answer this for you.
 4. Only then does it analyse each clause against the rules.
-5. It saves one proposal with the exact edits: each rule's text before and after, new rules, and the clauses that need nothing (already true, or missing from the vocabulary). odmkit checks every edit against the files and shows you the proposal it renders itself.
+5. It saves one proposal with the exact edits: each rule's text before and after, new rules, rules enabled or disabled, decision-table rows, what a ruleflow task runs, and the clauses that need nothing (already true, or missing from the vocabulary). odmkit checks every edit against the files, works out the exact new files, and shows you the proposal it renders itself, with the files it will write.
 6. You approve it, or reject it with a comment and get a new one. Nothing in the workspace changes before your approval.
+7. When you say so, the assistant applies it. odmkit copies the decision service's projects to a scratch folder, puts the new files there and runs IBM's build on that copy. Only if the build passes does it write the files into your workspace. A failed build changes nothing and shows you the compiler's errors.
+8. Refresh the projects in Rule Designer, check the change, and publish it to Decision Center as usual. Until you do, *"undo C4"* puts the files back (the most recent change first), again proven by IBM's build.
+
+Save or close the files odmkit names in Rule Designer before applying. If a file changes after you approve, odmkit refuses to apply and the assistant proposes again.
 
 If the Word document still has tracked changes, accept or reject them first. Requirements are kept in `%USERPROFILE%\odmkit\requirements\`.
 
@@ -78,7 +82,7 @@ If the Word document still has tracked changes, accept or reject them first. Req
 
 - **After a Decision Center sync or a branch switch:** nothing to do. odmkit re-indexes what changed before the next answer. Ask *what changed?* to see the drift.
 - **A new workspace:** `odmkit add <folder>`. Stop serving one: `odmkit remove <folder>`. See them all: `odmkit list`.
-- **A new release:** `odmkit upgrade odmkit-<version>.zip`, then `odmkit setup` to refresh the skills.
+- **A new release:** `odmkit upgrade odmkit-<version>.zip`, then `odmkit setup` to refresh the skills. Upgrade refuses while a change is applied and could still be undone: undo it, or ask the assistant to close it (keep it for good).
 - **Remove odmkit:** `odmkit uninstall` (it asks before deleting your history), then the `uninstall` script it names.
 
 ## 7. Troubleshooting
@@ -90,6 +94,9 @@ Start with `odmkit doctor`. Each check says what's wrong and how to fix it.
 | The assistant has no odmkit tools | It wasn't restarted, or the connection failed | Restart it; run `odmkit doctor` |
 | An answer lists files under `checked.errorSample` | Those files could not be read; a rule may hide there | Open them in Rule Designer, fix or re-sync |
 | `DS_REQUIRED` | Several decision services are registered | Tell the assistant which one |
+| `ODM_MISSING` when applying | IBM's build isn't set up | `odmkit doctor` names what to set: `odm.buildCommand` (the rules compiler) in `%USERPROFILE%\odmkit\config.yaml` |
+| Every build fails, even with no change | The build's command line doesn't suit your ODM install | Ask the assistant to run the `build` tool and read its log; set `odm.compilerArgs` and `odm.compilerProperties` (see the reference) |
+| `build-failed` after applying | IBM's build rejected the new rules; nothing was written | The assistant shows the errors and proposes a fix |
 | Rule Designer doesn't show a file changed outside it | Its refresh setting is off | Window > Preferences > General > Workspace > Refresh using native hooks or polling |
 
 ## 8. Reporting a problem

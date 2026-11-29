@@ -30,7 +30,14 @@ public final class ArtifactParser {
 
   /** Elements read explicitly; everything else that is a simple value becomes a property. */
   private static final Set<String> STRUCTURAL =
-      Set.of("name", "uuid", "locale", "definition", "rfModel", "body", "documentation", "status", "priority");
+      Set.of("name", "uuid", "locale", "definition", "rfModel", "body", "documentation", "status", "priority", "active");
+
+  /**
+   * The element holding a rule's enabled state: {@code <active>false</active>} leaves the rule out of
+   * the ruleset; absent or true means it runs. To be confirmed against a rule disabled in Rule Designer
+   * (0.3 work check); IBM's build after every edit catches a wrong guess.
+   */
+  public static final String ACTIVE = "active";
 
   private record Ctx(XNode node, Provenance provenance, String packageName, List<Warning> warnings) {}
 
@@ -85,6 +92,8 @@ public final class ArtifactParser {
     a.status = XNode.scalar(ctx.node, "status");
     a.locale = XNode.scalar(ctx.node, "locale");
     a.priority = XNode.scalar(ctx.node, "priority");
+    String active = XNode.scalar(ctx.node, ACTIVE);
+    if (active != null && active.strip().equalsIgnoreCase("false")) a.disabled = true;
     a.documentation = XNode.scalar(ctx.node, "documentation");
     a.properties = properties.isEmpty() ? null : properties;
     return a;

@@ -35,8 +35,32 @@ public final class Config {
 
   @JsonInclude(JsonInclude.Include.NON_NULL)
   public static final class Odm {
+    /** Rule Designer's (or ODM's studio) install folder. */
     public String ruleDesigner;
+    /** IBM's rules compiler: rules-compiler.jar, or the folder holding it. Found under the ODM install when null. */
     public String buildCommand;
+    /** The JDK (its home folder) to run the rules compiler with; null to find the one its manifest names. */
+    public String jdk;
+    /** The rules compiler's command line after the java executable; null for odmkit's default. */
+    public List<String> compilerArgs;
+    /** The properties odmkit writes for the rules compiler; null for odmkit's default. */
+    public Map<String, String> compilerProperties;
+    /** Rule Designer's headless build command line after its launcher; needed to use it as the build. */
+    public List<String> ruleDesignerArgs;
+    /** How long one build may take. */
+    public Integer buildTimeoutMinutes;
+
+    /** These settings as the build reads them. */
+    public odmkit.odm.OdmSettings settings() {
+      return new odmkit.odm.OdmSettings(
+          buildCommand == null ? null : Path.of(buildCommand),
+          ruleDesigner == null ? null : Path.of(ruleDesigner),
+          jdk == null ? null : Path.of(jdk),
+          compilerArgs,
+          compilerProperties,
+          ruleDesignerArgs,
+          java.time.Duration.ofMinutes(buildTimeoutMinutes == null ? 15 : buildTimeoutMinutes));
+    }
   }
 
   @JsonInclude(JsonInclude.Include.NON_NULL)

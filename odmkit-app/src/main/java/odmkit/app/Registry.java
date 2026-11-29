@@ -52,6 +52,12 @@ public final class Registry {
       return kb;
     }
 
+    /** Re-reads the files now, without waiting for the next freshness check: after odmkit itself wrote them. */
+    public synchronized KnowledgeBase refresh() {
+      session.refreshNow();
+      return kb();
+    }
+
     public synchronized ObjectNode drift() {
       KnowledgeBase kb = kb();
       ObjectNode o = Drift.compare(baseline, lastSnapshot);
@@ -121,7 +127,7 @@ public final class Registry {
   public static final class Unresolved extends RuntimeException {
     private static final long serialVersionUID = 1L;
     public final String code;
-    public final List<String> candidates;
+    public final transient List<String> candidates;
 
     Unresolved(String code, String message, List<String> candidates) {
       super(message);

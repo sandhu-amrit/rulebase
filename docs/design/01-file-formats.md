@@ -55,7 +55,12 @@ workspaces:
       loans: loan-eligibility # short name -> decision service id
 odm:
   ruleDesigner: C:\IBM\ODM96\studio # found by setup, or typed in
-  buildCommand: null # optional; headless Rule Designer is used when null
+  buildCommand: null # rules-compiler.jar or its folder; found under the ODM install when null
+  jdk: null # the JDK for the rules compiler; the one its jar names when null
+  compilerArgs: null # the compiler's command line; odmkit's default when null (REFERENCE.md)
+  compilerProperties: null # the .properties odmkit writes for it; odmkit's default when null
+  ruleDesignerArgs: null # Rule Designer's headless build command line; needed to use it
+  buildTimeoutMinutes: 15
 assistants:
   - name: claude-code # claude-code | copilot-vscode | generic
     connectedVia: command # command | config-file
@@ -72,8 +77,13 @@ defaults:
 | `workspaces[].extraProjects` | list of absolute paths | no       |                                                    |
 | `workspaces[].projectUuids`  | list of UUID           | yes      | Refreshed on every index                           |
 | `workspaces[].aliases`       | map string → string    | no       |                                                    |
-| `odm.ruleDesigner`           | absolute path or null  | no       | Null means ODM is absent: applying is refused      |
-| `odm.buildCommand`           | absolute path or null  | no       |                                                    |
+| `odm.ruleDesigner`           | absolute path or null  | no       | Rule Designer or ODM studio folder                 |
+| `odm.buildCommand`           | absolute path or null  | no       | The rules compiler jar or its folder               |
+| `odm.jdk`                    | absolute path or null  | no       | A JDK home folder                                  |
+| `odm.compilerArgs`           | list of strings        | no       | Placeholders as in REFERENCE.md                    |
+| `odm.compilerProperties`     | map string → string    | no       | Placeholders as in REFERENCE.md                    |
+| `odm.ruleDesignerArgs`       | list of strings        | no       | Without it, Rule Designer is not used as the build |
+| `odm.buildTimeoutMinutes`    | integer                | no       | Default 15                                         |
 | `assistants[]`               | list                   | no       | Written by setup; read by `doctor` and `uninstall` |
 | `defaults.locale`            | string                 | no       | Default `en_US`                                    |
 | `defaults.jobWaitSeconds`    | integer 5–110          | no       | Default 50                                         |
@@ -199,6 +209,8 @@ clauses:
 ```
 
 ## 1.7 Change folder: `changes/<decision-service>/C12/`
+
+> **As built in 0.3.** Changes are numbered across decision services, in `changes/C<n>/`. The record is one JSON file, `change.json`: `schemaVersion`, `id`, `decisionService`, `requirement`, `summary`, `status`, `hash` (SHA-256 over the decision service, `edits` and `files`), `edits` (the checked edits, each with `fileBefore`), `files` (each with `path`, `before`, `after`), `unchanged`, `warnings`, `approval` (`hash`, `via`, `at`, `comment`), `build` (`status`, `tool`, `seconds`, `projectSetSha256`, `at`, `errors`), `appliedAt`, `previousApplied`, `overwrittenFiles` and `history`. Beside it: `proposal.md` (rendered from the record), `diff.patch`, `backups/<sha256>`, `build.log` (`undo-build.log` for an undo), and `apply.journal` while an apply or undo runs. Stages: `proposed`, `approved`, `rejected`, `superseded`, `discarded`, `build-failed`, `applied`, `reverted`, `overwritten`, `closed`. The journal is as in 1.7.5, and each `write` line also carries `before`. Jobs are `jobs/J<n>.json` in the home folder. The layout below is the target for 0.7, when scenarios, tests and hand-off arrive.
 
 ```text
 C12/

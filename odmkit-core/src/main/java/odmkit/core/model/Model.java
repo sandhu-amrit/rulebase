@@ -105,6 +105,8 @@ public final class Model {
     public String status;
     public String locale;
     public String priority;
+    /** True when the rule's {@code active} property is false: Rule Designer leaves it out of the ruleset. Absent otherwise. */
+    public Boolean disabled;
     public Map<String, String> properties;
     public String documentation;
     public String bal;

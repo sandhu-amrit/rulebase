@@ -35,7 +35,7 @@ public final class Tools {
 
       For a requirement document or a policy, start with requirement_start: the requirement is written down as clauses with their source words, confirmed by the person (requirement_confirm asks them directly), and analysed clause by clause once every question is answered.
 
-      Before any edit, save the exact edits with change_propose and call change_approve: odmkit shows the person the proposal it renders and asks them to approve it. You cannot approve for them.
+      Before any edit, save the exact edits with change_propose and call change_approve: odmkit shows the person the proposal it renders and asks them to approve it. You cannot approve for them. When the person says to apply it, call change_apply: odmkit runs IBM's build on a copy holding the new files and writes the workspace only if it passes. Never edit rule files with your own tools.
 
       Every answer ends with "checked": what was indexed, when, and any file that could not be read. Tell the user about errors there; an unread file can hide a rule.
       Never invent vocabulary. If a term is missing, report it as a vocabulary gap.""";
@@ -212,7 +212,18 @@ public final class Tools {
     return d;
   }
 
+  /** The tools, with odmkit's home and cache folders and the build settings from config.yaml. */
   public static List<SyncToolSpecification> specs(Registry registry) {
+    odmkit.app.config.Config config;
+    try {
+      config = odmkit.app.config.Config.load(odmkit.app.config.Paths.config());
+    } catch (RuntimeException e) {
+      config = new odmkit.app.config.Config();
+    }
+    return specs(registry, odmkit.app.config.Paths.home(), odmkit.app.config.Paths.cache(), config.odm.settings(), config.defaults.jobWaitSeconds);
+  }
+
+  public static List<SyncToolSpecification> specs(Registry registry, java.nio.file.Path home, java.nio.file.Path cache, odmkit.odm.OdmSettings odm, int waitSeconds) {
     List<SyncToolSpecification> out = new ArrayList<>();
     out.add(
         spec(
@@ -251,9 +262,12 @@ public final class Tools {
               if (!registry.problems().isEmpty()) o.set("problems", ModelExporter.JSON.valueToTree(registry.problems()));
               return o;
             }));
-    odmkit.requirements.RequirementStore requirements = new odmkit.requirements.RequirementStore(odmkit.app.config.Paths.home().resolve("requirements"));
+    odmkit.requirements.RequirementStore requirements = new odmkit.requirements.RequirementStore(home.resolve("requirements"));
     out.addAll(RequirementTools.specs(requirements));
-    out.addAll(ChangeTools.specs(registry, requirements, new odmkit.changes.ChangeStore(odmkit.app.config.Paths.home().resolve("changes"))));
+    odmkit.changes.ChangeStore changes = new odmkit.changes.ChangeStore(home.resolve("changes"));
+    odmkit.changes.apply.ApplyCoordinator coordinator = new odmkit.changes.apply.ApplyCoordinator(changes, home, cache, new odmkit.odm.Build(odm, cache));
+    ChangeTools.recoverAll(registry, changes, coordinator);
+    out.addAll(ChangeTools.specs(registry, requirements, changes, coordinator, new odmkit.changes.jobs.Jobs(home.resolve("jobs")), waitSeconds));
     for (Def def : defs()) {
       out.add(
           spec(
@@ -266,6 +280,9 @@ public final class Tools {
     }
     return out;
   }
+
+  /** Tools that change rule files: the assistant should ask the person before calling them. */
+  static final java.util.Set<String> DESTRUCTIVE = java.util.Set.of("change_apply", "change_undo");
 
   static SyncToolSpecification spec(
       String name,
@@ -293,7 +310,7 @@ public final class Tools {
         McpSchema.Tool.builder(name, schema)
             .title(title)
             .description(description)
-            .annotations(new McpSchema.ToolAnnotations(title, readOnly, false, readOnly, false, null))
+            .annotations(new McpSchema.ToolAnnotations(title, readOnly, DESTRUCTIVE.contains(name), readOnly, false, null))
             .build();
     return SyncToolSpecification.builder()
         .tool(tool)
@@ -329,6 +346,10 @@ public final class Tools {
       return error(e.code, o);
     } catch (odmkit.changes.ChangeStore.ChangeException e) {
       ObjectNode o = ModelExporter.JSON.createObjectNode();
+      o.put("error", e.getMessage());
+      return error(e.code, o);
+    } catch (odmkit.changes.apply.ApplyCoordinator.Refused e) {
+      ObjectNode o = e.detail != null ? e.detail.deepCopy() : ModelExporter.JSON.createObjectNode();
       o.put("error", e.getMessage());
       return error(e.code, o);
     } catch (ToolError e) {
@@ -400,6 +421,10 @@ public final class Tools {
       case "change_propose" -> a.path("change").asString() + " proposed";
       case "change_approve" -> a.path("approved").asBoolean() ? a.path("change").asString() + " approved" : a.path("change").asString() + " rejected";
       case "change_status" -> a.has("changes") ? a.path("changes").size() + " change(s)" : a.path("change").asString() + " is " + a.path("status").asString();
+      case "change_apply", "change_undo" -> a.has("job") && "running".equals(a.path("state").asString()) ? "job " + a.path("job").asString() + " is running" : a.path("change").asString() + " is " + a.path("status").asString();
+      case "change_discard", "change_close" -> a.path("change").asString() + " is " + a.path("status").asString();
+      case "build" -> a.has("state") ? "job " + a.path("job").asString() + " is running" : "IBM build " + a.path("status").asString();
+      case "job_wait" -> "job " + a.path("job").asString() + " is " + a.path("state").asString();
       case "requirement_start" -> "requirement " + a.path("id").asString() + " created; convert it to the standard format";
       case "requirement_save" -> a.path("id").asString() + " saved, version " + a.path("version").asString() + ", " + a.path("clauses").size() + " clause(s)";
       case "requirement_confirm" -> a.path("confirmed").asBoolean() ? a.path("id").asString() + " confirmed" : a.path("id").asString() + " needs changes";
