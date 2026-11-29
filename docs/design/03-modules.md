@@ -5,7 +5,7 @@ odmkit is one Maven multi-module build (Java 17, group id `odmkit`). Each module
 | Module                | Component                                | Depends on                               | Third-party libraries                 |
 | --------------------- | ---------------------------------------- | ---------------------------------------- | ------------------------------------- |
 | `odmkit-core`         | C1 knowledge base                        | —                                        | Jackson, sqlite-jdbc, ASM, JavaParser |
-| `odmkit-requirements` | C9 requirements                          | core                                     | Apache POI, Jackson                   |
+| `odmkit-requirements` | C9 requirements                          | core                                     | Jackson                              |
 | `odmkit-odm-runner`   | C4, child-process side                   | —                                        | Jackson (shaded)                      |
 | `odmkit-odm`          | C4, odmkit side                          | core, odm-runner (protocol classes only) | —                                     |
 | `odmkit-author`       | C3 writers and preview rendering         | core                                     | —                                     |
@@ -61,7 +61,7 @@ public interface KnowledgeBase extends AutoCloseable {
 
 | Package                       | Main types                                                                                                             |
 | ----------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `odmkit.requirements.extract` | `DocxExtractor` (POI: text with positions; refuses tracked changes, ignores comments), `TextExtractor`                 |
+| `odmkit.requirements.extract` | `DocxReader` (reads the .docx XML directly, with no extra library: headings, paragraphs, list items and tables in order; counts tracked changes so a document with them is refused; ignores comments), `TextExtractor`                 |
 | `odmkit.requirements.format`  | `StandardFormatParser` and `StandardFormatValidator` for `requirement.md` (section 1.6), `ClauseDiff` between versions |
 | `odmkit.requirements.store`   | `RequirementStore` (folders, `record.yaml`, counter), `RequirementRecord`                                              |
 

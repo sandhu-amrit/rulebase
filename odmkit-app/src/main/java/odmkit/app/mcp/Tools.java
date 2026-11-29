@@ -33,6 +33,8 @@ public final class Tools {
       4. Use get_artifact for the full rule or the specific table rows, and get_impact for what else a change touches.
       5. Before proposing a ruleflow change, call get_ruleflow_paths: it gives the running order and the conditions on every path to each task.
 
+      For a requirement document or a policy, start with requirement_start: the requirement is written down as clauses with their source words, confirmed by the person (requirement_confirm asks them directly), and analysed clause by clause once every question is answered.
+
       Every answer ends with "checked": what was indexed, when, and any file that could not be read. Tell the user about errors there; an unread file can hide a rule.
       Never invent vocabulary. If a term is missing, report it as a vocabulary gap.""";
 
@@ -247,6 +249,7 @@ public final class Tools {
               if (!registry.problems().isEmpty()) o.set("problems", ModelExporter.JSON.valueToTree(registry.problems()));
               return o;
             }));
+    out.addAll(RequirementTools.specs(new odmkit.requirements.RequirementStore(odmkit.app.config.Paths.home().resolve("requirements"))));
     for (Def def : defs()) {
       out.add(
           spec(
@@ -260,13 +263,24 @@ public final class Tools {
     return out;
   }
 
-  private static SyncToolSpecification spec(
+  static SyncToolSpecification spec(
       String name,
       String title,
       String description,
       Map<String, Object> properties,
       List<String> required,
-      BiFunction<Object, Map<String, Object>, ObjectNode> run) {
+      BiFunction<io.modelcontextprotocol.server.McpSyncServerExchange, Map<String, Object>, ObjectNode> run) {
+    return spec(name, title, description, properties, required, true, run);
+  }
+
+  static SyncToolSpecification spec(
+      String name,
+      String title,
+      String description,
+      Map<String, Object> properties,
+      List<String> required,
+      boolean readOnly,
+      BiFunction<io.modelcontextprotocol.server.McpSyncServerExchange, Map<String, Object>, ObjectNode> run) {
     Map<String, Object> schema = new LinkedHashMap<>();
     schema.put("type", "object");
     schema.put("properties", properties);
@@ -275,17 +289,18 @@ public final class Tools {
         McpSchema.Tool.builder(name, schema)
             .title(title)
             .description(description)
-            .annotations(new McpSchema.ToolAnnotations(title, true, false, true, false, null))
+            .annotations(new McpSchema.ToolAnnotations(title, readOnly, false, readOnly, false, null))
             .build();
     return SyncToolSpecification.builder()
         .tool(tool)
-        .callHandler((exchange, request) -> call(name, run, request.arguments() == null ? Map.of() : request.arguments()))
+        .callHandler((exchange, request) -> call(name, run, exchange, request.arguments() == null ? Map.of() : request.arguments()))
         .build();
   }
 
-  static McpSchema.CallToolResult call(String name, BiFunction<Object, Map<String, Object>, ObjectNode> run, Map<String, Object> args) {
+  static McpSchema.CallToolResult call(
+      String name, BiFunction<io.modelcontextprotocol.server.McpSyncServerExchange, Map<String, Object>, ObjectNode> run, io.modelcontextprotocol.server.McpSyncServerExchange exchange, Map<String, Object> args) {
     long start = System.nanoTime();
-    McpSchema.CallToolResult result = answer(name, run, args);
+    McpSchema.CallToolResult result = answer(name, run, exchange, args);
     Object ds = args.get("decision_service");
     String outcome = Boolean.TRUE.equals(result.isError()) ? "error " + errorCodeOf(result) : "ok";
     odmkit.app.logging.FileLog.event("tool", name + " ds=" + (ds == null ? "-" : ds) + " ms=" + (System.nanoTime() - start) / 1_000_000 + " " + outcome);
@@ -298,11 +313,20 @@ public final class Tools {
     return "?";
   }
 
-  private static McpSchema.CallToolResult answer(String name, BiFunction<Object, Map<String, Object>, ObjectNode> run, Map<String, Object> args) {
+  private static McpSchema.CallToolResult answer(
+      String name, BiFunction<io.modelcontextprotocol.server.McpSyncServerExchange, Map<String, Object>, ObjectNode> run, io.modelcontextprotocol.server.McpSyncServerExchange exchange, Map<String, Object> args) {
     try {
-      ObjectNode answer = run.apply(null, args);
+      ObjectNode answer = run.apply(exchange, args);
       if (answer.has("error") && answer.get("error").isString()) return error(errorCode(answer.get("error").asString()), answer);
       return McpSchema.CallToolResult.builder().structuredContent(toMap(answer)).addTextContent(summary(name, answer)).build();
+    } catch (odmkit.requirements.RequirementStore.RequirementException e) {
+      ObjectNode o = ModelExporter.JSON.createObjectNode();
+      o.put("error", e.getMessage());
+      return error(e.code, o);
+    } catch (ToolError e) {
+      ObjectNode o = e.detail != null ? e.detail.deepCopy() : ModelExporter.JSON.createObjectNode();
+      o.put("error", e.getMessage());
+      return error(e.code, o);
     } catch (Registry.Unresolved e) {
       ObjectNode o = ModelExporter.JSON.createObjectNode();
       o.put("error", e.getMessage());
@@ -312,6 +336,19 @@ public final class Tools {
       ObjectNode o = ModelExporter.JSON.createObjectNode();
       o.put("error", "odmkit could not answer: " + e.getMessage());
       return error("INTERNAL", o);
+    }
+  }
+
+  /** An error a tool raises with its contract code and optional detail. */
+  public static final class ToolError extends RuntimeException {
+    private static final long serialVersionUID = 1L;
+    final String code;
+    final ObjectNode detail;
+
+    public ToolError(String code, String message, ObjectNode detail) {
+      super(message);
+      this.code = code;
+      this.detail = detail;
     }
   }
 
@@ -352,6 +389,10 @@ public final class Tools {
       case "get_ruleflow_paths" -> a.path("ruleflows").size() + " ruleflow(s)";
       case "drift" -> a.path("added").size() + " added, " + a.path("changed").size() + " changed, " + a.path("removed").size() + " removed";
       case "check" -> a.path("gates").size() + " gates";
+      case "requirement_start" -> "requirement " + a.path("id").asString() + " created; convert it to the standard format";
+      case "requirement_save" -> a.path("id").asString() + " saved, version " + a.path("version").asString() + ", " + a.path("clauses").size() + " clause(s)";
+      case "requirement_confirm" -> a.path("confirmed").asBoolean() ? a.path("id").asString() + " confirmed" : a.path("id").asString() + " needs changes";
+      case "requirement_status" -> a.has("requirements") ? a.path("requirements").size() + " requirement(s)" : a.path("id").asString() + (a.path("ready").asBoolean() ? " is ready for analysis" : " is not ready yet");
       default -> name + " answered";
     } + "; the structured result has the details.";
   }

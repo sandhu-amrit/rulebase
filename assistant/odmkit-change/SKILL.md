@@ -18,7 +18,7 @@ Start with `list_decision_services`, and pass the right `decision_service` to ev
 | The person asks…                                                                          | Do                                                               |
 | ----------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
 | for a new or changed requirement ("decline applicants whose…", "raise the threshold to…") | **Requirement**, below                                           |
-| for a requirement with several clauses (a policy, a list of changes)                      | Read `large-requirement.md` in this skill's folder and follow it |
+| for a requirement document, a policy, or a requirement with several clauses | Use the `odmkit-requirement` skill: it records the clauses, gets them confirmed, then follows the **Requirement** steps here clause by clause |
 | to change a ruleflow, or the answer sits in a ruleflow                                    | Use the `odmkit-ruleflow` skill                                  |
 | what changing a rule, package, ruleflow or BOM member affects                             | `get_impact`, then report as in step 5                           |
 

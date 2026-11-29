@@ -61,14 +61,25 @@ Open your assistant (restart VS Code or start a new Claude Code session) and ask
 
 When several decision services are registered, the assistant names the one it uses, or asks you.
 
-## 5. Day to day
+## 5. Work a requirement
+
+Give the assistant the requirement: *"Work this requirement: C:\requirements\loan-policy.docx"* (or paste the text).
+
+1. The assistant writes it down as numbered clauses, each quoting the words it comes from, and lists what is unclear as questions.
+2. It asks you the questions in the chat. Answer in your own words.
+3. odmkit asks **you** directly, in the assistant's window, whether the clauses say what the requirement means. The assistant can't answer this for you.
+4. Only then does it analyse each clause against the rules, and write one proposal: what to change, what to add, what's missing from the vocabulary, and what's already true.
+
+If the Word document still has tracked changes, accept or reject them first. Requirements are kept in `%USERPROFILE%\odmkit\requirements\`.
+
+## 6. Day to day
 
 - **After a Decision Center sync or a branch switch:** nothing to do. odmkit re-indexes what changed before the next answer. Ask *what changed?* to see the drift.
 - **A new workspace:** `odmkit add <folder>`. Stop serving one: `odmkit remove <folder>`. See them all: `odmkit list`.
 - **A new release:** `odmkit upgrade odmkit-<version>.zip`, then `odmkit setup` to refresh the skills.
 - **Remove odmkit:** `odmkit uninstall` (it asks before deleting your history), then the `uninstall` script it names.
 
-## 6. Troubleshooting
+## 7. Troubleshooting
 
 Start with `odmkit doctor`. Each check says what's wrong and how to fix it.
 
@@ -79,7 +90,7 @@ Start with `odmkit doctor`. Each check says what's wrong and how to fix it.
 | `DS_REQUIRED` | Several decision services are registered | Tell the assistant which one |
 | Rule Designer doesn't show a file changed outside it | Its refresh setting is off | Window > Preferences > General > Workspace > Refresh using native hooks or polling |
 
-## 7. Reporting a problem
+## 8. Reporting a problem
 
 Rule content should never leave your machine. To share a problem, make an anonymized copy:
 

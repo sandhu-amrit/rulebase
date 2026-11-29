@@ -36,6 +36,21 @@ Every tool except `odmkit_version` and `list_decision_services` takes `decision_
 | `check` | — | The index's own quality gates |
 | `odmkit_version` | — | The running version |
 
+### Requirement tools
+
+A requirement is written down as clauses, each quoting the words it comes from, confirmed by you, and analysed clause by clause. These tools change no rules.
+
+| Tool | Inputs | Does |
+| --- | --- | --- |
+| `requirement_start` | `file` (a `.docx` or `.txt`) or `text`, `title` | Creates `R<n>` and returns its text with line numbers, plus the standard format to fill in. Refuses a Word document with tracked changes |
+| `requirement_save` | `id`, `markdown` | Checks and saves the standard form: fixed sections, a `> Source:` quote for every clause. A form with problems is not saved; every problem is listed. Saving never confirms |
+| `requirement_confirm` | `id`, `chat_confirmation` | Asks you directly whether the clauses are right (Confirm, or Needs changes with a comment). Where the assistant can't show the question, your own words from the chat are recorded instead |
+| `requirement_answer` | `id`, `clause`, `answer` | Records your answer to an open question |
+| `requirement_classify` | `id`, `clause`, `classification`, `suggestion` | Records the analysis of a clause; only once the requirement is confirmed and the clause has no open questions |
+| `requirement_status` | `id` | One requirement in full, or every requirement with its state |
+
+The standard form, `requirement.md`, has a header and four sections in this order: **Clauses** (`### R7.1 <title>`, a statement, then `> Source: "<exact words>"`), **Examples** (`### R7.1-E1` with `- Given:` and `- Expect:`), **Open questions** and **Answers** (`- R7.1: <text>`). A section with nothing in it holds `None.`
+
 Each result is structured content plus a one-line summary for assistants that read only text.
 
 ### Errors
@@ -50,6 +65,12 @@ An error sets `isError` and returns `{ "error": { "code", "message", … } }`, k
 | `NOT_FOUND` | No artifact, class, ruleflow or operation by that name |
 | `AMBIGUOUS` | The name matches several artifacts (all listed) |
 | `INPUT_INVALID` | The input isn't a valid vocabulary phrase (the reason is given) |
+| `TRACKED_CHANGES`, `UNREADABLE` | The requirement document can't be read as it is (accept or reject tracked changes; save as `.docx`) |
+| `FORMAT` | The standard form has problems (all listed); it was not saved |
+| `REQUIREMENT_UNCONFIRMED`, `OPEN_QUESTIONS` | The requirement isn't confirmed yet, or a clause still has unanswered questions |
+| `ELICITATION_UNAVAILABLE` | The assistant can't show odmkit's question; confirm in the chat instead |
+| `NOT_NOW` | You didn't answer odmkit's question (or it timed out); nothing was recorded |
+| `SCHEMA_VERSION` | A record from another odmkit version; it stays readable as text |
 | `INTERNAL` | A bug; the message says what failed |
 
 ## Reading answers
@@ -67,6 +88,7 @@ An error sets `isError` and returns `{ "error": { "code", "message", … } }`, k
 | Location | Holds |
 | --- | --- |
 | `%USERPROFILE%\odmkit\config.yaml` (`~/odmkit/` elsewhere) | Registered workspaces, ODM folder, connected assistants, defaults |
+| `%USERPROFILE%\odmkit\requirements\R<n>\` | A requirement: `original/`, `original.txt`, `requirement.md` (the standard form; earlier confirmed versions as `requirement.v<k>.md`), `record.yaml` (classifications, confirmations) |
 | `%USERPROFILE%\odmkit\logs\` | Logs; no rule content |
 | `%LOCALAPPDATA%\odmkit\cache\` (`~/Library/Caches/odmkit/`, `~/.cache/odmkit/`) | Disposable: drift snapshots |
 | `%LOCALAPPDATA%\Programs\odmkit\` (`~/.local/share/odmkit/`) | The program: a launcher, `current`, and one folder per version |

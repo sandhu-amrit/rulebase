@@ -1,4 +1,5 @@
 odmkit-ask/SKILL.md
 odmkit-change/SKILL.md
 odmkit-change/large-requirement.md
+odmkit-requirement/SKILL.md
 odmkit-ruleflow/SKILL.md
