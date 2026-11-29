@@ -93,6 +93,10 @@ public final class KnowledgeBase {
   private final Map<String, List<Phrase>> phrasesByMember = new LinkedHashMap<>();
   private final Map<String, List<String>> rulesByNormalizedName = new LinkedHashMap<>();
   private final Map<String, FlowAnalysis> flows = new LinkedHashMap<>();
+  /** Rules in each package and its sub-packages, in model order. */
+  private final Map<String, List<String>> rulesUnderPackage = new LinkedHashMap<>();
+  /** Rules a task selects individually (flow#task to rule ids), in edge order. */
+  private final Map<String, List<String>> rulesSelectedByTask = new LinkedHashMap<>();
 
   public static KnowledgeBase of(Indexer.Built built) {
     var scan = built.scan();
@@ -174,6 +178,19 @@ public final class KnowledgeBase {
     for (Phrase phrase : model.phrases.values())
       if (phrase.memberId != null) phrasesByMember.computeIfAbsent(phrase.memberId, k -> new ArrayList<>()).add(phrase);
     for (Artifact a : model.artifacts.values()) if (a.type.equals("ruleflow")) flows.put(a.id, Flow.analyze(a));
+    for (Artifact a : model.artifacts.values()) {
+      if (!a.isRule() || a.packageName.isEmpty()) continue;
+      String pkg = a.packageName;
+      while (true) {
+        rulesUnderPackage.computeIfAbsent(pkg, k -> new ArrayList<>()).add(a.id);
+        int dot = pkg.lastIndexOf('.');
+        if (dot < 0) break;
+        pkg = pkg.substring(0, dot);
+      }
+    }
+    for (Edge edge : model.edges)
+      if (edge.type.equals("SELECTS") && !edge.to.startsWith("pkg:"))
+        rulesSelectedByTask.computeIfAbsent(edge.from, k -> new ArrayList<>()).add(edge.to);
     for (Edge edge : model.edges) {
       switch (edge.type) {
         case "SELECTS" -> {
@@ -1654,11 +1671,8 @@ public final class KnowledgeBase {
           break;
         }
     Set<String> ids = new LinkedHashSet<>();
-    if (task != null)
-      for (String pkg : task.packages)
-        for (Artifact rule : rules()) if (rule.packageName.equals(pkg) || rule.packageName.startsWith(pkg + ".")) ids.add(rule.id);
-    for (Edge edge : model.edges)
-      if (edge.type.equals("SELECTS") && edge.from.equals(flow.id + "#" + taskId) && !edge.to.startsWith("pkg:")) ids.add(edge.to);
+    if (task != null) for (String pkg : task.packages) ids.addAll(rulesUnderPackage.getOrDefault(pkg, List.of()));
+    ids.addAll(rulesSelectedByTask.getOrDefault(flow.id + "#" + taskId, List.of()));
     return new ArrayList<>(ids);
   }
 
