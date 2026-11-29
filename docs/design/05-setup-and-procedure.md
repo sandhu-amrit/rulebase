@@ -4,7 +4,7 @@ This section defines what the command line (C7) and setup (C5) do, step by step,
 
 ## 5.1 The launcher
 
-The release zip holds `odmkit.jar`, `odmkit.cmd`, `odmkit` (a shell script), `install.cmd`, `install.sh` and `assistant/`. The launcher picks Java in this order and refuses anything older than 17:
+The release zip holds `odmkit.jar`, `odmkit.cmd`, `odmkit` (a shell script), `install.cmd`, `install.sh` and `assistant/`. The launcher picks Java in this order and refuses anything older than 17 (the rule runner uses the ODM install's own Java instead; section 3.4):
 
 1. `ODMKIT_JAVA` (a path to `java`), if set;
 2. `JAVA_HOME`, unless it is ODM's bundled IBM JDK, which is often older or incomplete; `doctor` explains when it skips it;
