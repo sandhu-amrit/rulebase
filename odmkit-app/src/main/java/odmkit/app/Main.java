@@ -5,6 +5,7 @@ import odmkit.app.logging.StdoutGuard;
 import odmkit.app.mcp.McpMain;
 import picocli.CommandLine;
 import picocli.CommandLine.Command;
+import picocli.CommandLine.Option;
 
 /** The odmkit command line. Rule work happens through the MCP server; the commands here start it and support it. */
 @Command(
@@ -20,7 +21,8 @@ import picocli.CommandLine.Command;
       Commands.ListCommand.class,
       Commands.DoctorCommand.class,
       Commands.Upgrade.class,
-      Commands.Uninstall.class
+      Commands.Uninstall.class,
+      Commands.Anonymize.class
     })
 public final class Main implements Callable<Integer> {
 
@@ -41,7 +43,7 @@ public final class Main implements Callable<Integer> {
   /** Starts the MCP server over stdio. Assistants run this; it isn't meant to be run by hand. */
   @Command(name = "mcp", description = "Run the MCP server over stdio (started by your assistant).")
   static final class Mcp implements Callable<Integer> {
-    @picocli.CommandLine.Option(
+    @Option(
         names = "--workspace",
         description = "Serve this workspace too (repeatable), besides those in config.yaml.")
     java.util.List<java.nio.file.Path> workspaces = new java.util.ArrayList<>();

@@ -209,6 +209,30 @@ final class Commands {
     }
   }
 
+  @Command(name = "anonymize", description = "Write a copy of a workspace with every business word, string and number replaced, keeping its structure, to share a problem without rule content.")
+  static final class Anonymize implements Callable<Integer> {
+    @Parameters(index = "0", paramLabel = "WORKSPACE", description = "A workspace or decision service project folder.")
+    Path workspace;
+
+    @Parameters(index = "1", paramLabel = "OUT", description = "An empty folder for the copy.")
+    Path target;
+
+    @Override
+    public Integer call() {
+      PrintWriter o = out();
+      odmkit.core.Anonymizer.Result r = odmkit.core.Anonymizer.anonymize(workspace, target);
+      o.println("Wrote " + r.files() + " files to " + r.out() + " (" + r.words() + " words replaced).");
+      o.println(String.format("%-20s %10s %10s", "", "original", "copy"));
+      for (odmkit.core.Anonymizer.Row row : r.comparison())
+        o.println(String.format("%-20s %10d %10d%s", row.metric(), row.original(), row.anonymized(), row.original() == row.anonymized() ? "" : "   <- differs"));
+      o.println(
+          r.ok()
+              ? "The copy indexes exactly like the original. Check it holds nothing you can't share before sending it."
+              : "The copy does not index like the original: anonymizing changed meaning. Report the rows marked 'differs' instead of the copy.");
+      return r.ok() ? 0 : 1;
+    }
+  }
+
   /** Removes version folders other than the current one (left over by an upgrade). */
   static void pruneVersions() {
     String current = Launcher.currentVersion();
