@@ -1,4 +1,72 @@
 {
+ "answers": {
+  "findChangeCandidates": {
+   "": {
+    "add": [],
+    "modify": [],
+    "requested": [],
+    "vocabularyGaps": []
+   },
+   "something that is not there": {
+    "add": [],
+    "modify": [],
+    "requested": [],
+    "vocabularyGaps": [
+     {
+      "closest": [],
+      "meaning": "not in the vocabulary: a BOM change is needed before a rule can use it",
+      "term": "something that is not there"
+     }
+    ]
+   }
+  },
+  "findTerms": {
+   "debt ratio": {
+    "glossary": [],
+    "note": "No term matched. Try other words, or browse with list_terms: if a term is not listed there, it is not in the vocabulary.",
+    "query": "debt ratio",
+    "terms": []
+   },
+   "zzz unknown words": {
+    "glossary": [],
+    "note": "No term matched. Try other words, or browse with list_terms: if a term is not listed there, it is not in the vocabulary.",
+    "query": "zzz unknown words",
+    "terms": []
+   }
+  },
+  "getArtifact": {},
+  "listTerms": {
+   "": {
+    "classes": [],
+    "hint": "Call list_terms with class=<fqn> to see its members and phrases.",
+    "offset": 0,
+    "total": 0
+   }
+  },
+  "searchRules": {
+   "eligibility check": [],
+   "minimum": []
+  },
+  "validatePhrases": {
+   "the colour of the moon is blue": {
+    "ok": false,
+    "results": [
+     {
+      "note": "No vocabulary term found in this phrase.",
+      "ok": false,
+      "phrase": "the colour of the moon is blue",
+      "suggestions": {},
+      "terms": [],
+      "unknownWords": [
+       "colour",
+       "moon",
+       "blue"
+      ]
+     }
+    ]
+   }
+  }
+ },
  "decisionService": "AdsProject",
  "derived": {
   "decisionServices": {

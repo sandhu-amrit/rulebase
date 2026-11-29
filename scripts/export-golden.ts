@@ -16,6 +16,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildWorkspace } from "../src/indexer.ts";
+import type { KnowledgeBase } from "../src/kb.ts";
+import type { Artifact } from "../src/model.ts";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const FIXTURES = path.join(ROOT, "fixtures");
@@ -57,6 +59,70 @@ function answer(value: unknown): unknown {
     return rest;
   }
   return value;
+}
+
+/** Questions every tool is asked, generated from the fixture's own model so each fixture tests itself. */
+export function questions(kb: KnowledgeBase, artifacts: Artifact[]) {
+  const model = kb.model;
+  const phrases = sortedBy([...model.phrases.values()], (item) => item.id).filter(
+    (item) => item.kind === "navigation" || item.kind === "action",
+  );
+  const filled = (text: string) => text.replace(/<([^>]*)>/g, (_, label: string) => `the ${label}`);
+  const classes = sortedBy([...model.classes.values()], (item) => item.fqn);
+  const members = sortedBy([...model.members.values()], (item) => item.id);
+  const rules = artifacts.filter((item) => item.type === "actionRule");
+  const tables = artifacts.filter((item) => item.type === "decisionTable");
+  const termQueries = [
+    ...classes.map((item) => item.label ?? item.name),
+    ...members.map((item) => item.name),
+    ...phrases.slice(0, 20).map((item) => filled(item.text)),
+    ...classes.map((item) => (item.label ?? item.name).slice(0, -1)),
+    "debt ratio",
+    "zzz unknown words",
+  ];
+  const validations = [
+    ...rules.flatMap((item) =>
+      [item.conditions, item.actions].filter((text): text is string => Boolean(text)),
+    ),
+    ...tables.flatMap((item) => (item.columns ?? []).map((column) => column.template)),
+    ...phrases.slice(0, 20).map((item) => filled(item.text)),
+    "the colour of the moon is blue",
+  ];
+  const candidateTerms = [
+    ...phrases.slice(0, 15).map((item) => [filled(item.text)]),
+    members.slice(0, 3).map((item) => item.name),
+    ["something that is not there"],
+  ];
+  return {
+    artifact: artifacts.map((item) => item.id),
+    terms: [...new Set(termQueries)].filter(Boolean),
+    validate: [...new Set(validations)].filter(Boolean),
+    candidates: candidateTerms,
+    search: [...rules.map((item) => item.name), "minimum", "eligibility check"],
+    classes: classes.map((item) => item.fqn),
+  };
+}
+
+function answers(kb: KnowledgeBase, artifacts: Artifact[]) {
+  const q = questions(kb, artifacts);
+  const named = <T>(keys: string[], f: (key: string) => T) =>
+    Object.fromEntries(keys.map((key) => [key, f(key)]));
+  return {
+    getArtifact: named(q.artifact, (id) => answer(kb.getArtifact({ id }))),
+    findTerms: named(q.terms, (query) => answer(kb.findTerms({ query }))),
+    validatePhrases: named(q.validate, (text) => answer(kb.validatePhrases({ phrases: [text] }))),
+    findChangeCandidates: Object.fromEntries(
+      q.candidates.map((terms) => [
+        terms.join(" | "),
+        answer(kb.findChangeCandidates({ terms, requirement: terms.join(" ") })),
+      ]),
+    ),
+    searchRules: named(q.search, (query) => kb.searchRules(query, 10)),
+    listTerms: {
+      "": answer(kb.listTerms({})),
+      ...named(q.classes, (name) => answer(kb.listTerms({ class: name }))),
+    },
+  };
 }
 
 function exportFixture(folder: string): string {
@@ -110,6 +176,7 @@ function exportFixture(folder: string): string {
       decisionServices: answer(kb.listDecisionServices()),
       warnings: kb.warnings(),
     },
+    answers: answers(kb, artifacts),
   };
   return JSON.stringify(canonical(document), null, 1) + "\n";
 }

@@ -1,4 +1,3998 @@
 {
+ "answers": {
+  "findChangeCandidates": {
+   "Gold": {
+    "add": [
+     {
+      "operations": [],
+      "package": "tiers",
+      "selectedBy": [
+       "ruleflow 'flow' task 'Tiers'"
+      ],
+      "similarRules": [
+       {
+        "id": "r-2",
+        "name": "seniors",
+        "package": "tiers",
+        "path": "ShopRules/rules/tiers/seniors.brl",
+        "project": "ShopRules",
+        "type": "actionRule"
+       },
+       {
+        "id": "r-1",
+        "name": "upgrade",
+        "package": "tiers",
+        "path": "ShopRules/rules/tiers/upgrade.brl",
+        "project": "ShopRules",
+        "type": "actionRule"
+       }
+      ]
+     }
+    ],
+    "modify": [
+     {
+      "coverage": "1/1 terms",
+      "id": "r-2",
+      "name": "seniors",
+      "package": "tiers",
+      "path": "ShopRules/rules/tiers/seniors.brl",
+      "project": "ShopRules",
+      "reasons": [
+       "actions uses \"Gold\""
+      ],
+      "runs": [
+       "ruleflow 'flow' task 'Tiers'"
+      ],
+      "type": "actionRule"
+     },
+     {
+      "coverage": "1/1 terms",
+      "id": "r-1",
+      "name": "upgrade",
+      "package": "tiers",
+      "path": "ShopRules/rules/tiers/upgrade.brl",
+      "project": "ShopRules",
+      "reasons": [
+       "actions uses \"Gold\""
+      ],
+      "runs": [
+       "ruleflow 'flow' task 'Tiers'"
+      ],
+      "type": "actionRule"
+     }
+    ],
+    "requested": [
+     {
+      "resolvedTo": [
+       "shop.Customer.Tier.GOLD"
+      ],
+      "term": "Gold",
+      "via": "phrase text"
+     }
+    ],
+    "vocabularyGaps": []
+   },
+   "Silver": {
+    "add": [
+     {
+      "operations": [],
+      "package": "offers",
+      "selectedBy": [
+       "ruleflow 'flow' task 'Offers'"
+      ],
+      "similarRules": [
+       {
+        "id": "r-4",
+        "name": "nearby friend",
+        "package": "offers",
+        "path": "ShopRules/rules/offers/nearby friend.brl",
+        "project": "ShopRules",
+        "type": "actionRule"
+       },
+       {
+        "id": "r-3",
+        "name": "cheap items",
+        "package": "offers",
+        "path": "ShopRules/rules/offers/cheap items.brl",
+        "project": "ShopRules",
+        "type": "actionRule"
+       }
+      ]
+     },
+     {
+      "operations": [],
+      "package": "tiers",
+      "selectedBy": [
+       "ruleflow 'flow' task 'Tiers'"
+      ],
+      "similarRules": [
+       {
+        "id": "r-1",
+        "name": "upgrade",
+        "package": "tiers",
+        "path": "ShopRules/rules/tiers/upgrade.brl",
+        "project": "ShopRules",
+        "type": "actionRule"
+       }
+      ]
+     }
+    ],
+    "modify": [
+     {
+      "coverage": "1/1 terms",
+      "id": "r-1",
+      "name": "upgrade",
+      "package": "tiers",
+      "path": "ShopRules/rules/tiers/upgrade.brl",
+      "project": "ShopRules",
+      "reasons": [
+       "conditions uses \"Silver\""
+      ],
+      "runs": [
+       "ruleflow 'flow' task 'Tiers'"
+      ],
+      "type": "actionRule"
+     },
+     {
+      "coverage": "1/1 terms",
+      "id": "r-4",
+      "name": "nearby friend",
+      "package": "offers",
+      "path": "ShopRules/rules/offers/nearby friend.brl",
+      "project": "ShopRules",
+      "reasons": [
+       "actions uses \"Silver\""
+      ],
+      "runs": [
+       "ruleflow 'flow' task 'Offers'"
+      ],
+      "type": "actionRule"
+     },
+     {
+      "coverage": "1/1 terms",
+      "id": "r-3",
+      "name": "cheap items",
+      "package": "offers",
+      "path": "ShopRules/rules/offers/cheap items.brl",
+      "project": "ShopRules",
+      "reasons": [
+       "actions uses \"Silver\""
+      ],
+      "runs": [
+       "ruleflow 'flow' task 'Offers'"
+      ],
+      "type": "actionRule"
+     }
+    ],
+    "requested": [
+     {
+      "resolvedTo": [
+       "shop.Customer.Tier.SILVER"
+      ],
+      "term": "Silver",
+      "via": "phrase text"
+     }
+    ],
+    "vocabularyGaps": []
+   },
+   "age of the customer": {
+    "add": [
+     {
+      "operations": [],
+      "package": "tiers",
+      "selectedBy": [
+       "ruleflow 'flow' task 'Tiers'"
+      ],
+      "similarRules": [
+       {
+        "id": "r-2",
+        "name": "seniors",
+        "package": "tiers",
+        "path": "ShopRules/rules/tiers/seniors.brl",
+        "project": "ShopRules",
+        "type": "actionRule"
+       }
+      ]
+     }
+    ],
+    "modify": [
+     {
+      "coverage": "1/1 terms",
+      "id": "r-2",
+      "name": "seniors",
+      "package": "tiers",
+      "path": "ShopRules/rules/tiers/seniors.brl",
+      "project": "ShopRules",
+      "reasons": [
+       "conditions uses \"'the customer'.isOlderThan(65)\"; shop.Customer.isOlderThan(int) is computed from shop.Customer.age (B2X)"
+      ],
+      "runs": [
+       "ruleflow 'flow' task 'Tiers'"
+      ],
+      "type": "actionRule"
+     }
+    ],
+    "requested": [
+     {
+      "resolvedTo": [
+       "shop.Customer.age"
+      ],
+      "term": "age of the customer",
+      "via": "phrase text"
+     }
+    ],
+    "vocabularyGaps": []
+   },
+   "country of the customer": {
+    "add": [
+     {
+      "operations": [],
+      "package": "tiers",
+      "selectedBy": [
+       "ruleflow 'flow' task 'Tiers'"
+      ],
+      "similarRules": [],
+      "warning": "no existing rule uses these terms; this is a package a ruleflow runs"
+     },
+     {
+      "operations": [],
+      "package": "offers",
+      "selectedBy": [
+       "ruleflow 'flow' task 'Offers'"
+      ],
+      "similarRules": [],
+      "warning": "no existing rule uses these terms; this is a package a ruleflow runs"
+     }
+    ],
+    "modify": [],
+    "requested": [
+     {
+      "resolvedTo": [
+       "shop.Customer.country"
+      ],
+      "term": "country of the customer",
+      "via": "phrase text"
+     }
+    ],
+    "vocabularyGaps": []
+   },
+   "distance in km from the Customer to the Customer": {
+    "add": [
+     {
+      "operations": [],
+      "package": "offers",
+      "selectedBy": [
+       "ruleflow 'flow' task 'Offers'"
+      ],
+      "similarRules": [
+       {
+        "id": "r-4",
+        "name": "nearby friend",
+        "package": "offers",
+        "path": "ShopRules/rules/offers/nearby friend.brl",
+        "project": "ShopRules",
+        "type": "actionRule"
+       }
+      ]
+     }
+    ],
+    "modify": [
+     {
+      "coverage": "1/1 terms",
+      "id": "r-4",
+      "name": "nearby friend",
+      "package": "offers",
+      "path": "ShopRules/rules/offers/nearby friend.brl",
+      "project": "ShopRules",
+      "reasons": [
+       "conditions uses \"distance in km from ('the customer') to ('the friend')\""
+      ],
+      "runs": [
+       "ruleflow 'flow' task 'Offers'"
+      ],
+      "type": "actionRule"
+     }
+    ],
+    "requested": [
+     {
+      "resolvedTo": [
+       "shop.Geo.distanceKm(shop.Customer,shop.Customer)"
+      ],
+      "term": "distance in km from the Customer to the Customer",
+      "via": "phrase text"
+     }
+    ],
+    "vocabularyGaps": []
+   },
+   "items of the shopping cart": {
+    "add": [
+     {
+      "operations": [],
+      "package": "offers",
+      "selectedBy": [
+       "ruleflow 'flow' task 'Offers'"
+      ],
+      "similarRules": [
+       {
+        "id": "r-3",
+        "name": "cheap items",
+        "package": "offers",
+        "path": "ShopRules/rules/offers/cheap items.brl",
+        "project": "ShopRules",
+        "type": "actionRule"
+       }
+      ]
+     }
+    ],
+    "modify": [
+     {
+      "coverage": "1/1 terms",
+      "id": "r-3",
+      "name": "cheap items",
+      "package": "offers",
+      "path": "ShopRules/rules/offers/cheap items.brl",
+      "project": "ShopRules",
+      "reasons": [
+       "definitions uses \"items of 'the shopping cart'\""
+      ],
+      "runs": [
+       "ruleflow 'flow' task 'Offers'"
+      ],
+      "type": "actionRule"
+     }
+    ],
+    "requested": [
+     {
+      "resolvedTo": [
+       "shop.Cart.items"
+      ],
+      "term": "items of the shopping cart",
+      "via": "phrase text"
+     }
+    ],
+    "vocabularyGaps": []
+   },
+   "items | total | Customer": {
+    "add": [
+     {
+      "operations": [],
+      "package": "tiers",
+      "selectedBy": [
+       "ruleflow 'flow' task 'Tiers'"
+      ],
+      "similarRules": [
+       {
+        "id": "r-1",
+        "name": "upgrade",
+        "package": "tiers",
+        "path": "ShopRules/rules/tiers/upgrade.brl",
+        "project": "ShopRules",
+        "type": "actionRule"
+       },
+       {
+        "id": "r-2",
+        "name": "seniors",
+        "package": "tiers",
+        "path": "ShopRules/rules/tiers/seniors.brl",
+        "project": "ShopRules",
+        "type": "actionRule"
+       }
+      ]
+     },
+     {
+      "operations": [],
+      "package": "offers",
+      "selectedBy": [
+       "ruleflow 'flow' task 'Offers'"
+      ],
+      "similarRules": [
+       {
+        "id": "r-4",
+        "name": "nearby friend",
+        "package": "offers",
+        "path": "ShopRules/rules/offers/nearby friend.brl",
+        "project": "ShopRules",
+        "type": "actionRule"
+       },
+       {
+        "id": "r-3",
+        "name": "cheap items",
+        "package": "offers",
+        "path": "ShopRules/rules/offers/cheap items.brl",
+        "project": "ShopRules",
+        "type": "actionRule"
+       }
+      ]
+     }
+    ],
+    "modify": [
+     {
+      "coverage": "2/3 terms",
+      "id": "r-1",
+      "name": "upgrade",
+      "package": "tiers",
+      "path": "ShopRules/rules/tiers/upgrade.brl",
+      "project": "ShopRules",
+      "reasons": [
+       "conditions uses \"total of 'the shopping cart'\"",
+       "conditions uses \"'the customer'\"",
+       "actions uses \"'the customer'\""
+      ],
+      "runs": [
+       "ruleflow 'flow' task 'Tiers'"
+      ],
+      "type": "actionRule"
+     },
+     {
+      "coverage": "1/3 terms",
+      "id": "r-2",
+      "name": "seniors",
+      "package": "tiers",
+      "path": "ShopRules/rules/tiers/seniors.brl",
+      "project": "ShopRules",
+      "reasons": [
+       "conditions uses \"'the customer'\"",
+       "actions uses \"'the customer'\""
+      ],
+      "runs": [
+       "ruleflow 'flow' task 'Tiers'"
+      ],
+      "type": "actionRule"
+     },
+     {
+      "coverage": "1/3 terms",
+      "id": "r-4",
+      "name": "nearby friend",
+      "package": "offers",
+      "path": "ShopRules/rules/offers/nearby friend.brl",
+      "project": "ShopRules",
+      "reasons": [
+       "conditions uses \"'the customer'\""
+      ],
+      "runs": [
+       "ruleflow 'flow' task 'Offers'"
+      ],
+      "type": "actionRule"
+     },
+     {
+      "coverage": "1/3 terms",
+      "id": "r-3",
+      "name": "cheap items",
+      "package": "offers",
+      "path": "ShopRules/rules/offers/cheap items.brl",
+      "project": "ShopRules",
+      "reasons": [
+       "definitions uses \"items of 'the shopping cart'\""
+      ],
+      "runs": [
+       "ruleflow 'flow' task 'Offers'"
+      ],
+      "type": "actionRule"
+     }
+    ],
+    "requested": [
+     {
+      "resolvedTo": [
+       "shop.Cart.items"
+      ],
+      "term": "items",
+      "via": "term words"
+     },
+     {
+      "resolvedTo": [
+       "shop.Cart.total"
+      ],
+      "term": "total",
+      "via": "term words"
+     },
+     {
+      "resolvedTo": [
+       "var:customer"
+      ],
+      "term": "Customer",
+      "via": "ruleset parameter"
+     }
+    ],
+    "vocabularyGaps": []
+   },
+   "kind of the item": {
+    "add": [
+     {
+      "operations": [],
+      "package": "offers",
+      "selectedBy": [
+       "ruleflow 'flow' task 'Offers'"
+      ],
+      "similarRules": [
+       {
+        "id": "r-3",
+        "name": "cheap items",
+        "package": "offers",
+        "path": "ShopRules/rules/offers/cheap items.brl",
+        "project": "ShopRules",
+        "type": "actionRule"
+       }
+      ]
+     }
+    ],
+    "modify": [
+     {
+      "coverage": "1/1 terms",
+      "id": "r-3",
+      "name": "cheap items",
+      "package": "offers",
+      "path": "ShopRules/rules/offers/cheap items.brl",
+      "project": "ShopRules",
+      "reasons": [
+       "conditions uses \"kind of item\""
+      ],
+      "runs": [
+       "ruleflow 'flow' task 'Offers'"
+      ],
+      "type": "actionRule"
+     }
+    ],
+    "requested": [
+     {
+      "resolvedTo": [
+       "shop.Item.kind"
+      ],
+      "term": "kind of the item",
+      "via": "phrase text"
+     }
+    ],
+    "vocabularyGaps": []
+   },
+   "name of the customer": {
+    "add": [
+     {
+      "operations": [],
+      "package": "tiers",
+      "selectedBy": [
+       "ruleflow 'flow' task 'Tiers'"
+      ],
+      "similarRules": [],
+      "warning": "no existing rule uses these terms; this is a package a ruleflow runs"
+     },
+     {
+      "operations": [],
+      "package": "offers",
+      "selectedBy": [
+       "ruleflow 'flow' task 'Offers'"
+      ],
+      "similarRules": [],
+      "warning": "no existing rule uses these terms; this is a package a ruleflow runs"
+     }
+    ],
+    "modify": [],
+    "requested": [
+     {
+      "resolvedTo": [
+       "shop.Customer.name"
+      ],
+      "term": "name of the customer",
+      "via": "phrase text"
+     }
+    ],
+    "vocabularyGaps": []
+   },
+   "price of the item": {
+    "add": [
+     {
+      "operations": [],
+      "package": "offers",
+      "selectedBy": [
+       "ruleflow 'flow' task 'Offers'"
+      ],
+      "similarRules": [
+       {
+        "id": "r-3",
+        "name": "cheap items",
+        "package": "offers",
+        "path": "ShopRules/rules/offers/cheap items.brl",
+        "project": "ShopRules",
+        "type": "actionRule"
+       }
+      ]
+     }
+    ],
+    "modify": [
+     {
+      "coverage": "1/1 terms",
+      "id": "r-3",
+      "name": "cheap items",
+      "package": "offers",
+      "path": "ShopRules/rules/offers/cheap items.brl",
+      "project": "ShopRules",
+      "reasons": [
+       "conditions uses \"price of item\""
+      ],
+      "runs": [
+       "ruleflow 'flow' task 'Offers'"
+      ],
+      "type": "actionRule"
+     }
+    ],
+    "requested": [
+     {
+      "resolvedTo": [
+       "shop.Item.price"
+      ],
+      "term": "price of the item",
+      "via": "phrase text"
+     }
+    ],
+    "vocabularyGaps": []
+   },
+   "set the tier of the customer to the tier": {
+    "add": [
+     {
+      "operations": [],
+      "package": "tiers",
+      "selectedBy": [
+       "ruleflow 'flow' task 'Tiers'"
+      ],
+      "similarRules": [
+       {
+        "id": "r-1",
+        "name": "upgrade",
+        "package": "tiers",
+        "path": "ShopRules/rules/tiers/upgrade.brl",
+        "project": "ShopRules",
+        "type": "actionRule"
+       },
+       {
+        "id": "r-2",
+        "name": "seniors",
+        "package": "tiers",
+        "path": "ShopRules/rules/tiers/seniors.brl",
+        "project": "ShopRules",
+        "type": "actionRule"
+       }
+      ]
+     },
+     {
+      "operations": [],
+      "package": "offers",
+      "selectedBy": [
+       "ruleflow 'flow' task 'Offers'"
+      ],
+      "similarRules": [
+       {
+        "id": "r-4",
+        "name": "nearby friend",
+        "package": "offers",
+        "path": "ShopRules/rules/offers/nearby friend.brl",
+        "project": "ShopRules",
+        "type": "actionRule"
+       },
+       {
+        "id": "r-3",
+        "name": "cheap items",
+        "package": "offers",
+        "path": "ShopRules/rules/offers/cheap items.brl",
+        "project": "ShopRules",
+        "type": "actionRule"
+       }
+      ]
+     }
+    ],
+    "modify": [
+     {
+      "coverage": "1/1 terms",
+      "id": "r-1",
+      "name": "upgrade",
+      "package": "tiers",
+      "path": "ShopRules/rules/tiers/upgrade.brl",
+      "project": "ShopRules",
+      "reasons": [
+       "conditions uses \"tier of 'the customer'\"",
+       "actions uses \"set the tier of 'the customer' to Gold\""
+      ],
+      "runs": [
+       "ruleflow 'flow' task 'Tiers'"
+      ],
+      "type": "actionRule"
+     },
+     {
+      "coverage": "1/1 terms",
+      "id": "r-2",
+      "name": "seniors",
+      "package": "tiers",
+      "path": "ShopRules/rules/tiers/seniors.brl",
+      "project": "ShopRules",
+      "reasons": [
+       "actions uses \"set the tier of 'the customer' to Gold\""
+      ],
+      "runs": [
+       "ruleflow 'flow' task 'Tiers'"
+      ],
+      "type": "actionRule"
+     },
+     {
+      "coverage": "1/1 terms",
+      "id": "r-4",
+      "name": "nearby friend",
+      "package": "offers",
+      "path": "ShopRules/rules/offers/nearby friend.brl",
+      "project": "ShopRules",
+      "reasons": [
+       "actions uses \"set the tier of 'the friend' to Silver\""
+      ],
+      "runs": [
+       "ruleflow 'flow' task 'Offers'"
+      ],
+      "type": "actionRule"
+     },
+     {
+      "coverage": "1/1 terms",
+      "id": "r-3",
+      "name": "cheap items",
+      "package": "offers",
+      "path": "ShopRules/rules/offers/cheap items.brl",
+      "project": "ShopRules",
+      "reasons": [
+       "actions uses \"set the tier of this customer to Silver\""
+      ],
+      "runs": [
+       "ruleflow 'flow' task 'Offers'"
+      ],
+      "type": "actionRule"
+     }
+    ],
+    "requested": [
+     {
+      "resolvedTo": [
+       "shop.Customer.tier"
+      ],
+      "term": "set the tier of the customer to the tier",
+      "via": "phrase text"
+     }
+    ],
+    "vocabularyGaps": []
+   },
+   "something that is not there": {
+    "add": [],
+    "modify": [],
+    "requested": [],
+    "vocabularyGaps": [
+     {
+      "closest": [
+       "tier",
+       "tier of <customer>",
+       "set the tier of <customer> to <tier>"
+      ],
+      "meaning": "not in the vocabulary: a BOM change is needed before a rule can use it",
+      "term": "something that is not there"
+     }
+    ]
+   },
+   "the customer lives in the string": {
+    "add": [],
+    "modify": [],
+    "requested": [],
+    "vocabularyGaps": [
+     {
+      "closest": [
+       "<customer> lives in <string>",
+       "customer",
+       "the customer"
+      ],
+      "meaning": "not in the vocabulary: a BOM change is needed before a rule can use it",
+      "term": "the customer lives in the string",
+      "why": "unknown words: string"
+     }
+    ]
+   },
+   "the customer.isOlderThan(the int)": {
+    "add": [],
+    "modify": [],
+    "requested": [],
+    "vocabularyGaps": [
+     {
+      "closest": [
+       "<customer>.isOlderThan(<int>)",
+       "customer",
+       "the customer"
+      ],
+      "meaning": "not in the vocabulary: a BOM change is needed before a rule can use it",
+      "term": "the customer.isOlderThan(the int)",
+      "why": "unknown words: int"
+     }
+    ]
+   },
+   "tier of the customer": {
+    "add": [
+     {
+      "operations": [],
+      "package": "tiers",
+      "selectedBy": [
+       "ruleflow 'flow' task 'Tiers'"
+      ],
+      "similarRules": [
+       {
+        "id": "r-1",
+        "name": "upgrade",
+        "package": "tiers",
+        "path": "ShopRules/rules/tiers/upgrade.brl",
+        "project": "ShopRules",
+        "type": "actionRule"
+       },
+       {
+        "id": "r-2",
+        "name": "seniors",
+        "package": "tiers",
+        "path": "ShopRules/rules/tiers/seniors.brl",
+        "project": "ShopRules",
+        "type": "actionRule"
+       }
+      ]
+     },
+     {
+      "operations": [],
+      "package": "offers",
+      "selectedBy": [
+       "ruleflow 'flow' task 'Offers'"
+      ],
+      "similarRules": [
+       {
+        "id": "r-4",
+        "name": "nearby friend",
+        "package": "offers",
+        "path": "ShopRules/rules/offers/nearby friend.brl",
+        "project": "ShopRules",
+        "type": "actionRule"
+       },
+       {
+        "id": "r-3",
+        "name": "cheap items",
+        "package": "offers",
+        "path": "ShopRules/rules/offers/cheap items.brl",
+        "project": "ShopRules",
+        "type": "actionRule"
+       }
+      ]
+     }
+    ],
+    "modify": [
+     {
+      "coverage": "1/1 terms",
+      "id": "r-1",
+      "name": "upgrade",
+      "package": "tiers",
+      "path": "ShopRules/rules/tiers/upgrade.brl",
+      "project": "ShopRules",
+      "reasons": [
+       "conditions uses \"tier of 'the customer'\"",
+       "actions uses \"set the tier of 'the customer' to Gold\""
+      ],
+      "runs": [
+       "ruleflow 'flow' task 'Tiers'"
+      ],
+      "type": "actionRule"
+     },
+     {
+      "coverage": "1/1 terms",
+      "id": "r-2",
+      "name": "seniors",
+      "package": "tiers",
+      "path": "ShopRules/rules/tiers/seniors.brl",
+      "project": "ShopRules",
+      "reasons": [
+       "actions uses \"set the tier of 'the customer' to Gold\""
+      ],
+      "runs": [
+       "ruleflow 'flow' task 'Tiers'"
+      ],
+      "type": "actionRule"
+     },
+     {
+      "coverage": "1/1 terms",
+      "id": "r-4",
+      "name": "nearby friend",
+      "package": "offers",
+      "path": "ShopRules/rules/offers/nearby friend.brl",
+      "project": "ShopRules",
+      "reasons": [
+       "actions uses \"set the tier of 'the friend' to Silver\""
+      ],
+      "runs": [
+       "ruleflow 'flow' task 'Offers'"
+      ],
+      "type": "actionRule"
+     },
+     {
+      "coverage": "1/1 terms",
+      "id": "r-3",
+      "name": "cheap items",
+      "package": "offers",
+      "path": "ShopRules/rules/offers/cheap items.brl",
+      "project": "ShopRules",
+      "reasons": [
+       "actions uses \"set the tier of this customer to Silver\""
+      ],
+      "runs": [
+       "ruleflow 'flow' task 'Offers'"
+      ],
+      "type": "actionRule"
+     }
+    ],
+    "requested": [
+     {
+      "resolvedTo": [
+       "shop.Customer.tier"
+      ],
+      "term": "tier of the customer",
+      "via": "phrase text"
+     }
+    ],
+    "vocabularyGaps": []
+   },
+   "total of the shopping cart": {
+    "add": [
+     {
+      "operations": [],
+      "package": "tiers",
+      "selectedBy": [
+       "ruleflow 'flow' task 'Tiers'"
+      ],
+      "similarRules": [
+       {
+        "id": "r-1",
+        "name": "upgrade",
+        "package": "tiers",
+        "path": "ShopRules/rules/tiers/upgrade.brl",
+        "project": "ShopRules",
+        "type": "actionRule"
+       }
+      ]
+     }
+    ],
+    "modify": [
+     {
+      "coverage": "1/1 terms",
+      "id": "r-1",
+      "name": "upgrade",
+      "package": "tiers",
+      "path": "ShopRules/rules/tiers/upgrade.brl",
+      "project": "ShopRules",
+      "reasons": [
+       "conditions uses \"total of 'the shopping cart'\""
+      ],
+      "runs": [
+       "ruleflow 'flow' task 'Tiers'"
+      ],
+      "type": "actionRule"
+     }
+    ],
+    "requested": [
+     {
+      "resolvedTo": [
+       "shop.Cart.total"
+      ],
+      "term": "total of the shopping cart",
+      "via": "phrase text"
+     }
+    ],
+    "vocabularyGaps": []
+   }
+  },
+  "findTerms": {
+   "Customer": {
+    "glossary": [],
+    "query": "Customer",
+    "terms": [
+     {
+      "class": "shop.Customer",
+      "kind": "concept",
+      "score": 1.17,
+      "text": "customer",
+      "virtual": true
+     },
+     {
+      "class": "shop.Customer",
+      "kind": "parameter",
+      "score": 1.17,
+      "text": "the customer"
+     },
+     {
+      "kind": "unverbalized",
+      "member": "shop.Customer.lookup(string,java.util.List)",
+      "note": "in the BOM but has no verbalization, so rules cannot use it yet",
+      "score": 0.75,
+      "text": "lookup (customer)",
+      "type": "java.util.List"
+     },
+     {
+      "kind": "unverbalized",
+      "member": "shop.Customer.operator java.util.Date(shop.Customer)",
+      "note": "in the BOM but has no verbalization, so rules cannot use it yet",
+      "score": 0.75,
+      "text": "operator (customer)",
+      "type": "java.util.Date",
+      "virtual": true
+     },
+     {
+      "kind": "unverbalized",
+      "member": "shop.Customer.password",
+      "note": "in the BOM but has no verbalization, so rules cannot use it yet",
+      "score": 0.75,
+      "text": "password (customer)",
+      "type": "string"
+     },
+     {
+      "class": "shop.Customer",
+      "kind": "parameter",
+      "score": 0.75,
+      "text": "the friend"
+     },
+     {
+      "kind": "navigation",
+      "member": "shop.Customer.age",
+      "score": 0.65,
+      "text": "age of <customer>",
+      "type": "int"
+     },
+     {
+      "kind": "navigation",
+      "member": "shop.Customer.country",
+      "score": 0.65,
+      "text": "country of <customer>",
+      "type": "string"
+     },
+     {
+      "kind": "navigation",
+      "member": "shop.Customer.isOlderThan(int)",
+      "score": 0.65,
+      "text": "<customer>.isOlderThan(<int>)",
+      "type": "boolean",
+      "virtual": true
+     },
+     {
+      "kind": "navigation",
+      "member": "shop.Customer.livesIn(string)",
+      "score": 0.65,
+      "text": "<customer> lives in <string>",
+      "type": "boolean"
+     },
+     {
+      "kind": "navigation",
+      "member": "shop.Customer.name",
+      "score": 0.65,
+      "text": "name of <customer>",
+      "type": "string"
+     },
+     {
+      "kind": "navigation",
+      "member": "shop.Customer.tier",
+      "score": 0.65,
+      "text": "tier of <customer>",
+      "type": "shop.Customer.Tier"
+     },
+     {
+      "kind": "action",
+      "member": "shop.Customer.tier",
+      "score": 0.57,
+      "text": "set the tier of <customer> to <tier>",
+      "type": "shop.Customer.Tier"
+     }
+    ]
+   },
+   "GOLD": {
+    "glossary": [],
+    "query": "GOLD",
+    "terms": [
+     {
+      "kind": "navigation",
+      "member": "shop.Customer.Tier.GOLD",
+      "score": 5.04,
+      "text": "Gold",
+      "type": "shop.Customer.Tier"
+     }
+    ]
+   },
+   "Gold": {
+    "glossary": [],
+    "query": "Gold",
+    "terms": [
+     {
+      "kind": "navigation",
+      "member": "shop.Customer.Tier.GOLD",
+      "score": 5.04,
+      "text": "Gold",
+      "type": "shop.Customer.Tier"
+     }
+    ]
+   },
+   "SILVER": {
+    "glossary": [],
+    "query": "SILVER",
+    "terms": [
+     {
+      "kind": "navigation",
+      "member": "shop.Customer.Tier.SILVER",
+      "score": 5.04,
+      "text": "Silver",
+      "type": "shop.Customer.Tier"
+     }
+    ]
+   },
+   "Silver": {
+    "glossary": [],
+    "query": "Silver",
+    "terms": [
+     {
+      "kind": "navigation",
+      "member": "shop.Customer.Tier.SILVER",
+      "score": 5.04,
+      "text": "Silver",
+      "type": "shop.Customer.Tier"
+     }
+    ]
+   },
+   "age": {
+    "glossary": [],
+    "query": "age",
+    "terms": [
+     {
+      "kind": "navigation",
+      "member": "shop.Customer.age",
+      "score": 5.04,
+      "text": "age of <customer>",
+      "type": "int"
+     }
+    ]
+   },
+   "age of the customer": {
+    "glossary": [],
+    "query": "age of the customer",
+    "terms": [
+     {
+      "kind": "navigation",
+      "member": "shop.Customer.age",
+      "score": 5.69,
+      "text": "age of <customer>",
+      "type": "int"
+     },
+     {
+      "class": "shop.Customer",
+      "kind": "concept",
+      "score": 1.17,
+      "text": "customer",
+      "virtual": true
+     },
+     {
+      "class": "shop.Customer",
+      "kind": "parameter",
+      "score": 1.17,
+      "text": "the customer"
+     },
+     {
+      "kind": "unverbalized",
+      "member": "shop.Customer.lookup(string,java.util.List)",
+      "note": "in the BOM but has no verbalization, so rules cannot use it yet",
+      "score": 0.75,
+      "text": "lookup (customer)",
+      "type": "java.util.List"
+     },
+     {
+      "kind": "unverbalized",
+      "member": "shop.Customer.operator java.util.Date(shop.Customer)",
+      "note": "in the BOM but has no verbalization, so rules cannot use it yet",
+      "score": 0.75,
+      "text": "operator (customer)",
+      "type": "java.util.Date",
+      "virtual": true
+     },
+     {
+      "kind": "unverbalized",
+      "member": "shop.Customer.password",
+      "note": "in the BOM but has no verbalization, so rules cannot use it yet",
+      "score": 0.75,
+      "text": "password (customer)",
+      "type": "string"
+     },
+     {
+      "class": "shop.Customer",
+      "kind": "parameter",
+      "score": 0.75,
+      "text": "the friend"
+     },
+     {
+      "kind": "navigation",
+      "member": "shop.Customer.country",
+      "score": 0.65,
+      "text": "country of <customer>",
+      "type": "string"
+     },
+     {
+      "kind": "navigation",
+      "member": "shop.Customer.isOlderThan(int)",
+      "score": 0.65,
+      "text": "<customer>.isOlderThan(<int>)",
+      "type": "boolean",
+      "virtual": true
+     },
+     {
+      "kind": "navigation",
+      "member": "shop.Customer.livesIn(string)",
+      "score": 0.65,
+      "text": "<customer> lives in <string>",
+      "type": "boolean"
+     },
+     {
+      "kind": "navigation",
+      "member": "shop.Customer.name",
+      "score": 0.65,
+      "text": "name of <customer>",
+      "type": "string"
+     },
+     {
+      "kind": "navigation",
+      "member": "shop.Customer.tier",
+      "score": 0.65,
+      "text": "tier of <customer>",
+      "type": "shop.Customer.Tier"
+     },
+     {
+      "kind": "action",
+      "member": "shop.Customer.tier",
+      "score": 0.57,
+      "text": "set the tier of <customer> to <tier>",
+      "type": "shop.Customer.Tier"
+     }
+    ]
+   },
+   "country": {
+    "glossary": [],
+    "query": "country",
+    "terms": [
+     {
+      "kind": "navigation",
+      "member": "shop.Customer.country",
+      "score": 5.04,
+      "text": "country of <customer>",
+      "type": "string"
+     }
+    ]
+   },
+   "country of the customer": {
+    "glossary": [],
+    "query": "country of the customer",
+    "terms": [
+     {
+      "kind": "navigation",
+      "member": "shop.Customer.country",
+      "score": 5.69,
+      "text": "country of <customer>",
+      "type": "string"
+     },
+     {
+      "class": "shop.Customer",
+      "kind": "concept",
+      "score": 1.17,
+      "text": "customer",
+      "virtual": true
+     },
+     {
+      "class": "shop.Customer",
+      "kind": "parameter",
+      "score": 1.17,
+      "text": "the customer"
+     },
+     {
+      "kind": "unverbalized",
+      "member": "shop.Customer.lookup(string,java.util.List)",
+      "note": "in the BOM but has no verbalization, so rules cannot use it yet",
+      "score": 0.75,
+      "text": "lookup (customer)",
+      "type": "java.util.List"
+     },
+     {
+      "kind": "unverbalized",
+      "member": "shop.Customer.operator java.util.Date(shop.Customer)",
+      "note": "in the BOM but has no verbalization, so rules cannot use it yet",
+      "score": 0.75,
+      "text": "operator (customer)",
+      "type": "java.util.Date",
+      "virtual": true
+     },
+     {
+      "kind": "unverbalized",
+      "member": "shop.Customer.password",
+      "note": "in the BOM but has no verbalization, so rules cannot use it yet",
+      "score": 0.75,
+      "text": "password (customer)",
+      "type": "string"
+     },
+     {
+      "class": "shop.Customer",
+      "kind": "parameter",
+      "score": 0.75,
+      "text": "the friend"
+     },
+     {
+      "kind": "navigation",
+      "member": "shop.Customer.age",
+      "score": 0.65,
+      "text": "age of <customer>",
+      "type": "int"
+     },
+     {
+      "kind": "navigation",
+      "member": "shop.Customer.isOlderThan(int)",
+      "score": 0.65,
+      "text": "<customer>.isOlderThan(<int>)",
+      "type": "boolean",
+      "virtual": true
+     },
+     {
+      "kind": "navigation",
+      "member": "shop.Customer.livesIn(string)",
+      "score": 0.65,
+      "text": "<customer> lives in <string>",
+      "type": "boolean"
+     },
+     {
+      "kind": "navigation",
+      "member": "shop.Customer.name",
+      "score": 0.65,
+      "text": "name of <customer>",
+      "type": "string"
+     },
+     {
+      "kind": "navigation",
+      "member": "shop.Customer.tier",
+      "score": 0.65,
+      "text": "tier of <customer>",
+      "type": "shop.Customer.Tier"
+     },
+     {
+      "kind": "action",
+      "member": "shop.Customer.tier",
+      "score": 0.57,
+      "text": "set the tier of <customer> to <tier>",
+      "type": "shop.Customer.Tier"
+     }
+    ]
+   },
+   "custome": {
+    "glossary": [],
+    "query": "custome",
+    "terms": [
+     {
+      "class": "shop.Customer",
+      "kind": "concept",
+      "matched": [
+       "custom→customer"
+      ],
+      "score": 0.7,
+      "text": "customer",
+      "virtual": true
+     },
+     {
+      "class": "shop.Customer",
+      "kind": "parameter",
+      "matched": [
+       "custom→customer"
+      ],
+      "score": 0.7,
+      "text": "the customer"
+     },
+     {
+      "kind": "unverbalized",
+      "matched": [
+       "custom→customer"
+      ],
+      "member": "shop.Customer.lookup(string,java.util.List)",
+      "note": "in the BOM but has no verbalization, so rules cannot use it yet",
+      "score": 0.45,
+      "text": "lookup (customer)",
+      "type": "java.util.List"
+     },
+     {
+      "kind": "unverbalized",
+      "matched": [
+       "custom→customer"
+      ],
+      "member": "shop.Customer.operator java.util.Date(shop.Customer)",
+      "note": "in the BOM but has no verbalization, so rules cannot use it yet",
+      "score": 0.45,
+      "text": "operator (customer)",
+      "type": "java.util.Date",
+      "virtual": true
+     },
+     {
+      "kind": "unverbalized",
+      "matched": [
+       "custom→customer"
+      ],
+      "member": "shop.Customer.password",
+      "note": "in the BOM but has no verbalization, so rules cannot use it yet",
+      "score": 0.45,
+      "text": "password (customer)",
+      "type": "string"
+     },
+     {
+      "class": "shop.Customer",
+      "kind": "parameter",
+      "matched": [
+       "custom→customer"
+      ],
+      "score": 0.45,
+      "text": "the friend"
+     },
+     {
+      "kind": "navigation",
+      "matched": [
+       "custom→customer"
+      ],
+      "member": "shop.Customer.age",
+      "score": 0.39,
+      "text": "age of <customer>",
+      "type": "int"
+     },
+     {
+      "kind": "navigation",
+      "matched": [
+       "custom→customer"
+      ],
+      "member": "shop.Customer.country",
+      "score": 0.39,
+      "text": "country of <customer>",
+      "type": "string"
+     },
+     {
+      "kind": "navigation",
+      "matched": [
+       "custom→customer"
+      ],
+      "member": "shop.Customer.isOlderThan(int)",
+      "score": 0.39,
+      "text": "<customer>.isOlderThan(<int>)",
+      "type": "boolean",
+      "virtual": true
+     },
+     {
+      "kind": "navigation",
+      "matched": [
+       "custom→customer"
+      ],
+      "member": "shop.Customer.livesIn(string)",
+      "score": 0.39,
+      "text": "<customer> lives in <string>",
+      "type": "boolean"
+     },
+     {
+      "kind": "navigation",
+      "matched": [
+       "custom→customer"
+      ],
+      "member": "shop.Customer.name",
+      "score": 0.39,
+      "text": "name of <customer>",
+      "type": "string"
+     },
+     {
+      "kind": "navigation",
+      "matched": [
+       "custom→customer"
+      ],
+      "member": "shop.Customer.tier",
+      "score": 0.39,
+      "text": "tier of <customer>",
+      "type": "shop.Customer.Tier"
+     },
+     {
+      "kind": "action",
+      "matched": [
+       "custom→customer"
+      ],
+      "member": "shop.Customer.tier",
+      "score": 0.34,
+      "text": "set the tier of <customer> to <tier>",
+      "type": "shop.Customer.Tier"
+     }
+    ]
+   },
+   "customer": {
+    "glossary": [],
+    "query": "customer",
+    "terms": [
+     {
+      "class": "shop.Customer",
+      "kind": "concept",
+      "score": 1.17,
+      "text": "customer",
+      "virtual": true
+     },
+     {
+      "class": "shop.Customer",
+      "kind": "parameter",
+      "score": 1.17,
+      "text": "the customer"
+     },
+     {
+      "kind": "unverbalized",
+      "member": "shop.Customer.lookup(string,java.util.List)",
+      "note": "in the BOM but has no verbalization, so rules cannot use it yet",
+      "score": 0.75,
+      "text": "lookup (customer)",
+      "type": "java.util.List"
+     },
+     {
+      "kind": "unverbalized",
+      "member": "shop.Customer.operator java.util.Date(shop.Customer)",
+      "note": "in the BOM but has no verbalization, so rules cannot use it yet",
+      "score": 0.75,
+      "text": "operator (customer)",
+      "type": "java.util.Date",
+      "virtual": true
+     },
+     {
+      "kind": "unverbalized",
+      "member": "shop.Customer.password",
+      "note": "in the BOM but has no verbalization, so rules cannot use it yet",
+      "score": 0.75,
+      "text": "password (customer)",
+      "type": "string"
+     },
+     {
+      "class": "shop.Customer",
+      "kind": "parameter",
+      "score": 0.75,
+      "text": "the friend"
+     },
+     {
+      "kind": "navigation",
+      "member": "shop.Customer.age",
+      "score": 0.65,
+      "text": "age of <customer>",
+      "type": "int"
+     },
+     {
+      "kind": "navigation",
+      "member": "shop.Customer.country",
+      "score": 0.65,
+      "text": "country of <customer>",
+      "type": "string"
+     },
+     {
+      "kind": "navigation",
+      "member": "shop.Customer.isOlderThan(int)",
+      "score": 0.65,
+      "text": "<customer>.isOlderThan(<int>)",
+      "type": "boolean",
+      "virtual": true
+     },
+     {
+      "kind": "navigation",
+      "member": "shop.Customer.livesIn(string)",
+      "score": 0.65,
+      "text": "<customer> lives in <string>",
+      "type": "boolean"
+     },
+     {
+      "kind": "navigation",
+      "member": "shop.Customer.name",
+      "score": 0.65,
+      "text": "name of <customer>",
+      "type": "string"
+     },
+     {
+      "kind": "navigation",
+      "member": "shop.Customer.tier",
+      "score": 0.65,
+      "text": "tier of <customer>",
+      "type": "shop.Customer.Tier"
+     },
+     {
+      "kind": "action",
+      "member": "shop.Customer.tier",
+      "score": 0.57,
+      "text": "set the tier of <customer> to <tier>",
+      "type": "shop.Customer.Tier"
+     }
+    ]
+   },
+   "debt ratio": {
+    "glossary": [],
+    "note": "No term matched. Try other words, or browse with list_terms: if a term is not listed there, it is not in the vocabulary.",
+    "query": "debt ratio",
+    "terms": []
+   },
+   "distance in km from the Customer to the Customer": {
+    "glossary": [],
+    "query": "distance in km from the Customer to the Customer",
+    "terms": [
+     {
+      "kind": "navigation",
+      "member": "shop.Geo.distanceKm(shop.Customer,shop.Customer)",
+      "score": 9.17,
+      "text": "distance in km from <Customer> to <Customer>",
+      "type": "double"
+     },
+     {
+      "class": "shop.Customer",
+      "kind": "concept",
+      "score": 1.17,
+      "text": "customer",
+      "virtual": true
+     },
+     {
+      "class": "shop.Customer",
+      "kind": "parameter",
+      "score": 1.17,
+      "text": "the customer"
+     },
+     {
+      "kind": "unverbalized",
+      "member": "shop.Customer.lookup(string,java.util.List)",
+      "note": "in the BOM but has no verbalization, so rules cannot use it yet",
+      "score": 0.75,
+      "text": "lookup (customer)",
+      "type": "java.util.List"
+     },
+     {
+      "kind": "unverbalized",
+      "member": "shop.Customer.operator java.util.Date(shop.Customer)",
+      "note": "in the BOM but has no verbalization, so rules cannot use it yet",
+      "score": 0.75,
+      "text": "operator (customer)",
+      "type": "java.util.Date",
+      "virtual": true
+     },
+     {
+      "kind": "unverbalized",
+      "member": "shop.Customer.password",
+      "note": "in the BOM but has no verbalization, so rules cannot use it yet",
+      "score": 0.75,
+      "text": "password (customer)",
+      "type": "string"
+     },
+     {
+      "class": "shop.Customer",
+      "kind": "parameter",
+      "score": 0.75,
+      "text": "the friend"
+     },
+     {
+      "kind": "navigation",
+      "member": "shop.Customer.age",
+      "score": 0.65,
+      "text": "age of <customer>",
+      "type": "int"
+     },
+     {
+      "kind": "navigation",
+      "member": "shop.Customer.country",
+      "score": 0.65,
+      "text": "country of <customer>",
+      "type": "string"
+     },
+     {
+      "kind": "navigation",
+      "member": "shop.Customer.isOlderThan(int)",
+      "score": 0.65,
+      "text": "<customer>.isOlderThan(<int>)",
+      "type": "boolean",
+      "virtual": true
+     },
+     {
+      "kind": "navigation",
+      "member": "shop.Customer.livesIn(string)",
+      "score": 0.65,
+      "text": "<customer> lives in <string>",
+      "type": "boolean"
+     },
+     {
+      "kind": "navigation",
+      "member": "shop.Customer.name",
+      "score": 0.65,
+      "text": "name of <customer>",
+      "type": "string"
+     },
+     {
+      "kind": "navigation",
+      "member": "shop.Customer.tier",
+      "score": 0.65,
+      "text": "tier of <customer>",
+      "type": "shop.Customer.Tier"
+     },
+     {
+      "kind": "action",
+      "member": "shop.Customer.tier",
+      "score": 0.57,
+      "text": "set the tier of <customer> to <tier>",
+      "type": "shop.Customer.Tier"
+     }
+    ]
+   },
+   "distanceKm": {
+    "glossary": [],
+    "note": "No term matched. Try other words, or browse with list_terms: if a term is not listed there, it is not in the vocabulary.",
+    "query": "distanceKm",
+    "terms": []
+   },
+   "ge": {
+    "glossary": [],
+    "note": "No term matched. Try other words, or browse with list_terms: if a term is not listed there, it is not in the vocabulary.",
+    "query": "ge",
+    "terms": []
+   },
+   "geo": {
+    "glossary": [],
+    "query": "geo",
+    "terms": [
+     {
+      "class": "shop.Geo",
+      "kind": "concept",
+      "score": 4.19,
+      "text": "geo",
+      "virtual": true
+     },
+     {
+      "kind": "navigation",
+      "member": "shop.Geo.distanceKm(shop.Customer,shop.Customer)",
+      "score": 1.81,
+      "text": "distance in km from <Customer> to <Customer>",
+      "type": "double"
+     }
+    ]
+   },
+   "isOlderThan": {
+    "glossary": [],
+    "query": "isOlderThan",
+    "terms": [
+     {
+      "kind": "navigation",
+      "member": "shop.Customer.isOlderThan(int)",
+      "score": 4.46,
+      "text": "<customer>.isOlderThan(<int>)",
+      "type": "boolean",
+      "virtual": true
+     }
+    ]
+   },
+   "ite": {
+    "glossary": [],
+    "note": "No term matched. Try other words, or browse with list_terms: if a term is not listed there, it is not in the vocabulary.",
+    "query": "ite",
+    "terms": []
+   },
+   "item": {
+    "glossary": [],
+    "query": "item",
+    "terms": [
+     {
+      "class": "shop.Item",
+      "kind": "concept",
+      "score": 3.14,
+      "text": "item",
+      "virtual": true
+     },
+     {
+      "kind": "navigation",
+      "member": "shop.Cart.items",
+      "score": 2.95,
+      "text": "items of <shopping cart>",
+      "type": "java.util.List"
+     },
+     {
+      "kind": "navigation",
+      "member": "shop.Item.kind",
+      "score": 1.73,
+      "text": "kind of <item>",
+      "type": "string"
+     },
+     {
+      "kind": "navigation",
+      "member": "shop.Item.price",
+      "score": 1.73,
+      "text": "price of <item>",
+      "type": "double"
+     }
+    ]
+   },
+   "items": {
+    "glossary": [],
+    "query": "items",
+    "terms": [
+     {
+      "class": "shop.Item",
+      "kind": "concept",
+      "score": 3.14,
+      "text": "item",
+      "virtual": true
+     },
+     {
+      "kind": "navigation",
+      "member": "shop.Cart.items",
+      "score": 2.95,
+      "text": "items of <shopping cart>",
+      "type": "java.util.List"
+     },
+     {
+      "kind": "navigation",
+      "member": "shop.Item.kind",
+      "score": 1.73,
+      "text": "kind of <item>",
+      "type": "string"
+     },
+     {
+      "kind": "navigation",
+      "member": "shop.Item.price",
+      "score": 1.73,
+      "text": "price of <item>",
+      "type": "double"
+     }
+    ]
+   },
+   "items of the shopping cart": {
+    "glossary": [],
+    "query": "items of the shopping cart",
+    "terms": [
+     {
+      "kind": "navigation",
+      "member": "shop.Cart.items",
+      "score": 6,
+      "text": "items of <shopping cart>",
+      "type": "java.util.List"
+     },
+     {
+      "class": "shop.Cart",
+      "kind": "concept",
+      "score": 5.58,
+      "text": "shopping cart",
+      "virtual": true
+     },
+     {
+      "class": "shop.Cart",
+      "kind": "parameter",
+      "score": 5.58,
+      "text": "the shopping cart"
+     },
+     {
+      "class": "shop.Item",
+      "kind": "concept",
+      "score": 3.14,
+      "text": "item",
+      "virtual": true
+     },
+     {
+      "kind": "navigation",
+      "member": "shop.Cart.total",
+      "score": 3.05,
+      "text": "total of <shopping cart>",
+      "type": "double"
+     },
+     {
+      "kind": "navigation",
+      "member": "shop.Item.kind",
+      "score": 1.73,
+      "text": "kind of <item>",
+      "type": "string"
+     },
+     {
+      "kind": "navigation",
+      "member": "shop.Item.price",
+      "score": 1.73,
+      "text": "price of <item>",
+      "type": "double"
+     }
+    ]
+   },
+   "kind": {
+    "glossary": [],
+    "query": "kind",
+    "terms": [
+     {
+      "kind": "navigation",
+      "member": "shop.Item.kind",
+      "score": 5.04,
+      "text": "kind of <item>",
+      "type": "string"
+     }
+    ]
+   },
+   "kind of the item": {
+    "glossary": [],
+    "query": "kind of the item",
+    "terms": [
+     {
+      "kind": "navigation",
+      "member": "shop.Item.kind",
+      "score": 6.78,
+      "text": "kind of <item>",
+      "type": "string"
+     },
+     {
+      "class": "shop.Item",
+      "kind": "concept",
+      "score": 3.14,
+      "text": "item",
+      "virtual": true
+     },
+     {
+      "kind": "navigation",
+      "member": "shop.Cart.items",
+      "score": 2.95,
+      "text": "items of <shopping cart>",
+      "type": "java.util.List"
+     },
+     {
+      "kind": "navigation",
+      "member": "shop.Item.price",
+      "score": 1.73,
+      "text": "price of <item>",
+      "type": "double"
+     }
+    ]
+   },
+   "livesIn": {
+    "glossary": [],
+    "note": "No term matched. Try other words, or browse with list_terms: if a term is not listed there, it is not in the vocabulary.",
+    "query": "livesIn",
+    "terms": []
+   },
+   "lookup": {
+    "glossary": [],
+    "query": "lookup",
+    "terms": [
+     {
+      "kind": "unverbalized",
+      "member": "shop.Customer.lookup(string,java.util.List)",
+      "note": "in the BOM but has no verbalization, so rules cannot use it yet",
+      "score": 4.3,
+      "text": "lookup (customer)",
+      "type": "java.util.List"
+     }
+    ]
+   },
+   "name": {
+    "glossary": [],
+    "query": "name",
+    "terms": [
+     {
+      "kind": "navigation",
+      "member": "shop.Customer.name",
+      "score": 5.04,
+      "text": "name of <customer>",
+      "type": "string"
+     }
+    ]
+   },
+   "name of the customer": {
+    "glossary": [],
+    "query": "name of the customer",
+    "terms": [
+     {
+      "kind": "navigation",
+      "member": "shop.Customer.name",
+      "score": 5.69,
+      "text": "name of <customer>",
+      "type": "string"
+     },
+     {
+      "class": "shop.Customer",
+      "kind": "concept",
+      "score": 1.17,
+      "text": "customer",
+      "virtual": true
+     },
+     {
+      "class": "shop.Customer",
+      "kind": "parameter",
+      "score": 1.17,
+      "text": "the customer"
+     },
+     {
+      "kind": "unverbalized",
+      "member": "shop.Customer.lookup(string,java.util.List)",
+      "note": "in the BOM but has no verbalization, so rules cannot use it yet",
+      "score": 0.75,
+      "text": "lookup (customer)",
+      "type": "java.util.List"
+     },
+     {
+      "kind": "unverbalized",
+      "member": "shop.Customer.operator java.util.Date(shop.Customer)",
+      "note": "in the BOM but has no verbalization, so rules cannot use it yet",
+      "score": 0.75,
+      "text": "operator (customer)",
+      "type": "java.util.Date",
+      "virtual": true
+     },
+     {
+      "kind": "unverbalized",
+      "member": "shop.Customer.password",
+      "note": "in the BOM but has no verbalization, so rules cannot use it yet",
+      "score": 0.75,
+      "text": "password (customer)",
+      "type": "string"
+     },
+     {
+      "class": "shop.Customer",
+      "kind": "parameter",
+      "score": 0.75,
+      "text": "the friend"
+     },
+     {
+      "kind": "navigation",
+      "member": "shop.Customer.age",
+      "score": 0.65,
+      "text": "age of <customer>",
+      "type": "int"
+     },
+     {
+      "kind": "navigation",
+      "member": "shop.Customer.country",
+      "score": 0.65,
+      "text": "country of <customer>",
+      "type": "string"
+     },
+     {
+      "kind": "navigation",
+      "member": "shop.Customer.isOlderThan(int)",
+      "score": 0.65,
+      "text": "<customer>.isOlderThan(<int>)",
+      "type": "boolean",
+      "virtual": true
+     },
+     {
+      "kind": "navigation",
+      "member": "shop.Customer.livesIn(string)",
+      "score": 0.65,
+      "text": "<customer> lives in <string>",
+      "type": "boolean"
+     },
+     {
+      "kind": "navigation",
+      "member": "shop.Customer.tier",
+      "score": 0.65,
+      "text": "tier of <customer>",
+      "type": "shop.Customer.Tier"
+     },
+     {
+      "kind": "action",
+      "member": "shop.Customer.tier",
+      "score": 0.57,
+      "text": "set the tier of <customer> to <tier>",
+      "type": "shop.Customer.Tier"
+     }
+    ]
+   },
+   "operator": {
+    "glossary": [],
+    "query": "operator",
+    "terms": [
+     {
+      "kind": "unverbalized",
+      "member": "shop.Customer.operator java.util.Date(shop.Customer)",
+      "note": "in the BOM but has no verbalization, so rules cannot use it yet",
+      "score": 4.3,
+      "text": "operator (customer)",
+      "type": "java.util.Date",
+      "virtual": true
+     }
+    ]
+   },
+   "password": {
+    "glossary": [],
+    "query": "password",
+    "terms": [
+     {
+      "kind": "unverbalized",
+      "member": "shop.Customer.password",
+      "note": "in the BOM but has no verbalization, so rules cannot use it yet",
+      "score": 4.3,
+      "text": "password (customer)",
+      "type": "string"
+     }
+    ]
+   },
+   "price": {
+    "glossary": [],
+    "query": "price",
+    "terms": [
+     {
+      "kind": "navigation",
+      "member": "shop.Item.price",
+      "score": 5.04,
+      "text": "price of <item>",
+      "type": "double"
+     }
+    ]
+   },
+   "price of the item": {
+    "glossary": [],
+    "query": "price of the item",
+    "terms": [
+     {
+      "kind": "navigation",
+      "member": "shop.Item.price",
+      "score": 6.78,
+      "text": "price of <item>",
+      "type": "double"
+     },
+     {
+      "class": "shop.Item",
+      "kind": "concept",
+      "score": 3.14,
+      "text": "item",
+      "virtual": true
+     },
+     {
+      "kind": "navigation",
+      "member": "shop.Cart.items",
+      "score": 2.95,
+      "text": "items of <shopping cart>",
+      "type": "java.util.List"
+     },
+     {
+      "kind": "navigation",
+      "member": "shop.Item.kind",
+      "score": 1.73,
+      "text": "kind of <item>",
+      "type": "string"
+     }
+    ]
+   },
+   "set the tier of the customer to the tier": {
+    "glossary": [],
+    "query": "set the tier of the customer to the tier",
+    "terms": [
+     {
+      "kind": "action",
+      "member": "shop.Customer.tier",
+      "score": 7.34,
+      "text": "set the tier of <customer> to <tier>",
+      "type": "shop.Customer.Tier"
+     },
+     {
+      "kind": "navigation",
+      "member": "shop.Customer.tier",
+      "score": 3.39,
+      "text": "tier of <customer>",
+      "type": "shop.Customer.Tier"
+     },
+     {
+      "class": "shop.Customer.Tier",
+      "kind": "concept",
+      "score": 2.78,
+      "text": "tier",
+      "virtual": true
+     },
+     {
+      "kind": "navigation",
+      "member": "shop.Customer.Tier.GOLD",
+      "score": 1.54,
+      "text": "Gold",
+      "type": "shop.Customer.Tier"
+     },
+     {
+      "kind": "navigation",
+      "member": "shop.Customer.Tier.SILVER",
+      "score": 1.54,
+      "text": "Silver",
+      "type": "shop.Customer.Tier"
+     },
+     {
+      "class": "shop.Customer",
+      "kind": "concept",
+      "score": 1.17,
+      "text": "customer",
+      "virtual": true
+     },
+     {
+      "class": "shop.Customer",
+      "kind": "parameter",
+      "score": 1.17,
+      "text": "the customer"
+     },
+     {
+      "kind": "unverbalized",
+      "member": "shop.Customer.lookup(string,java.util.List)",
+      "note": "in the BOM but has no verbalization, so rules cannot use it yet",
+      "score": 0.75,
+      "text": "lookup (customer)",
+      "type": "java.util.List"
+     },
+     {
+      "kind": "unverbalized",
+      "member": "shop.Customer.operator java.util.Date(shop.Customer)",
+      "note": "in the BOM but has no verbalization, so rules cannot use it yet",
+      "score": 0.75,
+      "text": "operator (customer)",
+      "type": "java.util.Date",
+      "virtual": true
+     },
+     {
+      "kind": "unverbalized",
+      "member": "shop.Customer.password",
+      "note": "in the BOM but has no verbalization, so rules cannot use it yet",
+      "score": 0.75,
+      "text": "password (customer)",
+      "type": "string"
+     },
+     {
+      "class": "shop.Customer",
+      "kind": "parameter",
+      "score": 0.75,
+      "text": "the friend"
+     },
+     {
+      "kind": "navigation",
+      "member": "shop.Customer.age",
+      "score": 0.65,
+      "text": "age of <customer>",
+      "type": "int"
+     },
+     {
+      "kind": "navigation",
+      "member": "shop.Customer.country",
+      "score": 0.65,
+      "text": "country of <customer>",
+      "type": "string"
+     },
+     {
+      "kind": "navigation",
+      "member": "shop.Customer.isOlderThan(int)",
+      "score": 0.65,
+      "text": "<customer>.isOlderThan(<int>)",
+      "type": "boolean",
+      "virtual": true
+     },
+     {
+      "kind": "navigation",
+      "member": "shop.Customer.livesIn(string)",
+      "score": 0.65,
+      "text": "<customer> lives in <string>",
+      "type": "boolean"
+     }
+    ]
+   },
+   "shopping car": {
+    "glossary": [],
+    "query": "shopping car",
+    "terms": [
+     {
+      "class": "shop.Cart",
+      "kind": "concept",
+      "score": 2.79,
+      "text": "shopping cart",
+      "virtual": true
+     },
+     {
+      "class": "shop.Cart",
+      "kind": "parameter",
+      "score": 2.79,
+      "text": "the shopping cart"
+     },
+     {
+      "kind": "navigation",
+      "member": "shop.Cart.items",
+      "score": 1.52,
+      "text": "items of <shopping cart>",
+      "type": "java.util.List"
+     },
+     {
+      "kind": "navigation",
+      "member": "shop.Cart.total",
+      "score": 1.52,
+      "text": "total of <shopping cart>",
+      "type": "double"
+     }
+    ]
+   },
+   "shopping cart": {
+    "glossary": [],
+    "query": "shopping cart",
+    "terms": [
+     {
+      "class": "shop.Cart",
+      "kind": "concept",
+      "score": 5.58,
+      "text": "shopping cart",
+      "virtual": true
+     },
+     {
+      "class": "shop.Cart",
+      "kind": "parameter",
+      "score": 5.58,
+      "text": "the shopping cart"
+     },
+     {
+      "kind": "navigation",
+      "member": "shop.Cart.items",
+      "score": 3.05,
+      "text": "items of <shopping cart>",
+      "type": "java.util.List"
+     },
+     {
+      "kind": "navigation",
+      "member": "shop.Cart.total",
+      "score": 3.05,
+      "text": "total of <shopping cart>",
+      "type": "double"
+     }
+    ]
+   },
+   "the customer lives in the string": {
+    "glossary": [],
+    "query": "the customer lives in the string",
+    "terms": [
+     {
+      "kind": "navigation",
+      "member": "shop.Customer.livesIn(string)",
+      "score": 5.69,
+      "text": "<customer> lives in <string>",
+      "type": "boolean"
+     },
+     {
+      "class": "shop.Customer",
+      "kind": "concept",
+      "score": 1.17,
+      "text": "customer",
+      "virtual": true
+     },
+     {
+      "class": "shop.Customer",
+      "kind": "parameter",
+      "score": 1.17,
+      "text": "the customer"
+     },
+     {
+      "kind": "unverbalized",
+      "member": "shop.Customer.lookup(string,java.util.List)",
+      "note": "in the BOM but has no verbalization, so rules cannot use it yet",
+      "score": 0.75,
+      "text": "lookup (customer)",
+      "type": "java.util.List"
+     },
+     {
+      "kind": "unverbalized",
+      "member": "shop.Customer.operator java.util.Date(shop.Customer)",
+      "note": "in the BOM but has no verbalization, so rules cannot use it yet",
+      "score": 0.75,
+      "text": "operator (customer)",
+      "type": "java.util.Date",
+      "virtual": true
+     },
+     {
+      "kind": "unverbalized",
+      "member": "shop.Customer.password",
+      "note": "in the BOM but has no verbalization, so rules cannot use it yet",
+      "score": 0.75,
+      "text": "password (customer)",
+      "type": "string"
+     },
+     {
+      "class": "shop.Customer",
+      "kind": "parameter",
+      "score": 0.75,
+      "text": "the friend"
+     },
+     {
+      "kind": "navigation",
+      "member": "shop.Customer.age",
+      "score": 0.65,
+      "text": "age of <customer>",
+      "type": "int"
+     },
+     {
+      "kind": "navigation",
+      "member": "shop.Customer.country",
+      "score": 0.65,
+      "text": "country of <customer>",
+      "type": "string"
+     },
+     {
+      "kind": "navigation",
+      "member": "shop.Customer.isOlderThan(int)",
+      "score": 0.65,
+      "text": "<customer>.isOlderThan(<int>)",
+      "type": "boolean",
+      "virtual": true
+     },
+     {
+      "kind": "navigation",
+      "member": "shop.Customer.name",
+      "score": 0.65,
+      "text": "name of <customer>",
+      "type": "string"
+     },
+     {
+      "kind": "navigation",
+      "member": "shop.Customer.tier",
+      "score": 0.65,
+      "text": "tier of <customer>",
+      "type": "shop.Customer.Tier"
+     },
+     {
+      "kind": "action",
+      "member": "shop.Customer.tier",
+      "score": 0.57,
+      "text": "set the tier of <customer> to <tier>",
+      "type": "shop.Customer.Tier"
+     }
+    ]
+   },
+   "the customer.isOlderThan(the int)": {
+    "glossary": [],
+    "query": "the customer.isOlderThan(the int)",
+    "terms": [
+     {
+      "kind": "navigation",
+      "member": "shop.Customer.isOlderThan(int)",
+      "score": 5.1,
+      "text": "<customer>.isOlderThan(<int>)",
+      "type": "boolean",
+      "virtual": true
+     },
+     {
+      "class": "shop.Customer",
+      "kind": "concept",
+      "score": 1.17,
+      "text": "customer",
+      "virtual": true
+     },
+     {
+      "class": "shop.Customer",
+      "kind": "parameter",
+      "score": 1.17,
+      "text": "the customer"
+     },
+     {
+      "kind": "unverbalized",
+      "member": "shop.Customer.lookup(string,java.util.List)",
+      "note": "in the BOM but has no verbalization, so rules cannot use it yet",
+      "score": 0.75,
+      "text": "lookup (customer)",
+      "type": "java.util.List"
+     },
+     {
+      "kind": "unverbalized",
+      "member": "shop.Customer.operator java.util.Date(shop.Customer)",
+      "note": "in the BOM but has no verbalization, so rules cannot use it yet",
+      "score": 0.75,
+      "text": "operator (customer)",
+      "type": "java.util.Date",
+      "virtual": true
+     },
+     {
+      "kind": "unverbalized",
+      "member": "shop.Customer.password",
+      "note": "in the BOM but has no verbalization, so rules cannot use it yet",
+      "score": 0.75,
+      "text": "password (customer)",
+      "type": "string"
+     },
+     {
+      "class": "shop.Customer",
+      "kind": "parameter",
+      "score": 0.75,
+      "text": "the friend"
+     },
+     {
+      "kind": "navigation",
+      "member": "shop.Customer.age",
+      "score": 0.65,
+      "text": "age of <customer>",
+      "type": "int"
+     },
+     {
+      "kind": "navigation",
+      "member": "shop.Customer.country",
+      "score": 0.65,
+      "text": "country of <customer>",
+      "type": "string"
+     },
+     {
+      "kind": "navigation",
+      "member": "shop.Customer.livesIn(string)",
+      "score": 0.65,
+      "text": "<customer> lives in <string>",
+      "type": "boolean"
+     },
+     {
+      "kind": "navigation",
+      "member": "shop.Customer.name",
+      "score": 0.65,
+      "text": "name of <customer>",
+      "type": "string"
+     },
+     {
+      "kind": "navigation",
+      "member": "shop.Customer.tier",
+      "score": 0.65,
+      "text": "tier of <customer>",
+      "type": "shop.Customer.Tier"
+     },
+     {
+      "kind": "action",
+      "member": "shop.Customer.tier",
+      "score": 0.57,
+      "text": "set the tier of <customer> to <tier>",
+      "type": "shop.Customer.Tier"
+     }
+    ]
+   },
+   "tie": {
+    "glossary": [],
+    "note": "No term matched. Try other words, or browse with list_terms: if a term is not listed there, it is not in the vocabulary.",
+    "query": "tie",
+    "terms": []
+   },
+   "tier": {
+    "glossary": [],
+    "query": "tier",
+    "terms": [
+     {
+      "class": "shop.Customer.Tier",
+      "kind": "concept",
+      "score": 2.78,
+      "text": "tier",
+      "virtual": true
+     },
+     {
+      "kind": "navigation",
+      "member": "shop.Customer.tier",
+      "score": 2.75,
+      "text": "tier of <customer>",
+      "type": "shop.Customer.Tier"
+     },
+     {
+      "kind": "action",
+      "member": "shop.Customer.tier",
+      "score": 2.62,
+      "text": "set the tier of <customer> to <tier>",
+      "type": "shop.Customer.Tier"
+     },
+     {
+      "kind": "navigation",
+      "member": "shop.Customer.Tier.GOLD",
+      "score": 1.54,
+      "text": "Gold",
+      "type": "shop.Customer.Tier"
+     },
+     {
+      "kind": "navigation",
+      "member": "shop.Customer.Tier.SILVER",
+      "score": 1.54,
+      "text": "Silver",
+      "type": "shop.Customer.Tier"
+     }
+    ]
+   },
+   "tier of the customer": {
+    "glossary": [],
+    "query": "tier of the customer",
+    "terms": [
+     {
+      "kind": "navigation",
+      "member": "shop.Customer.tier",
+      "score": 3.39,
+      "text": "tier of <customer>",
+      "type": "shop.Customer.Tier"
+     },
+     {
+      "kind": "action",
+      "member": "shop.Customer.tier",
+      "score": 3.18,
+      "text": "set the tier of <customer> to <tier>",
+      "type": "shop.Customer.Tier"
+     },
+     {
+      "class": "shop.Customer.Tier",
+      "kind": "concept",
+      "score": 2.78,
+      "text": "tier",
+      "virtual": true
+     },
+     {
+      "kind": "navigation",
+      "member": "shop.Customer.Tier.GOLD",
+      "score": 1.54,
+      "text": "Gold",
+      "type": "shop.Customer.Tier"
+     },
+     {
+      "kind": "navigation",
+      "member": "shop.Customer.Tier.SILVER",
+      "score": 1.54,
+      "text": "Silver",
+      "type": "shop.Customer.Tier"
+     },
+     {
+      "class": "shop.Customer",
+      "kind": "concept",
+      "score": 1.17,
+      "text": "customer",
+      "virtual": true
+     },
+     {
+      "class": "shop.Customer",
+      "kind": "parameter",
+      "score": 1.17,
+      "text": "the customer"
+     },
+     {
+      "kind": "unverbalized",
+      "member": "shop.Customer.lookup(string,java.util.List)",
+      "note": "in the BOM but has no verbalization, so rules cannot use it yet",
+      "score": 0.75,
+      "text": "lookup (customer)",
+      "type": "java.util.List"
+     },
+     {
+      "kind": "unverbalized",
+      "member": "shop.Customer.operator java.util.Date(shop.Customer)",
+      "note": "in the BOM but has no verbalization, so rules cannot use it yet",
+      "score": 0.75,
+      "text": "operator (customer)",
+      "type": "java.util.Date",
+      "virtual": true
+     },
+     {
+      "kind": "unverbalized",
+      "member": "shop.Customer.password",
+      "note": "in the BOM but has no verbalization, so rules cannot use it yet",
+      "score": 0.75,
+      "text": "password (customer)",
+      "type": "string"
+     },
+     {
+      "class": "shop.Customer",
+      "kind": "parameter",
+      "score": 0.75,
+      "text": "the friend"
+     },
+     {
+      "kind": "navigation",
+      "member": "shop.Customer.age",
+      "score": 0.65,
+      "text": "age of <customer>",
+      "type": "int"
+     },
+     {
+      "kind": "navigation",
+      "member": "shop.Customer.country",
+      "score": 0.65,
+      "text": "country of <customer>",
+      "type": "string"
+     },
+     {
+      "kind": "navigation",
+      "member": "shop.Customer.isOlderThan(int)",
+      "score": 0.65,
+      "text": "<customer>.isOlderThan(<int>)",
+      "type": "boolean",
+      "virtual": true
+     },
+     {
+      "kind": "navigation",
+      "member": "shop.Customer.livesIn(string)",
+      "score": 0.65,
+      "text": "<customer> lives in <string>",
+      "type": "boolean"
+     }
+    ]
+   },
+   "total": {
+    "glossary": [],
+    "query": "total",
+    "terms": [
+     {
+      "kind": "navigation",
+      "member": "shop.Cart.total",
+      "score": 4.8,
+      "text": "total of <shopping cart>",
+      "type": "double"
+     }
+    ]
+   },
+   "total of the shopping cart": {
+    "glossary": [],
+    "query": "total of the shopping cart",
+    "terms": [
+     {
+      "kind": "navigation",
+      "member": "shop.Cart.total",
+      "score": 7.85,
+      "text": "total of <shopping cart>",
+      "type": "double"
+     },
+     {
+      "class": "shop.Cart",
+      "kind": "concept",
+      "score": 5.58,
+      "text": "shopping cart",
+      "virtual": true
+     },
+     {
+      "class": "shop.Cart",
+      "kind": "parameter",
+      "score": 5.58,
+      "text": "the shopping cart"
+     },
+     {
+      "kind": "navigation",
+      "member": "shop.Cart.items",
+      "score": 3.05,
+      "text": "items of <shopping cart>",
+      "type": "java.util.List"
+     }
+    ]
+   },
+   "zzz unknown words": {
+    "glossary": [],
+    "note": "No term matched. Try other words, or browse with list_terms: if a term is not listed there, it is not in the vocabulary.",
+    "query": "zzz unknown words",
+    "terms": []
+   }
+  },
+  "getArtifact": {
+   "params:ShopRules": {
+    "artifact": {
+     "id": "params:ShopRules",
+     "name": "ShopRules ruleset parameters",
+     "package": "",
+     "provenance": {
+      "path": "ShopRules/.ruleproject",
+      "project": "ShopRules"
+     },
+     "type": "variableSet",
+     "variables": [
+      {
+       "name": "customer",
+       "provenance": {
+        "path": "ShopRules/.ruleproject",
+        "project": "ShopRules"
+       },
+       "type": "shop.Customer",
+       "verbalization": "the customer"
+      },
+      {
+       "name": "friend",
+       "provenance": {
+        "path": "ShopRules/.ruleproject",
+        "project": "ShopRules"
+       },
+       "type": "shop.Customer",
+       "verbalization": "the friend"
+      },
+      {
+       "name": "cart",
+       "provenance": {
+        "path": "ShopRules/.ruleproject",
+        "project": "ShopRules"
+       },
+       "type": "shop.Cart",
+       "verbalization": "the shopping cart"
+      }
+     ]
+    },
+    "uses": [],
+    "warnings": [
+     "no project is marked as a decision service; indexing the only top-level project"
+    ]
+   },
+   "pkg:offers": {
+    "artifact": {
+     "id": "pkg:offers",
+     "name": "offers",
+     "package": "offers",
+     "provenance": {
+      "path": "ShopRules/rules/offers",
+      "project": "ShopRules"
+     },
+     "type": "package"
+    },
+    "uses": [],
+    "warnings": []
+   },
+   "pkg:tiers": {
+    "artifact": {
+     "id": "pkg:tiers",
+     "name": "tiers",
+     "package": "tiers",
+     "provenance": {
+      "path": "ShopRules/rules/tiers",
+      "project": "ShopRules"
+     },
+     "type": "package"
+    },
+    "uses": [],
+    "warnings": []
+   },
+   "r-1": {
+    "artifact": {
+     "actions": "set the tier of 'the customer' to Gold ;",
+     "bal": "if\n    the tier of 'the customer' is Silver\n    and the total of 'the shopping cart' is more than 700\nthen\n    set the tier of 'the customer' to Gold ;",
+     "conditions": "the tier of 'the customer' is Silver\n    and the total of 'the shopping cart' is more than 700",
+     "id": "r-1",
+     "locale": "en_US",
+     "name": "upgrade",
+     "package": "tiers",
+     "provenance": {
+      "path": "ShopRules/rules/tiers/upgrade.brl",
+      "project": "ShopRules",
+      "uuid": "r-1"
+     },
+     "type": "actionRule"
+    },
+    "operations": [],
+    "runs": [
+     "ruleflow 'flow' task 'Tiers'"
+    ],
+    "uses": [
+     {
+      "target": "shop.Customer.tier",
+      "text": "tier of 'the customer'",
+      "where": "conditions"
+     },
+     {
+      "target": "shop.Customer.Tier.SILVER",
+      "text": "Silver",
+      "where": "conditions"
+     },
+     {
+      "target": "shop.Cart.total",
+      "text": "total of 'the shopping cart'",
+      "where": "conditions"
+     },
+     {
+      "target": "var:customer",
+      "text": "'the customer'",
+      "where": "conditions"
+     },
+     {
+      "target": "var:cart",
+      "text": "'the shopping cart'",
+      "where": "conditions"
+     },
+     {
+      "target": "shop.Customer.tier",
+      "text": "set the tier of 'the customer' to Gold",
+      "where": "actions",
+      "writes": true
+     },
+     {
+      "target": "shop.Customer.Tier.GOLD",
+      "text": "Gold",
+      "where": "actions"
+     },
+     {
+      "target": "var:customer",
+      "text": "'the customer'",
+      "where": "actions"
+     }
+    ],
+    "warnings": []
+   },
+   "r-2": {
+    "artifact": {
+     "actions": "set the tier of 'the customer' to Gold ;",
+     "bal": "if\n    'the customer'.isOlderThan(65)\n    and 'the customer' lives in \"FR\"\nthen\n    set the tier of 'the customer' to Gold ;",
+     "conditions": "'the customer'.isOlderThan(65)\n    and 'the customer' lives in \"FR\"",
+     "id": "r-2",
+     "locale": "en_US",
+     "name": "seniors",
+     "package": "tiers",
+     "provenance": {
+      "path": "ShopRules/rules/tiers/seniors.brl",
+      "project": "ShopRules",
+      "uuid": "r-2"
+     },
+     "type": "actionRule"
+    },
+    "operations": [],
+    "runs": [
+     "ruleflow 'flow' task 'Tiers'"
+    ],
+    "uses": [
+     {
+      "target": "shop.Customer.isOlderThan(int)",
+      "text": "'the customer'.isOlderThan(65)",
+      "where": "conditions"
+     },
+     {
+      "target": "shop.Customer.livesIn(string)",
+      "text": "'the customer' lives in \"FR\"",
+      "where": "conditions"
+     },
+     {
+      "target": "var:customer",
+      "text": "'the customer'",
+      "where": "conditions"
+     },
+     {
+      "target": "shop.Customer.tier",
+      "text": "set the tier of 'the customer' to Gold",
+      "where": "actions",
+      "writes": true
+     },
+     {
+      "target": "shop.Customer.Tier.GOLD",
+      "text": "Gold",
+      "where": "actions"
+     },
+     {
+      "target": "var:customer",
+      "text": "'the customer'",
+      "where": "actions"
+     }
+    ],
+    "warnings": []
+   },
+   "r-3": {
+    "artifact": {
+     "actions": "set the tier of this customer to Silver ;",
+     "bal": "definitions\n    set item to an item in the items of 'the shopping cart' ;\nif\n    the price of item is less than 5\n    and the kind of item is \"CD\"\nthen\n    set the tier of this customer to Silver ;",
+     "conditions": "the price of item is less than 5\n    and the kind of item is \"CD\"",
+     "definitions": "set item to an item in the items of 'the shopping cart' ;",
+     "id": "r-3",
+     "locale": "en_US",
+     "name": "cheap items",
+     "package": "offers",
+     "provenance": {
+      "path": "ShopRules/rules/offers/cheap items.brl",
+      "project": "ShopRules",
+      "uuid": "r-3"
+     },
+     "type": "actionRule"
+    },
+    "operations": [],
+    "runs": [
+     "ruleflow 'flow' task 'Offers'"
+    ],
+    "uses": [
+     {
+      "target": "shop.Item",
+      "text": "item",
+      "where": "definitions"
+     },
+     {
+      "target": "shop.Cart.items",
+      "text": "items of 'the shopping cart'",
+      "where": "definitions"
+     },
+     {
+      "target": "var:cart",
+      "text": "'the shopping cart'",
+      "where": "definitions"
+     },
+     {
+      "target": "shop.Item.price",
+      "text": "price of item",
+      "where": "conditions"
+     },
+     {
+      "target": "shop.Item",
+      "text": "item",
+      "where": "conditions"
+     },
+     {
+      "target": "shop.Item.kind",
+      "text": "kind of item",
+      "where": "conditions"
+     },
+     {
+      "target": "shop.Customer.tier",
+      "text": "set the tier of this customer to Silver",
+      "where": "actions",
+      "writes": true
+     },
+     {
+      "target": "shop.Customer",
+      "text": "customer",
+      "where": "actions"
+     },
+     {
+      "target": "shop.Customer.Tier.SILVER",
+      "text": "Silver",
+      "where": "actions"
+     }
+    ],
+    "warnings": []
+   },
+   "r-4": {
+    "artifact": {
+     "actions": "set the tier of 'the friend' to Silver ;",
+     "bal": "if\n    distance in km from ('the customer') to ('the friend') is less than 10\nthen\n    set the tier of 'the friend' to Silver ;",
+     "conditions": "distance in km from ('the customer') to ('the friend') is less than 10",
+     "id": "r-4",
+     "locale": "en_US",
+     "name": "nearby friend",
+     "package": "offers",
+     "provenance": {
+      "path": "ShopRules/rules/offers/nearby friend.brl",
+      "project": "ShopRules",
+      "uuid": "r-4"
+     },
+     "type": "actionRule"
+    },
+    "operations": [],
+    "runs": [
+     "ruleflow 'flow' task 'Offers'"
+    ],
+    "uses": [
+     {
+      "target": "shop.Geo.distanceKm(shop.Customer,shop.Customer)",
+      "text": "distance in km from ('the customer') to ('the friend')",
+      "where": "conditions"
+     },
+     {
+      "target": "var:customer",
+      "text": "'the customer'",
+      "where": "conditions"
+     },
+     {
+      "target": "var:friend",
+      "text": "'the friend'",
+      "where": "conditions"
+     },
+     {
+      "target": "shop.Customer.tier",
+      "text": "set the tier of 'the friend' to Silver",
+      "where": "actions",
+      "writes": true
+     },
+     {
+      "target": "shop.Customer.Tier.SILVER",
+      "text": "Silver",
+      "where": "actions"
+     },
+     {
+      "target": "var:friend",
+      "text": "'the friend'",
+      "where": "actions"
+     }
+    ],
+    "warnings": []
+   },
+   "rfl-1": {
+    "artifact": {
+     "id": "rfl-1",
+     "locale": "en_US",
+     "name": "flow",
+     "package": "",
+     "provenance": {
+      "path": "ShopRules/rules/flow.rfl",
+      "project": "ShopRules",
+      "uuid": "rfl-1"
+     },
+     "tasks": [
+      {
+       "id": "begin",
+       "kind": "start",
+       "packages": [],
+       "rules": []
+      },
+      {
+       "algorithm": "RetePlus",
+       "id": "Tiers",
+       "kind": "rule",
+       "packages": [
+        "tiers"
+       ],
+       "rules": []
+      },
+      {
+       "algorithm": "Fastpath",
+       "id": "Offers",
+       "kind": "rule",
+       "packages": [
+        "offers"
+       ],
+       "rules": []
+      },
+      {
+       "id": "finish",
+       "kind": "stop",
+       "packages": [],
+       "rules": []
+      },
+      {
+       "id": "n1",
+       "kind": "fork",
+       "packages": [],
+       "rules": []
+      },
+      {
+       "id": "n4",
+       "kind": "join",
+       "packages": [],
+       "rules": []
+      }
+     ],
+     "transitions": [
+      {
+       "id": "t0",
+       "source": "begin",
+       "target": "n1"
+      },
+      {
+       "id": "t1",
+       "source": "n1",
+       "target": "Tiers"
+      },
+      {
+       "id": "t2",
+       "source": "n1",
+       "target": "Offers"
+      },
+      {
+       "id": "t3",
+       "source": "Tiers",
+       "target": "n4"
+      },
+      {
+       "id": "t4",
+       "source": "Offers",
+       "target": "n4"
+      },
+      {
+       "id": "t5",
+       "source": "n4",
+       "target": "finish"
+      }
+     ],
+     "type": "ruleflow"
+    },
+    "uses": [],
+    "warnings": []
+   }
+  },
+  "listTerms": {
+   "": {
+    "classes": [
+     {
+      "class": "shop.Cart",
+      "extends": [],
+      "kind": "class",
+      "label": "shopping cart",
+      "members": 2,
+      "virtual": true
+     },
+     {
+      "class": "shop.Customer",
+      "extends": [
+       "java.io.Serializable"
+      ],
+      "kind": "class",
+      "label": "customer",
+      "members": 10,
+      "virtual": true
+     },
+     {
+      "class": "shop.Customer.Tier",
+      "domain": [
+       "GOLD",
+       "SILVER"
+      ],
+      "extends": [
+       "java.lang.Enum"
+      ],
+      "kind": "class",
+      "label": "tier",
+      "members": 2,
+      "virtual": true
+     },
+     {
+      "class": "shop.Geo",
+      "extends": [],
+      "kind": "class",
+      "label": "geo",
+      "members": 1,
+      "virtual": true
+     },
+     {
+      "class": "shop.Item",
+      "extends": [],
+      "kind": "class",
+      "label": "item",
+      "members": 2,
+      "virtual": true
+     }
+    ],
+    "hint": "Call list_terms with class=<fqn> to see its members and phrases.",
+    "offset": 0,
+    "total": 5
+   },
+   "shop.Cart": {
+    "class": "shop.Cart",
+    "extends": [],
+    "label": "shopping cart",
+    "members": [
+     {
+      "id": "shop.Cart.total",
+      "kind": "attribute",
+      "phrases": [
+       {
+        "kind": "navigation",
+        "text": "total of <shopping cart>"
+       }
+      ],
+      "type": "double"
+     },
+     {
+      "domain": "0,* class shop.Item",
+      "id": "shop.Cart.items",
+      "kind": "attribute",
+      "phrases": [
+       {
+        "kind": "navigation",
+        "text": "items of <shopping cart>"
+       }
+      ],
+      "type": "java.util.List"
+     }
+    ],
+    "virtual": true
+   },
+   "shop.Customer": {
+    "class": "shop.Customer",
+    "extends": [
+     "java.io.Serializable"
+    ],
+    "label": "customer",
+    "members": [
+     {
+      "id": "shop.Customer.name",
+      "kind": "attribute",
+      "phrases": [
+       {
+        "kind": "navigation",
+        "text": "name of <customer>"
+       }
+      ],
+      "type": "string"
+     },
+     {
+      "id": "shop.Customer.age",
+      "kind": "attribute",
+      "phrases": [
+       {
+        "kind": "navigation",
+        "text": "age of <customer>"
+       }
+      ],
+      "type": "int"
+     },
+     {
+      "id": "shop.Customer.country",
+      "kind": "attribute",
+      "phrases": [
+       {
+        "kind": "navigation",
+        "text": "country of <customer>"
+       }
+      ],
+      "type": "string"
+     },
+     {
+      "id": "shop.Customer.tier",
+      "kind": "attribute",
+      "phrases": [
+       {
+        "kind": "navigation",
+        "text": "tier of <customer>"
+       },
+       {
+        "kind": "action",
+        "text": "set the tier of <customer> to <tier>"
+       }
+      ],
+      "type": "shop.Customer.Tier"
+     },
+     {
+      "id": "shop.Customer.password",
+      "kind": "attribute",
+      "phrases": [],
+      "type": "string",
+      "verbalized": false
+     },
+     {
+      "derivedFrom": [
+       "shop.Customer.age"
+      ],
+      "id": "shop.Customer.isOlderThan(int)",
+      "kind": "method",
+      "params": [
+       "int"
+      ],
+      "phrases": [
+       {
+        "kind": "navigation",
+        "text": "<customer>.isOlderThan(<int>)"
+       }
+      ],
+      "type": "boolean",
+      "virtual": true
+     },
+     {
+      "id": "shop.Customer.livesIn(string)",
+      "kind": "method",
+      "params": [
+       "string"
+      ],
+      "phrases": [
+       {
+        "kind": "navigation",
+        "text": "<customer> lives in <string>"
+       }
+      ],
+      "type": "boolean"
+     },
+     {
+      "domain": "0,* class shop.Customer",
+      "id": "shop.Customer.lookup(string,java.util.List)",
+      "kind": "method",
+      "params": [
+       "string",
+       "java.util.List"
+      ],
+      "phrases": [],
+      "static": true,
+      "type": "java.util.List",
+      "verbalized": false
+     },
+     {
+      "derivedFrom": [],
+      "id": "shop.Customer.operator java.util.Date(shop.Customer)",
+      "kind": "method",
+      "params": [
+       "shop.Customer"
+      ],
+      "phrases": [],
+      "static": true,
+      "type": "java.util.Date",
+      "verbalized": false,
+      "virtual": true
+     },
+     {
+      "derivedFrom": [
+       "shop.Customer.name"
+      ],
+      "id": "shop.Customer.Customer(string)",
+      "kind": "constructor",
+      "params": [
+       "string"
+      ],
+      "phrases": [],
+      "type": "shop.Customer",
+      "verbalized": false,
+      "virtual": true
+     }
+    ],
+    "virtual": true
+   },
+   "shop.Customer.Tier": {
+    "class": "shop.Customer.Tier",
+    "domain": [
+     "GOLD",
+     "SILVER"
+    ],
+    "extends": [
+     "java.lang.Enum"
+    ],
+    "label": "tier",
+    "members": [
+     {
+      "id": "shop.Customer.Tier.GOLD",
+      "kind": "attribute",
+      "phrases": [
+       {
+        "kind": "navigation",
+        "text": "Gold"
+       }
+      ],
+      "readonly": true,
+      "static": true,
+      "type": "shop.Customer.Tier"
+     },
+     {
+      "id": "shop.Customer.Tier.SILVER",
+      "kind": "attribute",
+      "phrases": [
+       {
+        "kind": "navigation",
+        "text": "Silver"
+       }
+      ],
+      "readonly": true,
+      "static": true,
+      "type": "shop.Customer.Tier"
+     }
+    ],
+    "virtual": true
+   },
+   "shop.Geo": {
+    "class": "shop.Geo",
+    "extends": [],
+    "label": "geo",
+    "members": [
+     {
+      "id": "shop.Geo.distanceKm(shop.Customer,shop.Customer)",
+      "kind": "method",
+      "params": [
+       "shop.Customer",
+       "shop.Customer"
+      ],
+      "phrases": [
+       {
+        "kind": "navigation",
+        "text": "distance in km from <Customer> to <Customer>"
+       }
+      ],
+      "static": true,
+      "type": "double"
+     }
+    ],
+    "virtual": true
+   },
+   "shop.Item": {
+    "class": "shop.Item",
+    "extends": [],
+    "label": "item",
+    "members": [
+     {
+      "id": "shop.Item.kind",
+      "kind": "attribute",
+      "phrases": [
+       {
+        "kind": "navigation",
+        "text": "kind of <item>"
+       }
+      ],
+      "type": "string"
+     },
+     {
+      "id": "shop.Item.price",
+      "kind": "attribute",
+      "phrases": [
+       {
+        "kind": "navigation",
+        "text": "price of <item>"
+       }
+      ],
+      "type": "double"
+     }
+    ],
+    "virtual": true
+   }
+  },
+  "searchRules": {
+   "cheap items": [
+    {
+     "id": "r-3",
+     "name": "cheap items",
+     "package": "offers",
+     "path": "ShopRules/rules/offers/cheap items.brl",
+     "project": "ShopRules",
+     "score": 100,
+     "type": "actionRule"
+    }
+   ],
+   "eligibility check": [],
+   "minimum": [],
+   "nearby friend": [
+    {
+     "id": "r-4",
+     "name": "nearby friend",
+     "package": "offers",
+     "path": "ShopRules/rules/offers/nearby friend.brl",
+     "project": "ShopRules",
+     "score": 100,
+     "type": "actionRule"
+    }
+   ],
+   "seniors": [
+    {
+     "id": "r-2",
+     "name": "seniors",
+     "package": "tiers",
+     "path": "ShopRules/rules/tiers/seniors.brl",
+     "project": "ShopRules",
+     "score": 100,
+     "type": "actionRule"
+    }
+   ],
+   "upgrade": [
+    {
+     "id": "r-1",
+     "name": "upgrade",
+     "package": "tiers",
+     "path": "ShopRules/rules/tiers/upgrade.brl",
+     "project": "ShopRules",
+     "score": 100,
+     "type": "actionRule"
+    }
+   ]
+  },
+  "validatePhrases": {
+   "'the customer'.isOlderThan(65)\n    and 'the customer' lives in \"FR\"": {
+    "ok": true,
+    "results": [
+     {
+      "ok": true,
+      "phrase": "'the customer'.isOlderThan(65)\n    and 'the customer' lives in \"FR\"",
+      "terms": [
+       {
+        "kind": "navigation",
+        "member": "shop.Customer.isOlderThan(int)",
+        "owner": "shop.Customer",
+        "resolved": true,
+        "text": "<customer>.isOlderThan(<int>)",
+        "type": "boolean",
+        "virtual": true
+       },
+       {
+        "kind": "navigation",
+        "member": "shop.Customer.livesIn(string)",
+        "owner": "shop.Customer",
+        "resolved": true,
+        "text": "<customer> lives in <string>",
+        "type": "boolean"
+       }
+      ]
+     }
+    ]
+   },
+   "Gold": {
+    "ok": true,
+    "results": [
+     {
+      "ok": true,
+      "phrase": "Gold",
+      "terms": [
+       {
+        "kind": "navigation",
+        "member": "shop.Customer.Tier.GOLD",
+        "owner": "shop.Customer.Tier",
+        "resolved": true,
+        "text": "Gold",
+        "type": "shop.Customer.Tier"
+       }
+      ]
+     }
+    ]
+   },
+   "Silver": {
+    "ok": true,
+    "results": [
+     {
+      "ok": true,
+      "phrase": "Silver",
+      "terms": [
+       {
+        "kind": "navigation",
+        "member": "shop.Customer.Tier.SILVER",
+        "owner": "shop.Customer.Tier",
+        "resolved": true,
+        "text": "Silver",
+        "type": "shop.Customer.Tier"
+       }
+      ]
+     }
+    ]
+   },
+   "age of the customer": {
+    "ok": true,
+    "results": [
+     {
+      "ok": true,
+      "phrase": "age of the customer",
+      "terms": [
+       {
+        "kind": "navigation",
+        "member": "shop.Customer.age",
+        "owner": "shop.Customer",
+        "resolved": true,
+        "text": "age of <customer>",
+        "type": "int"
+       }
+      ]
+     }
+    ]
+   },
+   "country of the customer": {
+    "ok": true,
+    "results": [
+     {
+      "ok": true,
+      "phrase": "country of the customer",
+      "terms": [
+       {
+        "kind": "navigation",
+        "member": "shop.Customer.country",
+        "owner": "shop.Customer",
+        "resolved": true,
+        "text": "country of <customer>",
+        "type": "string"
+       }
+      ]
+     }
+    ]
+   },
+   "distance in km from ('the customer') to ('the friend') is less than 10": {
+    "ok": true,
+    "results": [
+     {
+      "ok": true,
+      "phrase": "distance in km from ('the customer') to ('the friend') is less than 10",
+      "terms": [
+       {
+        "kind": "navigation",
+        "member": "shop.Geo.distanceKm(shop.Customer,shop.Customer)",
+        "owner": "shop.Geo",
+        "resolved": true,
+        "text": "distance in km from <Customer> to <Customer>",
+        "type": "double"
+       }
+      ]
+     }
+    ]
+   },
+   "distance in km from the Customer to the Customer": {
+    "ok": true,
+    "results": [
+     {
+      "ok": true,
+      "phrase": "distance in km from the Customer to the Customer",
+      "terms": [
+       {
+        "kind": "navigation",
+        "member": "shop.Geo.distanceKm(shop.Customer,shop.Customer)",
+        "owner": "shop.Geo",
+        "resolved": true,
+        "text": "distance in km from <Customer> to <Customer>",
+        "type": "double"
+       }
+      ]
+     }
+    ]
+   },
+   "items of the shopping cart": {
+    "ok": true,
+    "results": [
+     {
+      "ok": true,
+      "phrase": "items of the shopping cart",
+      "terms": [
+       {
+        "kind": "navigation",
+        "member": "shop.Cart.items",
+        "owner": "shop.Cart",
+        "resolved": true,
+        "text": "items of <shopping cart>",
+        "type": "java.util.List"
+       }
+      ]
+     }
+    ]
+   },
+   "kind of the item": {
+    "ok": true,
+    "results": [
+     {
+      "ok": true,
+      "phrase": "kind of the item",
+      "terms": [
+       {
+        "kind": "navigation",
+        "member": "shop.Item.kind",
+        "owner": "shop.Item",
+        "resolved": true,
+        "text": "kind of <item>",
+        "type": "string"
+       }
+      ]
+     }
+    ]
+   },
+   "name of the customer": {
+    "ok": true,
+    "results": [
+     {
+      "ok": true,
+      "phrase": "name of the customer",
+      "terms": [
+       {
+        "kind": "navigation",
+        "member": "shop.Customer.name",
+        "owner": "shop.Customer",
+        "resolved": true,
+        "text": "name of <customer>",
+        "type": "string"
+       }
+      ]
+     }
+    ]
+   },
+   "price of the item": {
+    "ok": true,
+    "results": [
+     {
+      "ok": true,
+      "phrase": "price of the item",
+      "terms": [
+       {
+        "kind": "navigation",
+        "member": "shop.Item.price",
+        "owner": "shop.Item",
+        "resolved": true,
+        "text": "price of <item>",
+        "type": "double"
+       }
+      ]
+     }
+    ]
+   },
+   "set the tier of 'the customer' to Gold ;": {
+    "ok": true,
+    "results": [
+     {
+      "ok": true,
+      "phrase": "set the tier of 'the customer' to Gold ;",
+      "terms": [
+       {
+        "kind": "action",
+        "member": "shop.Customer.tier",
+        "owner": "shop.Customer",
+        "resolved": true,
+        "text": "set the tier of <customer> to <tier>"
+       },
+       {
+        "kind": "navigation",
+        "member": "shop.Customer.Tier.GOLD",
+        "owner": "shop.Customer.Tier",
+        "resolved": true,
+        "text": "Gold",
+        "type": "shop.Customer.Tier"
+       }
+      ]
+     }
+    ]
+   },
+   "set the tier of 'the friend' to Silver ;": {
+    "ok": true,
+    "results": [
+     {
+      "ok": true,
+      "phrase": "set the tier of 'the friend' to Silver ;",
+      "terms": [
+       {
+        "kind": "action",
+        "member": "shop.Customer.tier",
+        "owner": "shop.Customer",
+        "resolved": true,
+        "text": "set the tier of <customer> to <tier>"
+       },
+       {
+        "kind": "navigation",
+        "member": "shop.Customer.Tier.SILVER",
+        "owner": "shop.Customer.Tier",
+        "resolved": true,
+        "text": "Silver",
+        "type": "shop.Customer.Tier"
+       }
+      ]
+     }
+    ]
+   },
+   "set the tier of the customer to the tier": {
+    "ok": true,
+    "results": [
+     {
+      "ok": true,
+      "phrase": "set the tier of the customer to the tier",
+      "terms": [
+       {
+        "kind": "action",
+        "member": "shop.Customer.tier",
+        "owner": "shop.Customer",
+        "resolved": true,
+        "text": "set the tier of <customer> to <tier>"
+       }
+      ]
+     }
+    ]
+   },
+   "set the tier of this customer to Silver ;": {
+    "ok": true,
+    "results": [
+     {
+      "ok": true,
+      "phrase": "set the tier of this customer to Silver ;",
+      "terms": [
+       {
+        "kind": "action",
+        "member": "shop.Customer.tier",
+        "owner": "shop.Customer",
+        "resolved": true,
+        "text": "set the tier of <customer> to <tier>"
+       },
+       {
+        "kind": "navigation",
+        "member": "shop.Customer.Tier.SILVER",
+        "owner": "shop.Customer.Tier",
+        "resolved": true,
+        "text": "Silver",
+        "type": "shop.Customer.Tier"
+       }
+      ]
+     }
+    ]
+   },
+   "the colour of the moon is blue": {
+    "ok": false,
+    "results": [
+     {
+      "note": "No vocabulary term found in this phrase.",
+      "ok": false,
+      "phrase": "the colour of the moon is blue",
+      "suggestions": {},
+      "terms": [],
+      "unknownWords": [
+       "colour",
+       "moon",
+       "blue"
+      ]
+     }
+    ]
+   },
+   "the customer lives in the string": {
+    "ok": false,
+    "results": [
+     {
+      "ok": false,
+      "phrase": "the customer lives in the string",
+      "suggestions": {},
+      "terms": [
+       {
+        "kind": "navigation",
+        "member": "shop.Customer.livesIn(string)",
+        "owner": "shop.Customer",
+        "resolved": true,
+        "text": "<customer> lives in <string>",
+        "type": "boolean"
+       }
+      ],
+      "unknownWords": [
+       "string"
+      ]
+     }
+    ]
+   },
+   "the customer.isOlderThan(the int)": {
+    "ok": false,
+    "results": [
+     {
+      "ok": false,
+      "phrase": "the customer.isOlderThan(the int)",
+      "suggestions": {},
+      "terms": [
+       {
+        "kind": "navigation",
+        "member": "shop.Customer.isOlderThan(int)",
+        "owner": "shop.Customer",
+        "resolved": true,
+        "text": "<customer>.isOlderThan(<int>)",
+        "type": "boolean",
+        "virtual": true
+       }
+      ],
+      "unknownWords": [
+       "int"
+      ]
+     }
+    ]
+   },
+   "the price of item is less than 5\n    and the kind of item is \"CD\"": {
+    "ok": true,
+    "results": [
+     {
+      "ok": true,
+      "phrase": "the price of item is less than 5\n    and the kind of item is \"CD\"",
+      "terms": [
+       {
+        "kind": "navigation",
+        "member": "shop.Item.price",
+        "owner": "shop.Item",
+        "resolved": true,
+        "text": "price of <item>",
+        "type": "double"
+       },
+       {
+        "kind": "navigation",
+        "member": "shop.Item.kind",
+        "owner": "shop.Item",
+        "resolved": true,
+        "text": "kind of <item>",
+        "type": "string"
+       }
+      ]
+     }
+    ]
+   },
+   "the tier of 'the customer' is Silver\n    and the total of 'the shopping cart' is more than 700": {
+    "ok": true,
+    "results": [
+     {
+      "ok": true,
+      "phrase": "the tier of 'the customer' is Silver\n    and the total of 'the shopping cart' is more than 700",
+      "terms": [
+       {
+        "kind": "navigation",
+        "member": "shop.Customer.tier",
+        "owner": "shop.Customer",
+        "resolved": true,
+        "text": "tier of <customer>",
+        "type": "shop.Customer.Tier"
+       },
+       {
+        "kind": "navigation",
+        "member": "shop.Customer.Tier.SILVER",
+        "owner": "shop.Customer.Tier",
+        "resolved": true,
+        "text": "Silver",
+        "type": "shop.Customer.Tier"
+       },
+       {
+        "kind": "navigation",
+        "member": "shop.Cart.total",
+        "owner": "shop.Cart",
+        "resolved": true,
+        "text": "total of <shopping cart>",
+        "type": "double"
+       }
+      ]
+     }
+    ]
+   },
+   "tier of the customer": {
+    "ok": true,
+    "results": [
+     {
+      "ok": true,
+      "phrase": "tier of the customer",
+      "terms": [
+       {
+        "kind": "navigation",
+        "member": "shop.Customer.tier",
+        "owner": "shop.Customer",
+        "resolved": true,
+        "text": "tier of <customer>",
+        "type": "shop.Customer.Tier"
+       }
+      ]
+     }
+    ]
+   },
+   "total of the shopping cart": {
+    "ok": true,
+    "results": [
+     {
+      "ok": true,
+      "phrase": "total of the shopping cart",
+      "terms": [
+       {
+        "kind": "navigation",
+        "member": "shop.Cart.total",
+        "owner": "shop.Cart",
+        "resolved": true,
+        "text": "total of <shopping cart>",
+        "type": "double"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
  "decisionService": "ShopRules",
  "derived": {
   "decisionServices": {

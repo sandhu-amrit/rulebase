@@ -1,4 +1,5650 @@
 {
+ "answers": {
+  "findChangeCandidates": {
+   "A": {
+    "add": [
+     {
+      "operations": [],
+      "package": "validation",
+      "selectedBy": [
+       "ruleflow 'main' task 'validate'"
+      ],
+      "similarRules": [],
+      "warning": "no existing rule uses these terms; this is a package a ruleflow runs"
+     },
+     {
+      "operations": [],
+      "package": "eligibility.scoring",
+      "selectedBy": [
+       "ruleflow 'main' task 'score'; reached when: 'the loan' is approved"
+      ],
+      "similarRules": [],
+      "warning": "no existing rule uses these terms; this is a package a ruleflow runs"
+     }
+    ],
+    "modify": [],
+    "requested": [
+     {
+      "resolvedTo": [
+       "com.acme.loan.Grade.A"
+      ],
+      "term": "A",
+      "via": "member name"
+     }
+    ],
+    "vocabularyGaps": []
+   },
+   "B": {
+    "add": [
+     {
+      "operations": [],
+      "package": "validation",
+      "selectedBy": [
+       "ruleflow 'main' task 'validate'"
+      ],
+      "similarRules": [],
+      "warning": "no existing rule uses these terms; this is a package a ruleflow runs"
+     },
+     {
+      "operations": [],
+      "package": "eligibility.scoring",
+      "selectedBy": [
+       "ruleflow 'main' task 'score'; reached when: 'the loan' is approved"
+      ],
+      "similarRules": [],
+      "warning": "no existing rule uses these terms; this is a package a ruleflow runs"
+     }
+    ],
+    "modify": [],
+    "requested": [
+     {
+      "resolvedTo": [
+       "com.acme.loan.Grade.B"
+      ],
+      "term": "B",
+      "via": "member name"
+     }
+    ],
+    "vocabularyGaps": []
+   },
+   "Borrower | MAX_SCORE | creditScore": {
+    "add": [
+     {
+      "operations": [
+       "Loan Operation"
+      ],
+      "package": "eligibility.scoring",
+      "selectedBy": [
+       "ruleflow 'main' task 'score'; reached when: 'the loan' is approved"
+      ],
+      "similarRules": [
+       {
+        "id": "dta-0001",
+        "name": "dti bands",
+        "package": "eligibility.scoring",
+        "path": "LoanRules/rules/eligibility/scoring/dti bands.dta",
+        "project": "LoanRules",
+        "type": "decisionTable"
+       },
+       {
+        "id": "brl-0003",
+        "name": "minimum score",
+        "package": "eligibility.scoring",
+        "path": "LoanRules/rules/eligibility/scoring/minimum score.brl",
+        "project": "LoanRules",
+        "type": "actionRule"
+       },
+       {
+        "id": "trl-0001",
+        "name": "score floor",
+        "package": "eligibility.scoring",
+        "path": "LoanRules/rules/eligibility/scoring/score floor.trl",
+        "project": "LoanRules",
+        "type": "technicalRule"
+       }
+      ]
+     },
+     {
+      "operations": [],
+      "package": "eligibility",
+      "selectedBy": [],
+      "similarRules": [
+       {
+        "id": "brl-0002",
+        "name": "grade check",
+        "package": "eligibility",
+        "path": "LoanRules/rules/eligibility/grade check.brl",
+        "project": "LoanRules",
+        "type": "actionRule"
+       }
+      ],
+      "warning": "no ruleflow task selects this package: a new rule here would not run"
+     },
+     {
+      "operations": [],
+      "package": "legacy",
+      "selectedBy": [],
+      "similarRules": [
+       {
+        "id": "brl-0004",
+        "name": "vérification héritée",
+        "package": "legacy",
+        "path": "LoanRules/rules/legacy/vérification héritée.brl",
+        "project": "LoanRules",
+        "type": "actionRule"
+       }
+      ],
+      "warning": "no ruleflow task selects this package: a new rule here would not run"
+     }
+    ],
+    "modify": [
+     {
+      "coverage": "1/2 terms",
+      "id": "dta-0001",
+      "name": "dti bands",
+      "package": "eligibility.scoring",
+      "path": "LoanRules/rules/eligibility/scoring/dti bands.dta",
+      "project": "LoanRules",
+      "reasons": [
+       "column C0 (condition) uses \"'the borrower'\""
+      ],
+      "runs": [
+       "ruleflow 'main' task 'score'; reached when: 'the loan' is approved"
+      ],
+      "table": {
+       "columns": [
+        {
+         "id": "C0",
+         "kind": "condition",
+         "template": "the debt ratio of 'the borrower' is at least <min> and less than <max>"
+        }
+       ],
+       "rows": [
+        {
+         "cells": [
+          {
+           "column": "C0",
+           "values": [
+            "0",
+            "0.3"
+           ]
+          }
+         ],
+         "row": 1
+        },
+        {
+         "cells": [
+          {
+           "column": "C0",
+           "values": [
+            "0.3",
+            "0.4"
+           ]
+          }
+         ],
+         "row": 2
+        },
+        {
+         "cells": [
+          {
+           "column": "C0",
+           "values": [
+            "0.4",
+            "10"
+           ]
+          }
+         ],
+         "row": 3
+        }
+       ]
+      },
+      "type": "decisionTable"
+     },
+     {
+      "coverage": "1/2 terms",
+      "id": "brl-0003",
+      "name": "minimum score",
+      "package": "eligibility.scoring",
+      "path": "LoanRules/rules/eligibility/scoring/minimum score.brl",
+      "project": "LoanRules",
+      "reasons": [
+       "conditions uses \"credit score of 'the applicant'\""
+      ],
+      "runs": [
+       "ruleflow 'main' task 'score'; reached when: 'the loan' is approved"
+      ],
+      "type": "actionRule"
+     },
+     {
+      "coverage": "1/2 terms",
+      "id": "brl-0002",
+      "name": "grade check",
+      "package": "eligibility",
+      "path": "LoanRules/rules/eligibility/grade check.brl",
+      "project": "LoanRules",
+      "reasons": [
+       "conditions uses \"'the borrower'\""
+      ],
+      "runs": [
+       "ruleflow 'main' task 'score'; reached when: 'the loan' is approved"
+      ],
+      "type": "actionRule"
+     },
+     {
+      "coverage": "1/2 terms",
+      "id": "brl-0004",
+      "name": "vérification héritée",
+      "package": "legacy",
+      "path": "LoanRules/rules/legacy/vérification héritée.brl",
+      "project": "LoanRules",
+      "reasons": [
+       "conditions uses \"'the borrower'\""
+      ],
+      "runs": [
+       "not selected by any ruleflow task, and no operation runs all rules: this rule does not run"
+      ],
+      "type": "actionRule"
+     },
+     {
+      "coverage": "1/2 terms",
+      "id": "trl-0001",
+      "name": "score floor",
+      "package": "eligibility.scoring",
+      "path": "LoanRules/rules/eligibility/scoring/score floor.trl",
+      "project": "LoanRules",
+      "reasons": [
+       "irl uses \"com.acme.loan.Borrower(creditScore ...)\""
+      ],
+      "runs": [
+       "ruleflow 'main' task 'score'; reached when: 'the loan' is approved"
+      ],
+      "type": "technicalRule"
+     }
+    ],
+    "needsVerbalization": [
+     {
+      "meaning": "exists in the BOM but has no verbalization: add a vocabulary entry for it (no BOM change needed)",
+      "member": "com.acme.loan.Borrower.MAX_SCORE",
+      "term": "MAX_SCORE"
+     }
+    ],
+    "requested": [
+     {
+      "resolvedTo": [
+       "var:borrower"
+      ],
+      "term": "Borrower",
+      "via": "ruleset parameter"
+     },
+     {
+      "resolvedTo": [
+       "com.acme.loan.Borrower.creditScore"
+      ],
+      "term": "creditScore",
+      "via": "member name"
+     }
+    ],
+    "vocabularyGaps": []
+   },
+   "C": {
+    "add": [
+     {
+      "operations": [],
+      "package": "eligibility",
+      "selectedBy": [],
+      "similarRules": [
+       {
+        "id": "brl-0002",
+        "name": "grade check",
+        "package": "eligibility",
+        "path": "LoanRules/rules/eligibility/grade check.brl",
+        "project": "LoanRules",
+        "type": "actionRule"
+       }
+      ],
+      "warning": "no ruleflow task selects this package: a new rule here would not run"
+     }
+    ],
+    "modify": [
+     {
+      "coverage": "1/1 terms",
+      "id": "brl-0002",
+      "name": "grade check",
+      "package": "eligibility",
+      "path": "LoanRules/rules/eligibility/grade check.brl",
+      "project": "LoanRules",
+      "reasons": [
+       "conditions uses \"C\""
+      ],
+      "runs": [
+       "ruleflow 'main' task 'score'; reached when: 'the loan' is approved"
+      ],
+      "type": "actionRule"
+     }
+    ],
+    "requested": [
+     {
+      "resolvedTo": [
+       "com.acme.loan.Grade.C"
+      ],
+      "term": "C",
+      "via": "member name"
+     }
+    ],
+    "vocabularyGaps": []
+   },
+   "add the string to the messages of the loan": {
+    "add": [],
+    "modify": [],
+    "requested": [],
+    "vocabularyGaps": [
+     {
+      "closest": [
+       "add <string> to the messages of <loan>",
+       "messages of <loan>",
+       "loan"
+      ],
+      "meaning": "not in the vocabulary: a BOM change is needed before a rule can use it",
+      "term": "add the string to the messages of the loan",
+      "why": "unknown words: string"
+     }
+    ]
+   },
+   "amount of the loan": {
+    "add": [
+     {
+      "operations": [
+       "Loan Operation"
+      ],
+      "package": "validation",
+      "selectedBy": [
+       "ruleflow 'main' task 'validate'"
+      ],
+      "similarRules": [
+       {
+        "id": "brl-0001",
+        "name": "check amount",
+        "package": "validation",
+        "path": "LoanRules/rules/validation/check amount.brl",
+        "project": "LoanRules",
+        "type": "actionRule"
+       }
+      ]
+     }
+    ],
+    "modify": [
+     {
+      "coverage": "1/1 terms",
+      "id": "brl-0001",
+      "name": "check amount",
+      "package": "validation",
+      "path": "LoanRules/rules/validation/check amount.brl",
+      "project": "LoanRules",
+      "reasons": [
+       "conditions uses \"amount of 'the loan'\""
+      ],
+      "runs": [
+       "ruleflow 'main' task 'validate'"
+      ],
+      "type": "actionRule"
+     }
+    ],
+    "requested": [
+     {
+      "resolvedTo": [
+       "com.acme.loan.Loan.amount"
+      ],
+      "term": "amount of the loan",
+      "via": "phrase text"
+     }
+    ],
+    "vocabularyGaps": []
+   },
+   "credit score of the borrower": {
+    "add": [
+     {
+      "operations": [
+       "Loan Operation"
+      ],
+      "package": "eligibility.scoring",
+      "selectedBy": [
+       "ruleflow 'main' task 'score'; reached when: 'the loan' is approved"
+      ],
+      "similarRules": [
+       {
+        "id": "brl-0003",
+        "name": "minimum score",
+        "package": "eligibility.scoring",
+        "path": "LoanRules/rules/eligibility/scoring/minimum score.brl",
+        "project": "LoanRules",
+        "type": "actionRule"
+       },
+       {
+        "id": "trl-0001",
+        "name": "score floor",
+        "package": "eligibility.scoring",
+        "path": "LoanRules/rules/eligibility/scoring/score floor.trl",
+        "project": "LoanRules",
+        "type": "technicalRule"
+       }
+      ]
+     }
+    ],
+    "modify": [
+     {
+      "coverage": "1/1 terms",
+      "id": "brl-0003",
+      "name": "minimum score",
+      "package": "eligibility.scoring",
+      "path": "LoanRules/rules/eligibility/scoring/minimum score.brl",
+      "project": "LoanRules",
+      "reasons": [
+       "conditions uses \"credit score of 'the applicant'\""
+      ],
+      "runs": [
+       "ruleflow 'main' task 'score'; reached when: 'the loan' is approved"
+      ],
+      "type": "actionRule"
+     },
+     {
+      "coverage": "1/1 terms",
+      "id": "trl-0001",
+      "name": "score floor",
+      "package": "eligibility.scoring",
+      "path": "LoanRules/rules/eligibility/scoring/score floor.trl",
+      "project": "LoanRules",
+      "reasons": [
+       "irl uses \"com.acme.loan.Borrower(creditScore ...)\""
+      ],
+      "runs": [
+       "ruleflow 'main' task 'score'; reached when: 'the loan' is approved"
+      ],
+      "type": "technicalRule"
+     }
+    ],
+    "requested": [
+     {
+      "resolvedTo": [
+       "com.acme.loan.Borrower.creditScore"
+      ],
+      "term": "credit score of the borrower",
+      "via": "phrase text"
+     }
+    ],
+    "vocabularyGaps": []
+   },
+   "debt ratio of the borrower": {
+    "add": [
+     {
+      "operations": [
+       "Loan Operation"
+      ],
+      "package": "eligibility.scoring",
+      "selectedBy": [
+       "ruleflow 'main' task 'score'; reached when: 'the loan' is approved"
+      ],
+      "similarRules": [
+       {
+        "id": "dta-0001",
+        "name": "dti bands",
+        "package": "eligibility.scoring",
+        "path": "LoanRules/rules/eligibility/scoring/dti bands.dta",
+        "project": "LoanRules",
+        "type": "decisionTable"
+       }
+      ]
+     }
+    ],
+    "modify": [
+     {
+      "coverage": "1/1 terms",
+      "id": "dta-0001",
+      "name": "dti bands",
+      "package": "eligibility.scoring",
+      "path": "LoanRules/rules/eligibility/scoring/dti bands.dta",
+      "project": "LoanRules",
+      "reasons": [
+       "column C0 (condition) uses \"debt ratio of 'the borrower'\""
+      ],
+      "runs": [
+       "ruleflow 'main' task 'score'; reached when: 'the loan' is approved"
+      ],
+      "table": {
+       "columns": [
+        {
+         "id": "C0",
+         "kind": "condition",
+         "template": "the debt ratio of 'the borrower' is at least <min> and less than <max>"
+        }
+       ],
+       "rows": [
+        {
+         "cells": [
+          {
+           "column": "C0",
+           "values": [
+            "0",
+            "0.3"
+           ]
+          }
+         ],
+         "row": 1
+        },
+        {
+         "cells": [
+          {
+           "column": "C0",
+           "values": [
+            "0.3",
+            "0.4"
+           ]
+          }
+         ],
+         "row": 2
+        },
+        {
+         "cells": [
+          {
+           "column": "C0",
+           "values": [
+            "0.4",
+            "10"
+           ]
+          }
+         ],
+         "row": 3
+        }
+       ]
+      },
+      "type": "decisionTable"
+     }
+    ],
+    "requested": [
+     {
+      "resolvedTo": [
+       "com.acme.loan.Borrower.debtRatio"
+      ],
+      "term": "debt ratio of the borrower",
+      "via": "phrase text"
+     }
+    ],
+    "vocabularyGaps": []
+   },
+   "grade of the borrower": {
+    "add": [
+     {
+      "operations": [],
+      "package": "eligibility",
+      "selectedBy": [],
+      "similarRules": [
+       {
+        "id": "brl-0002",
+        "name": "grade check",
+        "package": "eligibility",
+        "path": "LoanRules/rules/eligibility/grade check.brl",
+        "project": "LoanRules",
+        "type": "actionRule"
+       }
+      ],
+      "warning": "no ruleflow task selects this package: a new rule here would not run"
+     }
+    ],
+    "modify": [
+     {
+      "coverage": "1/1 terms",
+      "id": "brl-0002",
+      "name": "grade check",
+      "package": "eligibility",
+      "path": "LoanRules/rules/eligibility/grade check.brl",
+      "project": "LoanRules",
+      "reasons": [
+       "conditions uses \"grade of 'the borrower'\""
+      ],
+      "runs": [
+       "ruleflow 'main' task 'score'; reached when: 'the loan' is approved"
+      ],
+      "type": "actionRule"
+     }
+    ],
+    "requested": [
+     {
+      "resolvedTo": [
+       "com.acme.loan.Borrower.grade"
+      ],
+      "term": "grade of the borrower",
+      "via": "phrase text"
+     }
+    ],
+    "vocabularyGaps": []
+   },
+   "monthly debt of the borrower": {
+    "add": [
+     {
+      "operations": [
+       "Loan Operation"
+      ],
+      "package": "eligibility.scoring",
+      "selectedBy": [
+       "ruleflow 'main' task 'score'; reached when: 'the loan' is approved"
+      ],
+      "similarRules": [
+       {
+        "id": "dta-0001",
+        "name": "dti bands",
+        "package": "eligibility.scoring",
+        "path": "LoanRules/rules/eligibility/scoring/dti bands.dta",
+        "project": "LoanRules",
+        "type": "decisionTable"
+       }
+      ]
+     }
+    ],
+    "modify": [
+     {
+      "coverage": "1/1 terms",
+      "id": "dta-0001",
+      "name": "dti bands",
+      "package": "eligibility.scoring",
+      "path": "LoanRules/rules/eligibility/scoring/dti bands.dta",
+      "project": "LoanRules",
+      "reasons": [
+       "column C0 (condition) uses \"debt ratio of 'the borrower'\"; com.acme.loan.Borrower.debtRatio is computed from com.acme.loan.Borrower.monthlyDebt (B2X)"
+      ],
+      "runs": [
+       "ruleflow 'main' task 'score'; reached when: 'the loan' is approved"
+      ],
+      "table": {
+       "columns": [
+        {
+         "id": "C0",
+         "kind": "condition",
+         "template": "the debt ratio of 'the borrower' is at least <min> and less than <max>"
+        }
+       ],
+       "rows": [
+        {
+         "cells": [
+          {
+           "column": "C0",
+           "values": [
+            "0",
+            "0.3"
+           ]
+          }
+         ],
+         "row": 1
+        },
+        {
+         "cells": [
+          {
+           "column": "C0",
+           "values": [
+            "0.3",
+            "0.4"
+           ]
+          }
+         ],
+         "row": 2
+        },
+        {
+         "cells": [
+          {
+           "column": "C0",
+           "values": [
+            "0.4",
+            "10"
+           ]
+          }
+         ],
+         "row": 3
+        }
+       ]
+      },
+      "type": "decisionTable"
+     }
+    ],
+    "requested": [
+     {
+      "resolvedTo": [
+       "com.acme.loan.Borrower.monthlyDebt"
+      ],
+      "term": "monthly debt of the borrower",
+      "via": "phrase text"
+     }
+    ],
+    "vocabularyGaps": []
+   },
+   "reject the loan": {
+    "add": [
+     {
+      "operations": [],
+      "package": "eligibility",
+      "selectedBy": [],
+      "similarRules": [
+       {
+        "id": "brl-0002",
+        "name": "grade check",
+        "package": "eligibility",
+        "path": "LoanRules/rules/eligibility/grade check.brl",
+        "project": "LoanRules",
+        "type": "actionRule"
+       }
+      ],
+      "warning": "no ruleflow task selects this package: a new rule here would not run"
+     },
+     {
+      "operations": [],
+      "package": "legacy",
+      "selectedBy": [],
+      "similarRules": [
+       {
+        "id": "brl-0004",
+        "name": "vérification héritée",
+        "package": "legacy",
+        "path": "LoanRules/rules/legacy/vérification héritée.brl",
+        "project": "LoanRules",
+        "type": "actionRule"
+       }
+      ],
+      "warning": "no ruleflow task selects this package: a new rule here would not run"
+     },
+     {
+      "operations": [
+       "Loan Operation"
+      ],
+      "package": "validation",
+      "selectedBy": [
+       "ruleflow 'main' task 'validate'"
+      ],
+      "similarRules": [
+       {
+        "id": "brl-0001",
+        "name": "check amount",
+        "package": "validation",
+        "path": "LoanRules/rules/validation/check amount.brl",
+        "project": "LoanRules",
+        "type": "actionRule"
+       }
+      ]
+     }
+    ],
+    "modify": [
+     {
+      "coverage": "1/1 terms",
+      "id": "brl-0002",
+      "name": "grade check",
+      "package": "eligibility",
+      "path": "LoanRules/rules/eligibility/grade check.brl",
+      "project": "LoanRules",
+      "reasons": [
+       "actions uses \"reject 'the loan'\""
+      ],
+      "runs": [
+       "ruleflow 'main' task 'score'; reached when: 'the loan' is approved"
+      ],
+      "type": "actionRule"
+     },
+     {
+      "coverage": "1/1 terms",
+      "id": "brl-0004",
+      "name": "vérification héritée",
+      "package": "legacy",
+      "path": "LoanRules/rules/legacy/vérification héritée.brl",
+      "project": "LoanRules",
+      "reasons": [
+       "actions uses \"reject 'the loan'\""
+      ],
+      "runs": [
+       "not selected by any ruleflow task, and no operation runs all rules: this rule does not run"
+      ],
+      "type": "actionRule"
+     },
+     {
+      "coverage": "1/1 terms",
+      "id": "brl-0001",
+      "name": "check amount",
+      "package": "validation",
+      "path": "LoanRules/rules/validation/check amount.brl",
+      "project": "LoanRules",
+      "reasons": [
+       "actions uses \"reject 'the loan'\""
+      ],
+      "runs": [
+       "ruleflow 'main' task 'validate'"
+      ],
+      "type": "actionRule"
+     },
+     {
+      "coverage": "1/1 terms",
+      "id": "brl-0003",
+      "name": "minimum score",
+      "package": "eligibility.scoring",
+      "path": "LoanRules/rules/eligibility/scoring/minimum score.brl",
+      "project": "LoanRules",
+      "reasons": [
+       "actions uses \"reject 'the loan'\""
+      ],
+      "runs": [
+       "ruleflow 'main' task 'score'; reached when: 'the loan' is approved"
+      ],
+      "type": "actionRule"
+     }
+    ],
+    "requested": [
+     {
+      "resolvedTo": [
+       "com.acme.loan.Loan.reject()"
+      ],
+      "term": "reject the loan",
+      "via": "phrase text"
+     }
+    ],
+    "vocabularyGaps": []
+   },
+   "set the credit score of the borrower to the credit score": {
+    "add": [],
+    "modify": [],
+    "requested": [],
+    "vocabularyGaps": [
+     {
+      "closest": [
+       "set the credit score of <borrower> to <credit score>",
+       "credit score of <borrower>",
+       "set the score band of <loan> to <score band>"
+      ],
+      "meaning": "not in the vocabulary: a BOM change is needed before a rule can use it",
+      "term": "set the credit score of the borrower to the credit score",
+      "why": "unknown words: credit, score"
+     }
+    ]
+   },
+   "set the score band of the loan to the score band": {
+    "add": [],
+    "modify": [],
+    "requested": [],
+    "vocabularyGaps": [
+     {
+      "closest": [
+       "set the score band of <loan> to <score band>",
+       "score band of <loan>",
+       "set the credit score of <borrower> to <credit score>"
+      ],
+      "meaning": "not in the vocabulary: a BOM change is needed before a rule can use it",
+      "term": "set the score band of the loan to the score band",
+      "why": "unknown words: score, band"
+     }
+    ]
+   },
+   "something that is not there": {
+    "add": [],
+    "modify": [],
+    "requested": [],
+    "vocabularyGaps": [
+     {
+      "closest": [],
+      "meaning": "not in the vocabulary: a BOM change is needed before a rule can use it",
+      "term": "something that is not there"
+     }
+    ]
+   },
+   "the borrower has a score above the int": {
+    "add": [],
+    "modify": [],
+    "requested": [],
+    "vocabularyGaps": [
+     {
+      "closest": [
+       "<borrower> has a score above <int>",
+       "credit score of <borrower>"
+      ],
+      "meaning": "not in the vocabulary: a BOM change is needed before a rule can use it",
+      "term": "the borrower has a score above the int",
+      "why": "unknown words: int"
+     }
+    ]
+   },
+   "the borrower is frozen": {
+    "add": [
+     {
+      "operations": [
+       "Loan Operation"
+      ],
+      "package": "eligibility.scoring",
+      "selectedBy": [
+       "ruleflow 'main' task 'score'; reached when: 'the loan' is approved"
+      ],
+      "similarRules": [
+       {
+        "id": "trl-0001",
+        "name": "score floor",
+        "package": "eligibility.scoring",
+        "path": "LoanRules/rules/eligibility/scoring/score floor.trl",
+        "project": "LoanRules",
+        "type": "technicalRule"
+       }
+      ]
+     }
+    ],
+    "modify": [
+     {
+      "coverage": "1/1 terms",
+      "id": "trl-0001",
+      "name": "score floor",
+      "package": "eligibility.scoring",
+      "path": "LoanRules/rules/eligibility/scoring/score floor.trl",
+      "project": "LoanRules",
+      "reasons": [
+       "irl uses \"?b.setFrozen\""
+      ],
+      "runs": [
+       "ruleflow 'main' task 'score'; reached when: 'the loan' is approved"
+      ],
+      "type": "technicalRule"
+     }
+    ],
+    "requested": [
+     {
+      "resolvedTo": [
+       "com.acme.loan.Borrower.frozen"
+      ],
+      "term": "the borrower is frozen",
+      "via": "phrase text"
+     }
+    ],
+    "vocabularyGaps": []
+   },
+   "yearly income of the borrower": {
+    "add": [
+     {
+      "operations": [],
+      "package": "legacy",
+      "selectedBy": [],
+      "similarRules": [
+       {
+        "id": "brl-0004",
+        "name": "vérification héritée",
+        "package": "legacy",
+        "path": "LoanRules/rules/legacy/vérification héritée.brl",
+        "project": "LoanRules",
+        "type": "actionRule"
+       }
+      ],
+      "warning": "no ruleflow task selects this package: a new rule here would not run"
+     },
+     {
+      "operations": [
+       "Loan Operation"
+      ],
+      "package": "eligibility.scoring",
+      "selectedBy": [
+       "ruleflow 'main' task 'score'; reached when: 'the loan' is approved"
+      ],
+      "similarRules": [
+       {
+        "id": "dta-0001",
+        "name": "dti bands",
+        "package": "eligibility.scoring",
+        "path": "LoanRules/rules/eligibility/scoring/dti bands.dta",
+        "project": "LoanRules",
+        "type": "decisionTable"
+       }
+      ]
+     }
+    ],
+    "modify": [
+     {
+      "coverage": "1/1 terms",
+      "id": "brl-0004",
+      "name": "vérification héritée",
+      "package": "legacy",
+      "path": "LoanRules/rules/legacy/vérification héritée.brl",
+      "project": "LoanRules",
+      "reasons": [
+       "conditions uses \"yearly income of 'the borrower'\""
+      ],
+      "runs": [
+       "not selected by any ruleflow task, and no operation runs all rules: this rule does not run"
+      ],
+      "type": "actionRule"
+     },
+     {
+      "coverage": "1/1 terms",
+      "id": "dta-0001",
+      "name": "dti bands",
+      "package": "eligibility.scoring",
+      "path": "LoanRules/rules/eligibility/scoring/dti bands.dta",
+      "project": "LoanRules",
+      "reasons": [
+       "column C0 (condition) uses \"debt ratio of 'the borrower'\"; com.acme.loan.Borrower.debtRatio is computed from com.acme.loan.Borrower.yearlyIncome (B2X)"
+      ],
+      "runs": [
+       "ruleflow 'main' task 'score'; reached when: 'the loan' is approved"
+      ],
+      "table": {
+       "columns": [
+        {
+         "id": "C0",
+         "kind": "condition",
+         "template": "the debt ratio of 'the borrower' is at least <min> and less than <max>"
+        }
+       ],
+       "rows": [
+        {
+         "cells": [
+          {
+           "column": "C0",
+           "values": [
+            "0",
+            "0.3"
+           ]
+          }
+         ],
+         "row": 1
+        },
+        {
+         "cells": [
+          {
+           "column": "C0",
+           "values": [
+            "0.3",
+            "0.4"
+           ]
+          }
+         ],
+         "row": 2
+        },
+        {
+         "cells": [
+          {
+           "column": "C0",
+           "values": [
+            "0.4",
+            "10"
+           ]
+          }
+         ],
+         "row": 3
+        }
+       ]
+      },
+      "type": "decisionTable"
+     }
+    ],
+    "requested": [
+     {
+      "resolvedTo": [
+       "com.acme.loan.Borrower.yearlyIncome"
+      ],
+      "term": "yearly income of the borrower",
+      "via": "phrase text"
+     }
+    ],
+    "vocabularyGaps": []
+   }
+  },
+  "findTerms": {
+   "A": {
+    "glossary": [
+     {
+      "means": [
+       "com.acme.loan.Borrower.yearlyIncome"
+      ],
+      "phrase": "salary"
+     }
+    ],
+    "query": "A",
+    "terms": []
+   },
+   "B": {
+    "glossary": [
+     {
+      "means": [
+       "the debt ratio of the borrower"
+      ],
+      "note": "DTI is computed in the BOM (B2X) from monthly debt and yearly income",
+      "phrase": "debt-to-income"
+     }
+    ],
+    "query": "B",
+    "terms": [
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Grade.B",
+      "score": 5.83,
+      "text": "B",
+      "type": "com.acme.loan.Grade"
+     }
+    ]
+   },
+   "Borrower": {
+    "glossary": [],
+    "query": "Borrower",
+    "terms": [
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Loan.borrower",
+      "score": 1.87,
+      "text": "borrower of <loan>",
+      "type": "com.acme.loan.Borrower"
+     },
+     {
+      "class": "com.acme.loan.Borrower",
+      "kind": "concept",
+      "score": 1.67,
+      "text": "borrower"
+     },
+     {
+      "class": "com.acme.loan.Borrower",
+      "kind": "parameter",
+      "score": 1.67,
+      "text": "the borrower"
+     },
+     {
+      "kind": "unverbalized",
+      "member": "com.acme.loan.Borrower.MAX_SCORE",
+      "note": "in the BOM but has no verbalization, so rules cannot use it yet",
+      "score": 1.16,
+      "text": "max score (borrower)",
+      "type": "int"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.frozen",
+      "score": 0.89,
+      "text": "<borrower> is frozen",
+      "type": "boolean"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.grade",
+      "score": 0.89,
+      "text": "grade of <borrower>",
+      "type": "com.acme.loan.Grade"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.creditScore",
+      "score": 0.77,
+      "text": "credit score of <borrower>",
+      "type": "int"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.debtRatio",
+      "score": 0.77,
+      "text": "debt ratio of <borrower>",
+      "type": "double",
+      "virtual": true
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.monthlyDebt",
+      "score": 0.77,
+      "text": "monthly debt of <borrower>",
+      "type": "double"
+     },
+     {
+      "kind": "action",
+      "member": "com.acme.loan.Borrower.creditScore",
+      "score": 0.72,
+      "text": "set the credit score of <borrower> to <credit score>",
+      "type": "int"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.hasScoreAbove(int)",
+      "score": 0.67,
+      "text": "<borrower> has a score above <int>",
+      "type": "boolean",
+      "virtual": true
+     },
+     {
+      "documentation": "Gross annual income before tax",
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.yearlyIncome",
+      "score": 0.67,
+      "text": "yearly income of <borrower>",
+      "type": "int"
+     }
+    ]
+   },
+   "C": {
+    "glossary": [
+     {
+      "means": [
+       "the debt ratio of the borrower"
+      ],
+      "note": "DTI is computed in the BOM (B2X) from monthly debt and yearly income",
+      "phrase": "debt-to-income"
+     }
+    ],
+    "query": "C",
+    "terms": [
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Grade.C",
+      "score": 5.83,
+      "text": "C",
+      "type": "com.acme.loan.Grade"
+     }
+    ]
+   },
+   "MAX_SCORE": {
+    "glossary": [],
+    "query": "MAX_SCORE",
+    "terms": [
+     {
+      "kind": "unverbalized",
+      "member": "com.acme.loan.Borrower.MAX_SCORE",
+      "note": "in the BOM but has no verbalization, so rules cannot use it yet",
+      "score": 6.86,
+      "text": "max score (borrower)",
+      "type": "int"
+     },
+     {
+      "class": "com.acme.loan.Scored",
+      "kind": "concept",
+      "score": 2.62,
+      "text": "scored"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Loan.scoreBand",
+      "score": 2.43,
+      "text": "score band of <loan>",
+      "type": "string"
+     },
+     {
+      "kind": "action",
+      "member": "com.acme.loan.Loan.scoreBand",
+      "score": 2.35,
+      "text": "set the score band of <loan> to <score band>",
+      "type": "string"
+     },
+     {
+      "kind": "unverbalized",
+      "member": "com.acme.loan.Scored.creditScore",
+      "note": "in the BOM but has no verbalization, so rules cannot use it yet",
+      "score": 2.26,
+      "text": "credit score (Scored)",
+      "type": "int"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.creditScore",
+      "score": 2.22,
+      "text": "credit score of <borrower>",
+      "type": "int"
+     },
+     {
+      "kind": "action",
+      "member": "com.acme.loan.Borrower.creditScore",
+      "score": 2.16,
+      "text": "set the credit score of <borrower> to <credit score>",
+      "type": "int"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.hasScoreAbove(int)",
+      "score": 2.1,
+      "text": "<borrower> has a score above <int>",
+      "type": "boolean",
+      "virtual": true
+     }
+    ]
+   },
+   "Score": {
+    "glossary": [],
+    "query": "Score",
+    "terms": [
+     {
+      "class": "com.acme.loan.Scored",
+      "kind": "concept",
+      "score": 2.62,
+      "text": "scored"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Loan.scoreBand",
+      "score": 2.43,
+      "text": "score band of <loan>",
+      "type": "string"
+     },
+     {
+      "kind": "action",
+      "member": "com.acme.loan.Loan.scoreBand",
+      "score": 2.35,
+      "text": "set the score band of <loan> to <score band>",
+      "type": "string"
+     },
+     {
+      "kind": "unverbalized",
+      "member": "com.acme.loan.Scored.creditScore",
+      "note": "in the BOM but has no verbalization, so rules cannot use it yet",
+      "score": 2.26,
+      "text": "credit score (Scored)",
+      "type": "int"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.creditScore",
+      "score": 2.22,
+      "text": "credit score of <borrower>",
+      "type": "int"
+     },
+     {
+      "kind": "action",
+      "member": "com.acme.loan.Borrower.creditScore",
+      "score": 2.16,
+      "text": "set the credit score of <borrower> to <credit score>",
+      "type": "int"
+     },
+     {
+      "kind": "unverbalized",
+      "member": "com.acme.loan.Borrower.MAX_SCORE",
+      "note": "in the BOM but has no verbalization, so rules cannot use it yet",
+      "score": 2.11,
+      "text": "max score (borrower)",
+      "type": "int"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.hasScoreAbove(int)",
+      "score": 2.1,
+      "text": "<borrower> has a score above <int>",
+      "type": "boolean",
+      "virtual": true
+     }
+    ]
+   },
+   "Scored": {
+    "glossary": [],
+    "query": "Scored",
+    "terms": [
+     {
+      "class": "com.acme.loan.Scored",
+      "kind": "concept",
+      "score": 2.62,
+      "text": "scored"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Loan.scoreBand",
+      "score": 2.43,
+      "text": "score band of <loan>",
+      "type": "string"
+     },
+     {
+      "kind": "action",
+      "member": "com.acme.loan.Loan.scoreBand",
+      "score": 2.35,
+      "text": "set the score band of <loan> to <score band>",
+      "type": "string"
+     },
+     {
+      "kind": "unverbalized",
+      "member": "com.acme.loan.Scored.creditScore",
+      "note": "in the BOM but has no verbalization, so rules cannot use it yet",
+      "score": 2.26,
+      "text": "credit score (Scored)",
+      "type": "int"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.creditScore",
+      "score": 2.22,
+      "text": "credit score of <borrower>",
+      "type": "int"
+     },
+     {
+      "kind": "action",
+      "member": "com.acme.loan.Borrower.creditScore",
+      "score": 2.16,
+      "text": "set the credit score of <borrower> to <credit score>",
+      "type": "int"
+     },
+     {
+      "kind": "unverbalized",
+      "member": "com.acme.loan.Borrower.MAX_SCORE",
+      "note": "in the BOM but has no verbalization, so rules cannot use it yet",
+      "score": 2.11,
+      "text": "max score (borrower)",
+      "type": "int"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.hasScoreAbove(int)",
+      "score": 2.1,
+      "text": "<borrower> has a score above <int>",
+      "type": "boolean",
+      "virtual": true
+     }
+    ]
+   },
+   "add the string to the messages of the loan": {
+    "glossary": [],
+    "query": "add the string to the messages of the loan",
+    "terms": [
+     {
+      "kind": "action",
+      "member": "com.acme.loan.Loan.addToMessages(string)",
+      "score": 10.57,
+      "text": "add <string> to the messages of <loan>",
+      "type": "void"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Loan.messages",
+      "score": 5.52,
+      "text": "messages of <loan>",
+      "type": "java.util.Collection"
+     },
+     {
+      "class": "com.acme.loan.Loan",
+      "kind": "concept",
+      "score": 1.04,
+      "text": "loan"
+     },
+     {
+      "class": "com.acme.loan.Loan",
+      "kind": "parameter",
+      "score": 1.04,
+      "text": "the loan"
+     },
+     {
+      "kind": "action",
+      "member": "com.acme.loan.Loan.reject()",
+      "score": 0.65,
+      "text": "reject <loan>",
+      "type": "void"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Loan.amount",
+      "score": 0.65,
+      "text": "amount of <loan>",
+      "type": "int"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Loan.approved",
+      "score": 0.65,
+      "text": "<loan> is approved",
+      "type": "boolean"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Loan.borrower",
+      "score": 0.65,
+      "text": "borrower of <loan>",
+      "type": "com.acme.loan.Borrower"
+     },
+     {
+      "class": "com.acme.loan.Borrower",
+      "kind": "concept",
+      "score": 0.54,
+      "text": "borrower"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Loan.scoreBand",
+      "score": 0.54,
+      "text": "score band of <loan>",
+      "type": "string"
+     },
+     {
+      "class": "com.acme.loan.Borrower",
+      "kind": "parameter",
+      "score": 0.54,
+      "text": "the borrower"
+     },
+     {
+      "kind": "action",
+      "member": "com.acme.loan.Loan.scoreBand",
+      "score": 0.49,
+      "text": "set the score band of <loan> to <score band>",
+      "type": "string"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.frozen",
+      "score": 0.49,
+      "text": "<borrower> is frozen",
+      "type": "boolean"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.grade",
+      "score": 0.49,
+      "text": "grade of <borrower>",
+      "type": "com.acme.loan.Grade"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.creditScore",
+      "score": 0.43,
+      "text": "credit score of <borrower>",
+      "type": "int"
+     }
+    ]
+   },
+   "addToMessages": {
+    "glossary": [],
+    "note": "No term matched. Try other words, or browse with list_terms: if a term is not listed there, it is not in the vocabulary.",
+    "query": "addToMessages",
+    "terms": []
+   },
+   "amount": {
+    "glossary": [],
+    "query": "amount",
+    "terms": [
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Loan.amount",
+      "score": 5.83,
+      "text": "amount of <loan>",
+      "type": "int"
+     }
+    ]
+   },
+   "amount of the loan": {
+    "glossary": [],
+    "query": "amount of the loan",
+    "terms": [
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Loan.amount",
+      "score": 6.48,
+      "text": "amount of <loan>",
+      "type": "int"
+     },
+     {
+      "class": "com.acme.loan.Loan",
+      "kind": "concept",
+      "score": 1.04,
+      "text": "loan"
+     },
+     {
+      "class": "com.acme.loan.Loan",
+      "kind": "parameter",
+      "score": 1.04,
+      "text": "the loan"
+     },
+     {
+      "kind": "action",
+      "member": "com.acme.loan.Loan.reject()",
+      "score": 0.65,
+      "text": "reject <loan>",
+      "type": "void"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Loan.approved",
+      "score": 0.65,
+      "text": "<loan> is approved",
+      "type": "boolean"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Loan.borrower",
+      "score": 0.65,
+      "text": "borrower of <loan>",
+      "type": "com.acme.loan.Borrower"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Loan.messages",
+      "score": 0.65,
+      "text": "messages of <loan>",
+      "type": "java.util.Collection"
+     },
+     {
+      "kind": "action",
+      "member": "com.acme.loan.Loan.addToMessages(string)",
+      "score": 0.54,
+      "text": "add <string> to the messages of <loan>",
+      "type": "void"
+     },
+     {
+      "class": "com.acme.loan.Borrower",
+      "kind": "concept",
+      "score": 0.54,
+      "text": "borrower"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Loan.scoreBand",
+      "score": 0.54,
+      "text": "score band of <loan>",
+      "type": "string"
+     },
+     {
+      "class": "com.acme.loan.Borrower",
+      "kind": "parameter",
+      "score": 0.54,
+      "text": "the borrower"
+     },
+     {
+      "kind": "action",
+      "member": "com.acme.loan.Loan.scoreBand",
+      "score": 0.49,
+      "text": "set the score band of <loan> to <score band>",
+      "type": "string"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.frozen",
+      "score": 0.49,
+      "text": "<borrower> is frozen",
+      "type": "boolean"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.grade",
+      "score": 0.49,
+      "text": "grade of <borrower>",
+      "type": "com.acme.loan.Grade"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.creditScore",
+      "score": 0.43,
+      "text": "credit score of <borrower>",
+      "type": "int"
+     }
+    ]
+   },
+   "approved": {
+    "glossary": [],
+    "query": "approved",
+    "terms": [
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Loan.approved",
+      "score": 5.83,
+      "text": "<loan> is approved",
+      "type": "boolean"
+     }
+    ]
+   },
+   "borrowe": {
+    "glossary": [],
+    "query": "borrowe",
+    "terms": [
+     {
+      "kind": "navigation",
+      "matched": [
+       "borrow→borrower"
+      ],
+      "member": "com.acme.loan.Loan.borrower",
+      "score": 1.12,
+      "text": "borrower of <loan>",
+      "type": "com.acme.loan.Borrower"
+     },
+     {
+      "class": "com.acme.loan.Borrower",
+      "kind": "concept",
+      "matched": [
+       "borrow→borrower"
+      ],
+      "score": 1,
+      "text": "borrower"
+     },
+     {
+      "class": "com.acme.loan.Borrower",
+      "kind": "parameter",
+      "matched": [
+       "borrow→borrower"
+      ],
+      "score": 1,
+      "text": "the borrower"
+     },
+     {
+      "kind": "unverbalized",
+      "matched": [
+       "borrow→borrower"
+      ],
+      "member": "com.acme.loan.Borrower.MAX_SCORE",
+      "note": "in the BOM but has no verbalization, so rules cannot use it yet",
+      "score": 0.7,
+      "text": "max score (borrower)",
+      "type": "int"
+     },
+     {
+      "kind": "navigation",
+      "matched": [
+       "borrow→borrower"
+      ],
+      "member": "com.acme.loan.Borrower.frozen",
+      "score": 0.53,
+      "text": "<borrower> is frozen",
+      "type": "boolean"
+     },
+     {
+      "kind": "navigation",
+      "matched": [
+       "borrow→borrower"
+      ],
+      "member": "com.acme.loan.Borrower.grade",
+      "score": 0.53,
+      "text": "grade of <borrower>",
+      "type": "com.acme.loan.Grade"
+     },
+     {
+      "kind": "navigation",
+      "matched": [
+       "borrow→borrower"
+      ],
+      "member": "com.acme.loan.Borrower.creditScore",
+      "score": 0.46,
+      "text": "credit score of <borrower>",
+      "type": "int"
+     },
+     {
+      "kind": "navigation",
+      "matched": [
+       "borrow→borrower"
+      ],
+      "member": "com.acme.loan.Borrower.debtRatio",
+      "score": 0.46,
+      "text": "debt ratio of <borrower>",
+      "type": "double",
+      "virtual": true
+     },
+     {
+      "kind": "navigation",
+      "matched": [
+       "borrow→borrower"
+      ],
+      "member": "com.acme.loan.Borrower.monthlyDebt",
+      "score": 0.46,
+      "text": "monthly debt of <borrower>",
+      "type": "double"
+     },
+     {
+      "kind": "action",
+      "matched": [
+       "borrow→borrower"
+      ],
+      "member": "com.acme.loan.Borrower.creditScore",
+      "score": 0.43,
+      "text": "set the credit score of <borrower> to <credit score>",
+      "type": "int"
+     },
+     {
+      "kind": "navigation",
+      "matched": [
+       "borrow→borrower"
+      ],
+      "member": "com.acme.loan.Borrower.hasScoreAbove(int)",
+      "score": 0.4,
+      "text": "<borrower> has a score above <int>",
+      "type": "boolean",
+      "virtual": true
+     },
+     {
+      "documentation": "Gross annual income before tax",
+      "kind": "navigation",
+      "matched": [
+       "borrow→borrower"
+      ],
+      "member": "com.acme.loan.Borrower.yearlyIncome",
+      "score": 0.4,
+      "text": "yearly income of <borrower>",
+      "type": "int"
+     }
+    ]
+   },
+   "borrower": {
+    "glossary": [],
+    "query": "borrower",
+    "terms": [
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Loan.borrower",
+      "score": 1.87,
+      "text": "borrower of <loan>",
+      "type": "com.acme.loan.Borrower"
+     },
+     {
+      "class": "com.acme.loan.Borrower",
+      "kind": "concept",
+      "score": 1.67,
+      "text": "borrower"
+     },
+     {
+      "class": "com.acme.loan.Borrower",
+      "kind": "parameter",
+      "score": 1.67,
+      "text": "the borrower"
+     },
+     {
+      "kind": "unverbalized",
+      "member": "com.acme.loan.Borrower.MAX_SCORE",
+      "note": "in the BOM but has no verbalization, so rules cannot use it yet",
+      "score": 1.16,
+      "text": "max score (borrower)",
+      "type": "int"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.frozen",
+      "score": 0.89,
+      "text": "<borrower> is frozen",
+      "type": "boolean"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.grade",
+      "score": 0.89,
+      "text": "grade of <borrower>",
+      "type": "com.acme.loan.Grade"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.creditScore",
+      "score": 0.77,
+      "text": "credit score of <borrower>",
+      "type": "int"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.debtRatio",
+      "score": 0.77,
+      "text": "debt ratio of <borrower>",
+      "type": "double",
+      "virtual": true
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.monthlyDebt",
+      "score": 0.77,
+      "text": "monthly debt of <borrower>",
+      "type": "double"
+     },
+     {
+      "kind": "action",
+      "member": "com.acme.loan.Borrower.creditScore",
+      "score": 0.72,
+      "text": "set the credit score of <borrower> to <credit score>",
+      "type": "int"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.hasScoreAbove(int)",
+      "score": 0.67,
+      "text": "<borrower> has a score above <int>",
+      "type": "boolean",
+      "virtual": true
+     },
+     {
+      "documentation": "Gross annual income before tax",
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.yearlyIncome",
+      "score": 0.67,
+      "text": "yearly income of <borrower>",
+      "type": "int"
+     }
+    ]
+   },
+   "borrower of the loan": {
+    "glossary": [],
+    "query": "borrower of the loan",
+    "terms": [
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Loan.borrower",
+      "score": 2.52,
+      "text": "borrower of <loan>",
+      "type": "com.acme.loan.Borrower"
+     },
+     {
+      "class": "com.acme.loan.Borrower",
+      "kind": "concept",
+      "score": 2.2,
+      "text": "borrower"
+     },
+     {
+      "class": "com.acme.loan.Borrower",
+      "kind": "parameter",
+      "score": 2.2,
+      "text": "the borrower"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.frozen",
+      "score": 1.38,
+      "text": "<borrower> is frozen",
+      "type": "boolean"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.grade",
+      "score": 1.38,
+      "text": "grade of <borrower>",
+      "type": "com.acme.loan.Grade"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.creditScore",
+      "score": 1.19,
+      "text": "credit score of <borrower>",
+      "type": "int"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.debtRatio",
+      "score": 1.19,
+      "text": "debt ratio of <borrower>",
+      "type": "double",
+      "virtual": true
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.monthlyDebt",
+      "score": 1.19,
+      "text": "monthly debt of <borrower>",
+      "type": "double"
+     },
+     {
+      "kind": "unverbalized",
+      "member": "com.acme.loan.Borrower.MAX_SCORE",
+      "note": "in the BOM but has no verbalization, so rules cannot use it yet",
+      "score": 1.16,
+      "text": "max score (borrower)",
+      "type": "int"
+     },
+     {
+      "kind": "action",
+      "member": "com.acme.loan.Borrower.creditScore",
+      "score": 1.12,
+      "text": "set the credit score of <borrower> to <credit score>",
+      "type": "int"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.hasScoreAbove(int)",
+      "score": 1.05,
+      "text": "<borrower> has a score above <int>",
+      "type": "boolean",
+      "virtual": true
+     },
+     {
+      "class": "com.acme.loan.Loan",
+      "kind": "concept",
+      "score": 1.04,
+      "text": "loan"
+     },
+     {
+      "class": "com.acme.loan.Loan",
+      "kind": "parameter",
+      "score": 1.04,
+      "text": "the loan"
+     },
+     {
+      "documentation": "Gross annual income before tax",
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.yearlyIncome",
+      "score": 0.67,
+      "text": "yearly income of <borrower>",
+      "type": "int"
+     },
+     {
+      "kind": "action",
+      "member": "com.acme.loan.Loan.reject()",
+      "score": 0.65,
+      "text": "reject <loan>",
+      "type": "void"
+     }
+    ]
+   },
+   "credit score of the borrower": {
+    "glossary": [],
+    "query": "credit score of the borrower",
+    "terms": [
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.creditScore",
+      "score": 6.62,
+      "text": "credit score of <borrower>",
+      "type": "int"
+     },
+     {
+      "kind": "action",
+      "member": "com.acme.loan.Borrower.creditScore",
+      "score": 6.41,
+      "text": "set the credit score of <borrower> to <credit score>",
+      "type": "int"
+     },
+     {
+      "kind": "unverbalized",
+      "member": "com.acme.loan.Scored.creditScore",
+      "note": "in the BOM but has no verbalization, so rules cannot use it yet",
+      "score": 5.98,
+      "text": "credit score (Scored)",
+      "type": "int"
+     },
+     {
+      "kind": "unverbalized",
+      "member": "com.acme.loan.Borrower.MAX_SCORE",
+      "note": "in the BOM but has no verbalization, so rules cannot use it yet",
+      "score": 3.28,
+      "text": "max score (borrower)",
+      "type": "int"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.hasScoreAbove(int)",
+      "score": 2.77,
+      "text": "<borrower> has a score above <int>",
+      "type": "boolean",
+      "virtual": true
+     },
+     {
+      "class": "com.acme.loan.Scored",
+      "kind": "concept",
+      "score": 2.62,
+      "text": "scored"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Loan.scoreBand",
+      "score": 2.43,
+      "text": "score band of <loan>",
+      "type": "string"
+     },
+     {
+      "kind": "action",
+      "member": "com.acme.loan.Loan.scoreBand",
+      "score": 2.35,
+      "text": "set the score band of <loan> to <score band>",
+      "type": "string"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Loan.borrower",
+      "score": 1.87,
+      "text": "borrower of <loan>",
+      "type": "com.acme.loan.Borrower"
+     },
+     {
+      "class": "com.acme.loan.Borrower",
+      "kind": "concept",
+      "score": 1.67,
+      "text": "borrower"
+     },
+     {
+      "class": "com.acme.loan.Borrower",
+      "kind": "parameter",
+      "score": 1.67,
+      "text": "the borrower"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.frozen",
+      "score": 0.89,
+      "text": "<borrower> is frozen",
+      "type": "boolean"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.grade",
+      "score": 0.89,
+      "text": "grade of <borrower>",
+      "type": "com.acme.loan.Grade"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.debtRatio",
+      "score": 0.77,
+      "text": "debt ratio of <borrower>",
+      "type": "double",
+      "virtual": true
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.monthlyDebt",
+      "score": 0.77,
+      "text": "monthly debt of <borrower>",
+      "type": "double"
+     }
+    ]
+   },
+   "creditScore": {
+    "glossary": [],
+    "note": "No term matched. Try other words, or browse with list_terms: if a term is not listed there, it is not in the vocabulary.",
+    "query": "creditScore",
+    "terms": []
+   },
+   "debt ratio": {
+    "glossary": [
+     {
+      "means": [
+       "the debt ratio of the borrower"
+      ],
+      "note": "DTI is computed in the BOM (B2X) from monthly debt and yearly income",
+      "phrase": "debt-to-income"
+     }
+    ],
+    "query": "debt ratio",
+    "terms": [
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.debtRatio",
+      "score": 8.63,
+      "text": "debt ratio of <borrower>",
+      "type": "double",
+      "virtual": true
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.monthlyDebt",
+      "score": 3.64,
+      "text": "monthly debt of <borrower>",
+      "type": "double"
+     }
+    ]
+   },
+   "debt ratio of the borrower": {
+    "glossary": [
+     {
+      "means": [
+       "the debt ratio of the borrower"
+      ],
+      "note": "DTI is computed in the BOM (B2X) from monthly debt and yearly income",
+      "phrase": "debt-to-income"
+     }
+    ],
+    "query": "debt ratio of the borrower",
+    "terms": [
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.debtRatio",
+      "score": 9.4,
+      "text": "debt ratio of <borrower>",
+      "type": "double",
+      "virtual": true
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.monthlyDebt",
+      "score": 4.4,
+      "text": "monthly debt of <borrower>",
+      "type": "double"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Loan.borrower",
+      "score": 1.87,
+      "text": "borrower of <loan>",
+      "type": "com.acme.loan.Borrower"
+     },
+     {
+      "class": "com.acme.loan.Borrower",
+      "kind": "concept",
+      "score": 1.67,
+      "text": "borrower"
+     },
+     {
+      "class": "com.acme.loan.Borrower",
+      "kind": "parameter",
+      "score": 1.67,
+      "text": "the borrower"
+     },
+     {
+      "kind": "unverbalized",
+      "member": "com.acme.loan.Borrower.MAX_SCORE",
+      "note": "in the BOM but has no verbalization, so rules cannot use it yet",
+      "score": 1.16,
+      "text": "max score (borrower)",
+      "type": "int"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.frozen",
+      "score": 0.89,
+      "text": "<borrower> is frozen",
+      "type": "boolean"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.grade",
+      "score": 0.89,
+      "text": "grade of <borrower>",
+      "type": "com.acme.loan.Grade"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.creditScore",
+      "score": 0.77,
+      "text": "credit score of <borrower>",
+      "type": "int"
+     },
+     {
+      "kind": "action",
+      "member": "com.acme.loan.Borrower.creditScore",
+      "score": 0.72,
+      "text": "set the credit score of <borrower> to <credit score>",
+      "type": "int"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.hasScoreAbove(int)",
+      "score": 0.67,
+      "text": "<borrower> has a score above <int>",
+      "type": "boolean",
+      "virtual": true
+     },
+     {
+      "documentation": "Gross annual income before tax",
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.yearlyIncome",
+      "score": 0.67,
+      "text": "yearly income of <borrower>",
+      "type": "int"
+     }
+    ]
+   },
+   "debtRatio": {
+    "glossary": [],
+    "note": "No term matched. Try other words, or browse with list_terms: if a term is not listed there, it is not in the vocabulary.",
+    "query": "debtRatio",
+    "terms": []
+   },
+   "frozen": {
+    "glossary": [],
+    "query": "frozen",
+    "terms": [
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.frozen",
+      "score": 5.3,
+      "text": "<borrower> is frozen",
+      "type": "boolean"
+     }
+    ]
+   },
+   "grad": {
+    "glossary": [],
+    "query": "grad",
+    "terms": [
+     {
+      "class": "com.acme.loan.Grade",
+      "kind": "concept",
+      "score": 3.42,
+      "text": "grade"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.grade",
+      "score": 3.09,
+      "text": "grade of <borrower>",
+      "type": "com.acme.loan.Grade"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Grade.A",
+      "score": 2.68,
+      "text": "A",
+      "type": "com.acme.loan.Grade"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Grade.B",
+      "score": 2.12,
+      "text": "B",
+      "type": "com.acme.loan.Grade"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Grade.C",
+      "score": 2.12,
+      "text": "C",
+      "type": "com.acme.loan.Grade"
+     }
+    ]
+   },
+   "grade": {
+    "glossary": [],
+    "query": "grade",
+    "terms": [
+     {
+      "class": "com.acme.loan.Grade",
+      "kind": "concept",
+      "score": 3.42,
+      "text": "grade"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.grade",
+      "score": 3.09,
+      "text": "grade of <borrower>",
+      "type": "com.acme.loan.Grade"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Grade.A",
+      "score": 2.68,
+      "text": "A",
+      "type": "com.acme.loan.Grade"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Grade.B",
+      "score": 2.12,
+      "text": "B",
+      "type": "com.acme.loan.Grade"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Grade.C",
+      "score": 2.12,
+      "text": "C",
+      "type": "com.acme.loan.Grade"
+     }
+    ]
+   },
+   "grade of the borrower": {
+    "glossary": [],
+    "query": "grade of the borrower",
+    "terms": [
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.grade",
+      "score": 3.98,
+      "text": "grade of <borrower>",
+      "type": "com.acme.loan.Grade"
+     },
+     {
+      "class": "com.acme.loan.Grade",
+      "kind": "concept",
+      "score": 3.42,
+      "text": "grade"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Grade.A",
+      "score": 2.68,
+      "text": "A",
+      "type": "com.acme.loan.Grade"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Grade.B",
+      "score": 2.12,
+      "text": "B",
+      "type": "com.acme.loan.Grade"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Grade.C",
+      "score": 2.12,
+      "text": "C",
+      "type": "com.acme.loan.Grade"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Loan.borrower",
+      "score": 1.87,
+      "text": "borrower of <loan>",
+      "type": "com.acme.loan.Borrower"
+     },
+     {
+      "class": "com.acme.loan.Borrower",
+      "kind": "concept",
+      "score": 1.67,
+      "text": "borrower"
+     },
+     {
+      "class": "com.acme.loan.Borrower",
+      "kind": "parameter",
+      "score": 1.67,
+      "text": "the borrower"
+     },
+     {
+      "kind": "unverbalized",
+      "member": "com.acme.loan.Borrower.MAX_SCORE",
+      "note": "in the BOM but has no verbalization, so rules cannot use it yet",
+      "score": 1.16,
+      "text": "max score (borrower)",
+      "type": "int"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.frozen",
+      "score": 0.89,
+      "text": "<borrower> is frozen",
+      "type": "boolean"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.creditScore",
+      "score": 0.77,
+      "text": "credit score of <borrower>",
+      "type": "int"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.debtRatio",
+      "score": 0.77,
+      "text": "debt ratio of <borrower>",
+      "type": "double",
+      "virtual": true
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.monthlyDebt",
+      "score": 0.77,
+      "text": "monthly debt of <borrower>",
+      "type": "double"
+     },
+     {
+      "kind": "action",
+      "member": "com.acme.loan.Borrower.creditScore",
+      "score": 0.72,
+      "text": "set the credit score of <borrower> to <credit score>",
+      "type": "int"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.hasScoreAbove(int)",
+      "score": 0.67,
+      "text": "<borrower> has a score above <int>",
+      "type": "boolean",
+      "virtual": true
+     }
+    ]
+   },
+   "hasScoreAbove": {
+    "glossary": [],
+    "note": "No term matched. Try other words, or browse with list_terms: if a term is not listed there, it is not in the vocabulary.",
+    "query": "hasScoreAbove",
+    "terms": []
+   },
+   "loa": {
+    "glossary": [],
+    "note": "No term matched. Try other words, or browse with list_terms: if a term is not listed there, it is not in the vocabulary.",
+    "query": "loa",
+    "terms": []
+   },
+   "loan": {
+    "glossary": [],
+    "query": "loan",
+    "terms": [
+     {
+      "class": "com.acme.loan.Loan",
+      "kind": "concept",
+      "score": 1.04,
+      "text": "loan"
+     },
+     {
+      "class": "com.acme.loan.Loan",
+      "kind": "parameter",
+      "score": 1.04,
+      "text": "the loan"
+     },
+     {
+      "kind": "action",
+      "member": "com.acme.loan.Loan.reject()",
+      "score": 0.65,
+      "text": "reject <loan>",
+      "type": "void"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Loan.amount",
+      "score": 0.65,
+      "text": "amount of <loan>",
+      "type": "int"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Loan.approved",
+      "score": 0.65,
+      "text": "<loan> is approved",
+      "type": "boolean"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Loan.borrower",
+      "score": 0.65,
+      "text": "borrower of <loan>",
+      "type": "com.acme.loan.Borrower"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Loan.messages",
+      "score": 0.65,
+      "text": "messages of <loan>",
+      "type": "java.util.Collection"
+     },
+     {
+      "kind": "action",
+      "member": "com.acme.loan.Loan.addToMessages(string)",
+      "score": 0.54,
+      "text": "add <string> to the messages of <loan>",
+      "type": "void"
+     },
+     {
+      "class": "com.acme.loan.Borrower",
+      "kind": "concept",
+      "score": 0.54,
+      "text": "borrower"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Loan.scoreBand",
+      "score": 0.54,
+      "text": "score band of <loan>",
+      "type": "string"
+     },
+     {
+      "class": "com.acme.loan.Borrower",
+      "kind": "parameter",
+      "score": 0.54,
+      "text": "the borrower"
+     },
+     {
+      "kind": "action",
+      "member": "com.acme.loan.Loan.scoreBand",
+      "score": 0.49,
+      "text": "set the score band of <loan> to <score band>",
+      "type": "string"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.frozen",
+      "score": 0.49,
+      "text": "<borrower> is frozen",
+      "type": "boolean"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.grade",
+      "score": 0.49,
+      "text": "grade of <borrower>",
+      "type": "com.acme.loan.Grade"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.creditScore",
+      "score": 0.43,
+      "text": "credit score of <borrower>",
+      "type": "int"
+     }
+    ]
+   },
+   "messages": {
+    "glossary": [],
+    "query": "messages",
+    "terms": [
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Loan.messages",
+      "score": 4.87,
+      "text": "messages of <loan>",
+      "type": "java.util.Collection"
+     },
+     {
+      "kind": "action",
+      "member": "com.acme.loan.Loan.addToMessages(string)",
+      "score": 4.57,
+      "text": "add <string> to the messages of <loan>",
+      "type": "void"
+     }
+    ]
+   },
+   "messages of the loan": {
+    "glossary": [],
+    "query": "messages of the loan",
+    "terms": [
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Loan.messages",
+      "score": 5.52,
+      "text": "messages of <loan>",
+      "type": "java.util.Collection"
+     },
+     {
+      "kind": "action",
+      "member": "com.acme.loan.Loan.addToMessages(string)",
+      "score": 5.1,
+      "text": "add <string> to the messages of <loan>",
+      "type": "void"
+     },
+     {
+      "class": "com.acme.loan.Loan",
+      "kind": "concept",
+      "score": 1.04,
+      "text": "loan"
+     },
+     {
+      "class": "com.acme.loan.Loan",
+      "kind": "parameter",
+      "score": 1.04,
+      "text": "the loan"
+     },
+     {
+      "kind": "action",
+      "member": "com.acme.loan.Loan.reject()",
+      "score": 0.65,
+      "text": "reject <loan>",
+      "type": "void"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Loan.amount",
+      "score": 0.65,
+      "text": "amount of <loan>",
+      "type": "int"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Loan.approved",
+      "score": 0.65,
+      "text": "<loan> is approved",
+      "type": "boolean"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Loan.borrower",
+      "score": 0.65,
+      "text": "borrower of <loan>",
+      "type": "com.acme.loan.Borrower"
+     },
+     {
+      "class": "com.acme.loan.Borrower",
+      "kind": "concept",
+      "score": 0.54,
+      "text": "borrower"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Loan.scoreBand",
+      "score": 0.54,
+      "text": "score band of <loan>",
+      "type": "string"
+     },
+     {
+      "class": "com.acme.loan.Borrower",
+      "kind": "parameter",
+      "score": 0.54,
+      "text": "the borrower"
+     },
+     {
+      "kind": "action",
+      "member": "com.acme.loan.Loan.scoreBand",
+      "score": 0.49,
+      "text": "set the score band of <loan> to <score band>",
+      "type": "string"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.frozen",
+      "score": 0.49,
+      "text": "<borrower> is frozen",
+      "type": "boolean"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.grade",
+      "score": 0.49,
+      "text": "grade of <borrower>",
+      "type": "com.acme.loan.Grade"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.creditScore",
+      "score": 0.43,
+      "text": "credit score of <borrower>",
+      "type": "int"
+     }
+    ]
+   },
+   "monthly debt of the borrower": {
+    "glossary": [
+     {
+      "means": [
+       "the debt ratio of the borrower"
+      ],
+      "note": "DTI is computed in the BOM (B2X) from monthly debt and yearly income",
+      "phrase": "debt-to-income"
+     }
+    ],
+    "query": "monthly debt of the borrower",
+    "terms": [
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.monthlyDebt",
+      "score": 8.58,
+      "text": "monthly debt of <borrower>",
+      "type": "double"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.debtRatio",
+      "score": 4.4,
+      "text": "debt ratio of <borrower>",
+      "type": "double",
+      "virtual": true
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Loan.borrower",
+      "score": 1.87,
+      "text": "borrower of <loan>",
+      "type": "com.acme.loan.Borrower"
+     },
+     {
+      "class": "com.acme.loan.Borrower",
+      "kind": "concept",
+      "score": 1.67,
+      "text": "borrower"
+     },
+     {
+      "class": "com.acme.loan.Borrower",
+      "kind": "parameter",
+      "score": 1.67,
+      "text": "the borrower"
+     },
+     {
+      "kind": "unverbalized",
+      "member": "com.acme.loan.Borrower.MAX_SCORE",
+      "note": "in the BOM but has no verbalization, so rules cannot use it yet",
+      "score": 1.16,
+      "text": "max score (borrower)",
+      "type": "int"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.frozen",
+      "score": 0.89,
+      "text": "<borrower> is frozen",
+      "type": "boolean"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.grade",
+      "score": 0.89,
+      "text": "grade of <borrower>",
+      "type": "com.acme.loan.Grade"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.creditScore",
+      "score": 0.77,
+      "text": "credit score of <borrower>",
+      "type": "int"
+     },
+     {
+      "kind": "action",
+      "member": "com.acme.loan.Borrower.creditScore",
+      "score": 0.72,
+      "text": "set the credit score of <borrower> to <credit score>",
+      "type": "int"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.hasScoreAbove(int)",
+      "score": 0.67,
+      "text": "<borrower> has a score above <int>",
+      "type": "boolean",
+      "virtual": true
+     },
+     {
+      "documentation": "Gross annual income before tax",
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.yearlyIncome",
+      "score": 0.67,
+      "text": "yearly income of <borrower>",
+      "type": "int"
+     }
+    ]
+   },
+   "monthlyDebt": {
+    "glossary": [],
+    "note": "No term matched. Try other words, or browse with list_terms: if a term is not listed there, it is not in the vocabulary.",
+    "query": "monthlyDebt",
+    "terms": []
+   },
+   "name": {
+    "glossary": [],
+    "query": "name",
+    "terms": [
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Party.name",
+      "score": 5.83,
+      "text": "name of <party>",
+      "type": "string"
+     }
+    ]
+   },
+   "name of the party": {
+    "glossary": [],
+    "query": "name of the party",
+    "terms": [
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Party.name",
+      "score": 8.87,
+      "text": "name of <party>",
+      "type": "string"
+     },
+     {
+      "class": "com.acme.loan.Party",
+      "kind": "concept",
+      "score": 4.89,
+      "text": "party"
+     }
+    ]
+   },
+   "part": {
+    "glossary": [],
+    "query": "part",
+    "terms": [
+     {
+      "class": "com.acme.loan.Party",
+      "kind": "concept",
+      "matched": [
+       "part→party"
+      ],
+      "score": 3.43,
+      "text": "party"
+     },
+     {
+      "kind": "navigation",
+      "matched": [
+       "part→party"
+      ],
+      "member": "com.acme.loan.Party.name",
+      "score": 2.13,
+      "text": "name of <party>",
+      "type": "string"
+     }
+    ]
+   },
+   "party": {
+    "glossary": [],
+    "query": "party",
+    "terms": [
+     {
+      "class": "com.acme.loan.Party",
+      "kind": "concept",
+      "score": 4.89,
+      "text": "party"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Party.name",
+      "score": 3.04,
+      "text": "name of <party>",
+      "type": "string"
+     }
+    ]
+   },
+   "reject": {
+    "glossary": [],
+    "query": "reject",
+    "terms": [
+     {
+      "kind": "action",
+      "member": "com.acme.loan.Loan.reject()",
+      "score": 5.83,
+      "text": "reject <loan>",
+      "type": "void"
+     }
+    ]
+   },
+   "reject the loan": {
+    "glossary": [],
+    "query": "reject the loan",
+    "terms": [
+     {
+      "kind": "action",
+      "member": "com.acme.loan.Loan.reject()",
+      "score": 6.48,
+      "text": "reject <loan>",
+      "type": "void"
+     },
+     {
+      "class": "com.acme.loan.Loan",
+      "kind": "concept",
+      "score": 1.04,
+      "text": "loan"
+     },
+     {
+      "class": "com.acme.loan.Loan",
+      "kind": "parameter",
+      "score": 1.04,
+      "text": "the loan"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Loan.amount",
+      "score": 0.65,
+      "text": "amount of <loan>",
+      "type": "int"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Loan.approved",
+      "score": 0.65,
+      "text": "<loan> is approved",
+      "type": "boolean"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Loan.borrower",
+      "score": 0.65,
+      "text": "borrower of <loan>",
+      "type": "com.acme.loan.Borrower"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Loan.messages",
+      "score": 0.65,
+      "text": "messages of <loan>",
+      "type": "java.util.Collection"
+     },
+     {
+      "kind": "action",
+      "member": "com.acme.loan.Loan.addToMessages(string)",
+      "score": 0.54,
+      "text": "add <string> to the messages of <loan>",
+      "type": "void"
+     },
+     {
+      "class": "com.acme.loan.Borrower",
+      "kind": "concept",
+      "score": 0.54,
+      "text": "borrower"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Loan.scoreBand",
+      "score": 0.54,
+      "text": "score band of <loan>",
+      "type": "string"
+     },
+     {
+      "class": "com.acme.loan.Borrower",
+      "kind": "parameter",
+      "score": 0.54,
+      "text": "the borrower"
+     },
+     {
+      "kind": "action",
+      "member": "com.acme.loan.Loan.scoreBand",
+      "score": 0.49,
+      "text": "set the score band of <loan> to <score band>",
+      "type": "string"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.frozen",
+      "score": 0.49,
+      "text": "<borrower> is frozen",
+      "type": "boolean"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.grade",
+      "score": 0.49,
+      "text": "grade of <borrower>",
+      "type": "com.acme.loan.Grade"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.creditScore",
+      "score": 0.43,
+      "text": "credit score of <borrower>",
+      "type": "int"
+     }
+    ]
+   },
+   "risk profil": {
+    "glossary": [],
+    "query": "risk profil",
+    "terms": [
+     {
+      "class": "com.acme.risk.RiskProfile",
+      "kind": "concept",
+      "score": 9.03,
+      "text": "risk profile",
+      "virtual": true
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.risk.RiskProfile.riskLevel",
+      "score": 6.92,
+      "text": "risk level of <risk profile>",
+      "type": "int",
+      "virtual": true
+     }
+    ]
+   },
+   "risk profile": {
+    "glossary": [],
+    "query": "risk profile",
+    "terms": [
+     {
+      "class": "com.acme.risk.RiskProfile",
+      "kind": "concept",
+      "score": 9.03,
+      "text": "risk profile",
+      "virtual": true
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.risk.RiskProfile.riskLevel",
+      "score": 6.92,
+      "text": "risk level of <risk profile>",
+      "type": "int",
+      "virtual": true
+     }
+    ]
+   },
+   "riskLevel": {
+    "glossary": [],
+    "note": "No term matched. Try other words, or browse with list_terms: if a term is not listed there, it is not in the vocabulary.",
+    "query": "riskLevel",
+    "terms": []
+   },
+   "score band of the loan": {
+    "glossary": [],
+    "query": "score band of the loan",
+    "terms": [
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Loan.scoreBand",
+      "score": 7.53,
+      "text": "score band of <loan>",
+      "type": "string"
+     },
+     {
+      "kind": "action",
+      "member": "com.acme.loan.Loan.scoreBand",
+      "score": 7.28,
+      "text": "set the score band of <loan> to <score band>",
+      "type": "string"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.creditScore",
+      "score": 2.64,
+      "text": "credit score of <borrower>",
+      "type": "int"
+     },
+     {
+      "class": "com.acme.loan.Scored",
+      "kind": "concept",
+      "score": 2.62,
+      "text": "scored"
+     },
+     {
+      "kind": "action",
+      "member": "com.acme.loan.Borrower.creditScore",
+      "score": 2.56,
+      "text": "set the credit score of <borrower> to <credit score>",
+      "type": "int"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.hasScoreAbove(int)",
+      "score": 2.47,
+      "text": "<borrower> has a score above <int>",
+      "type": "boolean",
+      "virtual": true
+     },
+     {
+      "kind": "unverbalized",
+      "member": "com.acme.loan.Scored.creditScore",
+      "note": "in the BOM but has no verbalization, so rules cannot use it yet",
+      "score": 2.26,
+      "text": "credit score (Scored)",
+      "type": "int"
+     },
+     {
+      "kind": "unverbalized",
+      "member": "com.acme.loan.Borrower.MAX_SCORE",
+      "note": "in the BOM but has no verbalization, so rules cannot use it yet",
+      "score": 2.11,
+      "text": "max score (borrower)",
+      "type": "int"
+     },
+     {
+      "class": "com.acme.loan.Loan",
+      "kind": "concept",
+      "score": 1.04,
+      "text": "loan"
+     },
+     {
+      "class": "com.acme.loan.Loan",
+      "kind": "parameter",
+      "score": 1.04,
+      "text": "the loan"
+     },
+     {
+      "kind": "action",
+      "member": "com.acme.loan.Loan.reject()",
+      "score": 0.65,
+      "text": "reject <loan>",
+      "type": "void"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Loan.amount",
+      "score": 0.65,
+      "text": "amount of <loan>",
+      "type": "int"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Loan.approved",
+      "score": 0.65,
+      "text": "<loan> is approved",
+      "type": "boolean"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Loan.borrower",
+      "score": 0.65,
+      "text": "borrower of <loan>",
+      "type": "com.acme.loan.Borrower"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Loan.messages",
+      "score": 0.65,
+      "text": "messages of <loan>",
+      "type": "java.util.Collection"
+     }
+    ]
+   },
+   "scoreBand": {
+    "glossary": [],
+    "note": "No term matched. Try other words, or browse with list_terms: if a term is not listed there, it is not in the vocabulary.",
+    "query": "scoreBand",
+    "terms": []
+   },
+   "set the credit score of the borrower to the credit score": {
+    "glossary": [],
+    "query": "set the credit score of the borrower to the credit score",
+    "terms": [
+     {
+      "kind": "action",
+      "member": "com.acme.loan.Borrower.creditScore",
+      "score": 9.81,
+      "text": "set the credit score of <borrower> to <credit score>",
+      "type": "int"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.creditScore",
+      "score": 6.62,
+      "text": "credit score of <borrower>",
+      "type": "int"
+     },
+     {
+      "kind": "action",
+      "member": "com.acme.loan.Loan.scoreBand",
+      "score": 6.2,
+      "text": "set the score band of <loan> to <score band>",
+      "type": "string"
+     },
+     {
+      "kind": "unverbalized",
+      "member": "com.acme.loan.Scored.creditScore",
+      "note": "in the BOM but has no verbalization, so rules cannot use it yet",
+      "score": 5.98,
+      "text": "credit score (Scored)",
+      "type": "int"
+     },
+     {
+      "kind": "unverbalized",
+      "member": "com.acme.loan.Borrower.MAX_SCORE",
+      "note": "in the BOM but has no verbalization, so rules cannot use it yet",
+      "score": 3.28,
+      "text": "max score (borrower)",
+      "type": "int"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.hasScoreAbove(int)",
+      "score": 2.77,
+      "text": "<borrower> has a score above <int>",
+      "type": "boolean",
+      "virtual": true
+     },
+     {
+      "class": "com.acme.loan.Scored",
+      "kind": "concept",
+      "score": 2.62,
+      "text": "scored"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Loan.scoreBand",
+      "score": 2.43,
+      "text": "score band of <loan>",
+      "type": "string"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Loan.borrower",
+      "score": 1.87,
+      "text": "borrower of <loan>",
+      "type": "com.acme.loan.Borrower"
+     },
+     {
+      "class": "com.acme.loan.Borrower",
+      "kind": "concept",
+      "score": 1.67,
+      "text": "borrower"
+     },
+     {
+      "class": "com.acme.loan.Borrower",
+      "kind": "parameter",
+      "score": 1.67,
+      "text": "the borrower"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.frozen",
+      "score": 0.89,
+      "text": "<borrower> is frozen",
+      "type": "boolean"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.grade",
+      "score": 0.89,
+      "text": "grade of <borrower>",
+      "type": "com.acme.loan.Grade"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.debtRatio",
+      "score": 0.77,
+      "text": "debt ratio of <borrower>",
+      "type": "double",
+      "virtual": true
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.monthlyDebt",
+      "score": 0.77,
+      "text": "monthly debt of <borrower>",
+      "type": "double"
+     }
+    ]
+   },
+   "set the score band of the loan to the score band": {
+    "glossary": [],
+    "query": "set the score band of the loan to the score band",
+    "terms": [
+     {
+      "kind": "action",
+      "member": "com.acme.loan.Loan.scoreBand",
+      "score": 11.12,
+      "text": "set the score band of <loan> to <score band>",
+      "type": "string"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Loan.scoreBand",
+      "score": 7.53,
+      "text": "score band of <loan>",
+      "type": "string"
+     },
+     {
+      "kind": "action",
+      "member": "com.acme.loan.Borrower.creditScore",
+      "score": 5.95,
+      "text": "set the credit score of <borrower> to <credit score>",
+      "type": "int"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.creditScore",
+      "score": 2.64,
+      "text": "credit score of <borrower>",
+      "type": "int"
+     },
+     {
+      "class": "com.acme.loan.Scored",
+      "kind": "concept",
+      "score": 2.62,
+      "text": "scored"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.hasScoreAbove(int)",
+      "score": 2.47,
+      "text": "<borrower> has a score above <int>",
+      "type": "boolean",
+      "virtual": true
+     },
+     {
+      "kind": "unverbalized",
+      "member": "com.acme.loan.Scored.creditScore",
+      "note": "in the BOM but has no verbalization, so rules cannot use it yet",
+      "score": 2.26,
+      "text": "credit score (Scored)",
+      "type": "int"
+     },
+     {
+      "kind": "unverbalized",
+      "member": "com.acme.loan.Borrower.MAX_SCORE",
+      "note": "in the BOM but has no verbalization, so rules cannot use it yet",
+      "score": 2.11,
+      "text": "max score (borrower)",
+      "type": "int"
+     },
+     {
+      "class": "com.acme.loan.Loan",
+      "kind": "concept",
+      "score": 1.04,
+      "text": "loan"
+     },
+     {
+      "class": "com.acme.loan.Loan",
+      "kind": "parameter",
+      "score": 1.04,
+      "text": "the loan"
+     },
+     {
+      "kind": "action",
+      "member": "com.acme.loan.Loan.reject()",
+      "score": 0.65,
+      "text": "reject <loan>",
+      "type": "void"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Loan.amount",
+      "score": 0.65,
+      "text": "amount of <loan>",
+      "type": "int"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Loan.approved",
+      "score": 0.65,
+      "text": "<loan> is approved",
+      "type": "boolean"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Loan.borrower",
+      "score": 0.65,
+      "text": "borrower of <loan>",
+      "type": "com.acme.loan.Borrower"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Loan.messages",
+      "score": 0.65,
+      "text": "messages of <loan>",
+      "type": "java.util.Collection"
+     }
+    ]
+   },
+   "the borrower has a score above the int": {
+    "glossary": [],
+    "query": "the borrower has a score above the int",
+    "terms": [
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.hasScoreAbove(int)",
+      "score": 12.22,
+      "text": "<borrower> has a score above <int>",
+      "type": "boolean",
+      "virtual": true
+     },
+     {
+      "kind": "unverbalized",
+      "member": "com.acme.loan.Borrower.MAX_SCORE",
+      "note": "in the BOM but has no verbalization, so rules cannot use it yet",
+      "score": 3.28,
+      "text": "max score (borrower)",
+      "type": "int"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.creditScore",
+      "score": 2.98,
+      "text": "credit score of <borrower>",
+      "type": "int"
+     },
+     {
+      "kind": "action",
+      "member": "com.acme.loan.Borrower.creditScore",
+      "score": 2.87,
+      "text": "set the credit score of <borrower> to <credit score>",
+      "type": "int"
+     },
+     {
+      "class": "com.acme.loan.Scored",
+      "kind": "concept",
+      "score": 2.62,
+      "text": "scored"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Loan.scoreBand",
+      "score": 2.43,
+      "text": "score band of <loan>",
+      "type": "string"
+     },
+     {
+      "kind": "action",
+      "member": "com.acme.loan.Loan.scoreBand",
+      "score": 2.35,
+      "text": "set the score band of <loan> to <score band>",
+      "type": "string"
+     },
+     {
+      "kind": "unverbalized",
+      "member": "com.acme.loan.Scored.creditScore",
+      "note": "in the BOM but has no verbalization, so rules cannot use it yet",
+      "score": 2.26,
+      "text": "credit score (Scored)",
+      "type": "int"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Loan.borrower",
+      "score": 1.87,
+      "text": "borrower of <loan>",
+      "type": "com.acme.loan.Borrower"
+     },
+     {
+      "class": "com.acme.loan.Borrower",
+      "kind": "concept",
+      "score": 1.67,
+      "text": "borrower"
+     },
+     {
+      "class": "com.acme.loan.Borrower",
+      "kind": "parameter",
+      "score": 1.67,
+      "text": "the borrower"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.frozen",
+      "score": 0.89,
+      "text": "<borrower> is frozen",
+      "type": "boolean"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.grade",
+      "score": 0.89,
+      "text": "grade of <borrower>",
+      "type": "com.acme.loan.Grade"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.debtRatio",
+      "score": 0.77,
+      "text": "debt ratio of <borrower>",
+      "type": "double",
+      "virtual": true
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.monthlyDebt",
+      "score": 0.77,
+      "text": "monthly debt of <borrower>",
+      "type": "double"
+     }
+    ]
+   },
+   "the borrower is frozen": {
+    "glossary": [],
+    "query": "the borrower is frozen",
+    "terms": [
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.frozen",
+      "score": 6.19,
+      "text": "<borrower> is frozen",
+      "type": "boolean"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Loan.borrower",
+      "score": 1.87,
+      "text": "borrower of <loan>",
+      "type": "com.acme.loan.Borrower"
+     },
+     {
+      "class": "com.acme.loan.Borrower",
+      "kind": "concept",
+      "score": 1.67,
+      "text": "borrower"
+     },
+     {
+      "class": "com.acme.loan.Borrower",
+      "kind": "parameter",
+      "score": 1.67,
+      "text": "the borrower"
+     },
+     {
+      "kind": "unverbalized",
+      "member": "com.acme.loan.Borrower.MAX_SCORE",
+      "note": "in the BOM but has no verbalization, so rules cannot use it yet",
+      "score": 1.16,
+      "text": "max score (borrower)",
+      "type": "int"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.grade",
+      "score": 0.89,
+      "text": "grade of <borrower>",
+      "type": "com.acme.loan.Grade"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.creditScore",
+      "score": 0.77,
+      "text": "credit score of <borrower>",
+      "type": "int"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.debtRatio",
+      "score": 0.77,
+      "text": "debt ratio of <borrower>",
+      "type": "double",
+      "virtual": true
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.monthlyDebt",
+      "score": 0.77,
+      "text": "monthly debt of <borrower>",
+      "type": "double"
+     },
+     {
+      "kind": "action",
+      "member": "com.acme.loan.Borrower.creditScore",
+      "score": 0.72,
+      "text": "set the credit score of <borrower> to <credit score>",
+      "type": "int"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.hasScoreAbove(int)",
+      "score": 0.67,
+      "text": "<borrower> has a score above <int>",
+      "type": "boolean",
+      "virtual": true
+     },
+     {
+      "documentation": "Gross annual income before tax",
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.yearlyIncome",
+      "score": 0.67,
+      "text": "yearly income of <borrower>",
+      "type": "int"
+     }
+    ]
+   },
+   "the loan is approved": {
+    "glossary": [],
+    "query": "the loan is approved",
+    "terms": [
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Loan.approved",
+      "score": 6.48,
+      "text": "<loan> is approved",
+      "type": "boolean"
+     },
+     {
+      "class": "com.acme.loan.Loan",
+      "kind": "concept",
+      "score": 1.04,
+      "text": "loan"
+     },
+     {
+      "class": "com.acme.loan.Loan",
+      "kind": "parameter",
+      "score": 1.04,
+      "text": "the loan"
+     },
+     {
+      "kind": "action",
+      "member": "com.acme.loan.Loan.reject()",
+      "score": 0.65,
+      "text": "reject <loan>",
+      "type": "void"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Loan.amount",
+      "score": 0.65,
+      "text": "amount of <loan>",
+      "type": "int"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Loan.borrower",
+      "score": 0.65,
+      "text": "borrower of <loan>",
+      "type": "com.acme.loan.Borrower"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Loan.messages",
+      "score": 0.65,
+      "text": "messages of <loan>",
+      "type": "java.util.Collection"
+     },
+     {
+      "kind": "action",
+      "member": "com.acme.loan.Loan.addToMessages(string)",
+      "score": 0.54,
+      "text": "add <string> to the messages of <loan>",
+      "type": "void"
+     },
+     {
+      "class": "com.acme.loan.Borrower",
+      "kind": "concept",
+      "score": 0.54,
+      "text": "borrower"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Loan.scoreBand",
+      "score": 0.54,
+      "text": "score band of <loan>",
+      "type": "string"
+     },
+     {
+      "class": "com.acme.loan.Borrower",
+      "kind": "parameter",
+      "score": 0.54,
+      "text": "the borrower"
+     },
+     {
+      "kind": "action",
+      "member": "com.acme.loan.Loan.scoreBand",
+      "score": 0.49,
+      "text": "set the score band of <loan> to <score band>",
+      "type": "string"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.frozen",
+      "score": 0.49,
+      "text": "<borrower> is frozen",
+      "type": "boolean"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.grade",
+      "score": 0.49,
+      "text": "grade of <borrower>",
+      "type": "com.acme.loan.Grade"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.creditScore",
+      "score": 0.43,
+      "text": "credit score of <borrower>",
+      "type": "int"
+     }
+    ]
+   },
+   "yearly income of the borrower": {
+    "glossary": [
+     {
+      "means": [
+       "the debt ratio of the borrower"
+      ],
+      "note": "DTI is computed in the BOM (B2X) from monthly debt and yearly income",
+      "phrase": "debt-to-income"
+     }
+    ],
+    "query": "yearly income of the borrower",
+    "terms": [
+     {
+      "documentation": "Gross annual income before tax",
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.yearlyIncome",
+      "score": 8.79,
+      "text": "yearly income of <borrower>",
+      "type": "int"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Loan.borrower",
+      "score": 1.87,
+      "text": "borrower of <loan>",
+      "type": "com.acme.loan.Borrower"
+     },
+     {
+      "class": "com.acme.loan.Borrower",
+      "kind": "concept",
+      "score": 1.67,
+      "text": "borrower"
+     },
+     {
+      "class": "com.acme.loan.Borrower",
+      "kind": "parameter",
+      "score": 1.67,
+      "text": "the borrower"
+     },
+     {
+      "kind": "unverbalized",
+      "member": "com.acme.loan.Borrower.MAX_SCORE",
+      "note": "in the BOM but has no verbalization, so rules cannot use it yet",
+      "score": 1.16,
+      "text": "max score (borrower)",
+      "type": "int"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.frozen",
+      "score": 0.89,
+      "text": "<borrower> is frozen",
+      "type": "boolean"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.grade",
+      "score": 0.89,
+      "text": "grade of <borrower>",
+      "type": "com.acme.loan.Grade"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.creditScore",
+      "score": 0.77,
+      "text": "credit score of <borrower>",
+      "type": "int"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.debtRatio",
+      "score": 0.77,
+      "text": "debt ratio of <borrower>",
+      "type": "double",
+      "virtual": true
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.monthlyDebt",
+      "score": 0.77,
+      "text": "monthly debt of <borrower>",
+      "type": "double"
+     },
+     {
+      "kind": "action",
+      "member": "com.acme.loan.Borrower.creditScore",
+      "score": 0.72,
+      "text": "set the credit score of <borrower> to <credit score>",
+      "type": "int"
+     },
+     {
+      "kind": "navigation",
+      "member": "com.acme.loan.Borrower.hasScoreAbove(int)",
+      "score": 0.67,
+      "text": "<borrower> has a score above <int>",
+      "type": "boolean",
+      "virtual": true
+     }
+    ]
+   },
+   "yearlyIncome": {
+    "glossary": [],
+    "note": "No term matched. Try other words, or browse with list_terms: if a term is not listed there, it is not in the vocabulary.",
+    "query": "yearlyIncome",
+    "terms": []
+   },
+   "zzz unknown words": {
+    "glossary": [],
+    "note": "No term matched. Try other words, or browse with list_terms: if a term is not listed there, it is not in the vocabulary.",
+    "query": "zzz unknown words",
+    "terms": []
+   }
+  },
+  "getArtifact": {
+   "brl-0001": {
+    "artifact": {
+     "actions": "add \"Amount too large\" to the messages of 'the loan' ;\n    reject 'the loan' ;",
+     "bal": "if\n    the amount of 'the loan' is more than 1000000\nthen\n    add \"Amount too large\" to the messages of 'the loan' ;\n    reject 'the loan' ;",
+     "conditions": "the amount of 'the loan' is more than 1000000",
+     "id": "brl-0001",
+     "locale": "en_US",
+     "name": "check amount",
+     "package": "validation",
+     "provenance": {
+      "path": "LoanRules/rules/validation/check amount.brl",
+      "project": "LoanRules",
+      "uuid": "brl-0001"
+     },
+     "type": "actionRule"
+    },
+    "operations": [
+     "Loan Operation"
+    ],
+    "runs": [
+     "ruleflow 'main' task 'validate'"
+    ],
+    "uses": [
+     {
+      "target": "com.acme.loan.Loan.amount",
+      "text": "amount of 'the loan'",
+      "where": "conditions"
+     },
+     {
+      "target": "var:loan",
+      "text": "'the loan'",
+      "where": "conditions"
+     },
+     {
+      "target": "com.acme.loan.Loan.addToMessages(string)",
+      "text": "add \"Amount too large\" to the messages of 'the loan'",
+      "where": "actions"
+     },
+     {
+      "target": "com.acme.loan.Loan.reject()",
+      "text": "reject 'the loan'",
+      "where": "actions"
+     },
+     {
+      "target": "var:loan",
+      "text": "'the loan'",
+      "where": "actions"
+     }
+    ],
+    "warnings": []
+   },
+   "brl-0002": {
+    "artifact": {
+     "actions": "reject 'the loan' ;",
+     "bal": "if\n    the grade of 'the borrower' is C\nthen\n    reject 'the loan' ;",
+     "conditions": "the grade of 'the borrower' is C",
+     "id": "brl-0002",
+     "locale": "en_US",
+     "name": "grade check",
+     "package": "eligibility",
+     "properties": {
+      "effectiveDate": "2026-01-01"
+     },
+     "provenance": {
+      "path": "LoanRules/rules/eligibility/grade check.brl",
+      "project": "LoanRules",
+      "uuid": "brl-0002"
+     },
+     "status": "new",
+     "type": "actionRule"
+    },
+    "operations": [
+     "Loan Operation"
+    ],
+    "runs": [
+     "ruleflow 'main' task 'score'; reached when: 'the loan' is approved"
+    ],
+    "uses": [
+     {
+      "target": "com.acme.loan.Borrower.grade",
+      "text": "grade of 'the borrower'",
+      "where": "conditions"
+     },
+     {
+      "target": "com.acme.loan.Grade.C",
+      "text": "C",
+      "where": "conditions"
+     },
+     {
+      "target": "var:borrower",
+      "text": "'the borrower'",
+      "where": "conditions"
+     },
+     {
+      "target": "com.acme.loan.Loan.reject()",
+      "text": "reject 'the loan'",
+      "where": "actions"
+     },
+     {
+      "target": "var:loan",
+      "text": "'the loan'",
+      "where": "actions"
+     }
+    ],
+    "warnings": []
+   },
+   "brl-0003": {
+    "artifact": {
+     "actions": "add \"Credit score below 600\" to the messages of 'the loan' ;\n    reject 'the loan' ;",
+     "bal": "definitions\n    set 'the applicant' to the borrower of 'the loan' ;\nif\n    the credit score of 'the applicant' is less than 600\n    and the name of 'the applicant' is not null\nthen\n    add \"Credit score below 600\" to the messages of 'the loan' ;\n    reject 'the loan' ;\nelse\n    set the score band of 'the loan' to \"standard\" ;",
+     "conditions": "the credit score of 'the applicant' is less than 600\n    and the name of 'the applicant' is not null",
+     "definitions": "set 'the applicant' to the borrower of 'the loan' ;",
+     "elseActions": "set the score band of 'the loan' to \"standard\" ;",
+     "id": "brl-0003",
+     "locale": "en_US",
+     "name": "minimum score",
+     "package": "eligibility.scoring",
+     "provenance": {
+      "path": "LoanRules/rules/eligibility/scoring/minimum score.brl",
+      "project": "LoanRules",
+      "uuid": "brl-0003"
+     },
+     "type": "actionRule"
+    },
+    "operations": [
+     "Loan Operation"
+    ],
+    "runs": [
+     "ruleflow 'main' task 'score'; reached when: 'the loan' is approved"
+    ],
+    "uses": [
+     {
+      "target": "com.acme.loan.Loan.borrower",
+      "text": "borrower of 'the loan'",
+      "where": "definitions"
+     },
+     {
+      "target": "var:loan",
+      "text": "'the loan'",
+      "where": "definitions"
+     },
+     {
+      "target": "com.acme.loan.Borrower.creditScore",
+      "text": "credit score of 'the applicant'",
+      "where": "conditions"
+     },
+     {
+      "target": "com.acme.loan.Party.name",
+      "text": "name of 'the applicant'",
+      "where": "conditions"
+     },
+     {
+      "target": "com.acme.loan.Loan.addToMessages(string)",
+      "text": "add \"Credit score below 600\" to the messages of 'the loan'",
+      "where": "actions"
+     },
+     {
+      "target": "com.acme.loan.Loan.reject()",
+      "text": "reject 'the loan'",
+      "where": "actions"
+     },
+     {
+      "target": "var:loan",
+      "text": "'the loan'",
+      "where": "actions"
+     },
+     {
+      "target": "com.acme.loan.Loan.scoreBand",
+      "text": "set the score band of 'the loan' to \"standard\"",
+      "where": "elseActions",
+      "writes": true
+     },
+     {
+      "target": "var:loan",
+      "text": "'the loan'",
+      "where": "elseActions"
+     }
+    ],
+    "warnings": []
+   },
+   "brl-0004": {
+    "artifact": {
+     "actions": "reject 'the loan' ;",
+     "bal": "if\n    the yearly income of 'the borrower' is less than 1000\nthen\n    reject 'the loan' ;",
+     "conditions": "the yearly income of 'the borrower' is less than 1000",
+     "id": "brl-0004",
+     "locale": "en_US",
+     "name": "vérification héritée",
+     "package": "legacy",
+     "provenance": {
+      "path": "LoanRules/rules/legacy/vérification héritée.brl",
+      "project": "LoanRules",
+      "uuid": "brl-0004"
+     },
+     "type": "actionRule"
+    },
+    "operations": [],
+    "runs": [
+     "not selected by any ruleflow task, and no operation runs all rules: this rule does not run"
+    ],
+    "uses": [
+     {
+      "target": "com.acme.loan.Borrower.yearlyIncome",
+      "text": "yearly income of 'the borrower'",
+      "where": "conditions"
+     },
+     {
+      "target": "var:borrower",
+      "text": "'the borrower'",
+      "where": "conditions"
+     },
+     {
+      "target": "com.acme.loan.Loan.reject()",
+      "text": "reject 'the loan'",
+      "where": "actions"
+     },
+     {
+      "target": "var:loan",
+      "text": "'the loan'",
+      "where": "actions"
+     }
+    ],
+    "warnings": []
+   },
+   "dta-0001": {
+    "artifact": {
+     "columns": [
+      {
+       "id": "C0",
+       "kind": "condition",
+       "template": "the debt ratio of 'the borrower' is at least <min> and less than <max>"
+      },
+      {
+       "id": "A0",
+       "kind": "action",
+       "template": "set the score band of 'the loan' to <a string>"
+      }
+     ],
+     "id": "dta-0001",
+     "locale": "en_US",
+     "name": "dti bands",
+     "package": "eligibility.scoring",
+     "provenance": {
+      "path": "LoanRules/rules/eligibility/scoring/dti bands.dta",
+      "project": "LoanRules",
+      "uuid": "dta-0001"
+     },
+     "rows": [
+      {
+       "actions": [
+        {
+         "column": "A0",
+         "text": "set the score band of 'the loan' to \"low\"",
+         "values": [
+          "\"low\""
+         ]
+        }
+       ],
+       "conditions": [
+        {
+         "column": "C0",
+         "text": "the debt ratio of 'the borrower' is at least 0 and less than 0.3",
+         "values": [
+          "0",
+          "0.3"
+         ]
+        }
+       ],
+       "row": 1
+      },
+      {
+       "actions": [
+        {
+         "column": "A0",
+         "text": "set the score band of 'the loan' to \"medium\"",
+         "values": [
+          "\"medium\""
+         ]
+        }
+       ],
+       "conditions": [
+        {
+         "column": "C0",
+         "text": "the debt ratio of 'the borrower' is at least 0.3 and less than 0.4",
+         "values": [
+          "0.3",
+          "0.4"
+         ]
+        }
+       ],
+       "row": 2
+      },
+      {
+       "actions": [
+        {
+         "column": "A0",
+         "text": "set the score band of 'the loan' to \"high\"",
+         "values": [
+          "\"high\""
+         ]
+        }
+       ],
+       "conditions": [
+        {
+         "column": "C0",
+         "text": "the debt ratio of 'the borrower' is at least 0.4 and less than 10",
+         "values": [
+          "0.4",
+          "10"
+         ]
+        }
+       ],
+       "row": 3
+      }
+     ],
+     "type": "decisionTable"
+    },
+    "operations": [
+     "Loan Operation"
+    ],
+    "runs": [
+     "ruleflow 'main' task 'score'; reached when: 'the loan' is approved"
+    ],
+    "uses": [
+     {
+      "target": "com.acme.loan.Borrower.debtRatio",
+      "text": "debt ratio of 'the borrower'",
+      "where": "column:C0"
+     },
+     {
+      "target": "var:borrower",
+      "text": "'the borrower'",
+      "where": "column:C0"
+     },
+     {
+      "target": "com.acme.loan.Loan.scoreBand",
+      "text": "set the score band of 'the loan' to <a string>",
+      "where": "column:A0",
+      "writes": true
+     },
+     {
+      "target": "var:loan",
+      "text": "'the loan'",
+      "where": "column:A0"
+     }
+    ],
+    "warnings": []
+   },
+   "op-0001": {
+    "artifact": {
+     "id": "op-0001",
+     "name": "Loan Operation",
+     "operation": {
+      "ruleflowName": "main",
+      "ruleflowUuid": "rfl-0001",
+      "rulesetName": "LoanRuleset",
+      "signature": [
+       {
+        "direction": "IN",
+        "name": "borrower",
+        "variableSet": "parameters.var"
+       },
+       {
+        "direction": "IN_OUT",
+        "name": "loan",
+        "variableSet": "parameters.var"
+       }
+      ],
+      "targetProject": "LoanDS"
+     },
+     "package": "",
+     "provenance": {
+      "path": "LoanDS/deployment/Loan Operation.dop",
+      "project": "LoanDS",
+      "uuid": "op-0001"
+     },
+     "type": "decisionOperation"
+    },
+    "uses": [],
+    "warnings": []
+   },
+   "pkg:eligibility": {
+    "artifact": {
+     "id": "pkg:eligibility",
+     "name": "eligibility",
+     "package": "eligibility",
+     "provenance": {
+      "path": "LoanRules/rules/eligibility/.rulepackage",
+      "project": "LoanRules",
+      "uuid": "pkg-elig"
+     },
+     "type": "package"
+    },
+    "uses": [],
+    "warnings": []
+   },
+   "pkg:eligibility.scoring": {
+    "artifact": {
+     "id": "pkg:eligibility.scoring",
+     "name": "eligibility.scoring",
+     "package": "eligibility.scoring",
+     "provenance": {
+      "path": "LoanRules/rules/eligibility/scoring/.rulepackage",
+      "project": "LoanRules",
+      "uuid": "pkg-score"
+     },
+     "type": "package"
+    },
+    "uses": [],
+    "warnings": []
+   },
+   "pkg:legacy": {
+    "artifact": {
+     "id": "pkg:legacy",
+     "name": "legacy",
+     "package": "legacy",
+     "provenance": {
+      "path": "LoanRules/rules/legacy/.rulepackage",
+      "project": "LoanRules",
+      "uuid": "pkg-legacy"
+     },
+     "type": "package"
+    },
+    "uses": [],
+    "warnings": []
+   },
+   "pkg:validation": {
+    "artifact": {
+     "id": "pkg:validation",
+     "name": "validation",
+     "package": "validation",
+     "provenance": {
+      "path": "LoanRules/rules/validation/.rulepackage",
+      "project": "LoanRules",
+      "uuid": "pkg-val"
+     },
+     "type": "package"
+    },
+    "uses": [],
+    "warnings": []
+   },
+   "rfl-0001": {
+    "artifact": {
+     "id": "rfl-0001",
+     "locale": "en_US",
+     "name": "main",
+     "package": "",
+     "provenance": {
+      "path": "LoanDS/rules/main.rfl",
+      "project": "LoanDS",
+      "uuid": "rfl-0001"
+     },
+     "tasks": [
+      {
+       "id": "start",
+       "kind": "start",
+       "packages": [],
+       "rules": []
+      },
+      {
+       "algorithm": "Fastpath",
+       "exitCriteria": "None",
+       "id": "validate",
+       "kind": "rule",
+       "ordering": "Default",
+       "packages": [
+        "validation"
+       ],
+       "rules": []
+      },
+      {
+       "algorithm": "RetePlus",
+       "exitCriteria": "None",
+       "id": "score",
+       "kind": "rule",
+       "ordering": "Default",
+       "packages": [
+        "eligibility.scoring"
+       ],
+       "rules": [
+        "eligibility.grade check"
+       ]
+      },
+      {
+       "id": "end",
+       "kind": "stop",
+       "packages": [],
+       "rules": []
+      }
+     ],
+     "transitions": [
+      {
+       "id": "t0",
+       "source": "start",
+       "target": "validate"
+      },
+      {
+       "condition": "'the loan' is approved",
+       "id": "t1",
+       "source": "validate",
+       "target": "score"
+      },
+      {
+       "id": "t2",
+       "source": "score",
+       "target": "end"
+      },
+      {
+       "id": "t3",
+       "source": "validate",
+       "target": "end"
+      }
+     ],
+     "type": "ruleflow"
+    },
+    "uses": [
+     {
+      "target": "com.acme.loan.Loan.approved",
+      "text": "'the loan' is approved",
+      "where": "transition:t1"
+     },
+     {
+      "target": "var:loan",
+      "text": "'the loan'",
+      "where": "transition:t1"
+     }
+    ],
+    "warnings": []
+   },
+   "trl-0001": {
+    "artifact": {
+     "id": "trl-0001",
+     "irl": "when {\n  ?b: com.acme.loan.Borrower(creditScore < 300);\n} then {\n  ?b.setFrozen(true);\n}",
+     "name": "score floor",
+     "package": "eligibility.scoring",
+     "provenance": {
+      "path": "LoanRules/rules/eligibility/scoring/score floor.trl",
+      "project": "LoanRules",
+      "uuid": "trl-0001"
+     },
+     "type": "technicalRule"
+    },
+    "operations": [
+     "Loan Operation"
+    ],
+    "runs": [
+     "ruleflow 'main' task 'score'; reached when: 'the loan' is approved"
+    ],
+    "uses": [
+     {
+      "target": "com.acme.loan.Borrower.creditScore",
+      "text": "com.acme.loan.Borrower(creditScore ...)",
+      "where": "irl"
+     },
+     {
+      "target": "com.acme.loan.Borrower.frozen",
+      "text": "?b.setFrozen",
+      "where": "irl",
+      "writes": true
+     }
+    ],
+    "warnings": []
+   },
+   "var-0001": {
+    "artifact": {
+     "id": "var-0001",
+     "name": "parameters",
+     "package": "",
+     "provenance": {
+      "path": "LoanDS/rules/parameters.var",
+      "project": "LoanDS",
+      "uuid": "var-0001"
+     },
+     "type": "variableSet",
+     "variables": [
+      {
+       "name": "borrower",
+       "provenance": {
+        "path": "LoanDS/rules/parameters.var",
+        "project": "LoanDS",
+        "uuid": "var-0001"
+       },
+       "type": "com.acme.loan.Borrower",
+       "verbalization": "the borrower"
+      },
+      {
+       "name": "loan",
+       "provenance": {
+        "path": "LoanDS/rules/parameters.var",
+        "project": "LoanDS",
+        "uuid": "var-0001"
+       },
+       "type": "com.acme.loan.Loan",
+       "verbalization": "the loan"
+      }
+     ]
+    },
+    "uses": [],
+    "warnings": []
+   }
+  },
+  "listTerms": {
+   "": {
+    "classes": [
+     {
+      "class": "com.acme.loan.Borrower",
+      "documentation": "A person applying for a loan",
+      "extends": [
+       "com.acme.loan.Party",
+       "com.acme.loan.Scored"
+      ],
+      "kind": "class",
+      "label": "borrower",
+      "members": 10,
+      "virtual": false
+     },
+     {
+      "class": "com.acme.loan.Grade",
+      "domain": [
+       "A",
+       "B",
+       "C"
+      ],
+      "extends": [],
+      "kind": "class",
+      "label": "grade",
+      "members": 3,
+      "virtual": false
+     },
+     {
+      "class": "com.acme.loan.Loan",
+      "extends": [],
+      "kind": "class",
+      "label": "loan",
+      "members": 7,
+      "virtual": false
+     },
+     {
+      "class": "com.acme.loan.Party",
+      "extends": [],
+      "kind": "class",
+      "label": "party",
+      "members": 1,
+      "virtual": false
+     },
+     {
+      "class": "com.acme.loan.Scored",
+      "extends": [],
+      "kind": "interface",
+      "label": null,
+      "members": 1,
+      "virtual": false
+     },
+     {
+      "class": "com.acme.risk.RiskProfile",
+      "extends": [],
+      "kind": "class",
+      "label": "risk profile",
+      "members": 1,
+      "virtual": true
+     }
+    ],
+    "hint": "Call list_terms with class=<fqn> to see its members and phrases.",
+    "offset": 0,
+    "total": 6
+   },
+   "com.acme.loan.Borrower": {
+    "class": "com.acme.loan.Borrower",
+    "documentation": "A person applying for a loan",
+    "extends": [
+     "com.acme.loan.Party",
+     "com.acme.loan.Scored"
+    ],
+    "label": "borrower",
+    "members": [
+     {
+      "id": "com.acme.loan.Borrower.creditScore",
+      "kind": "attribute",
+      "phrases": [
+       {
+        "kind": "navigation",
+        "text": "credit score of <borrower>"
+       },
+       {
+        "kind": "action",
+        "text": "set the credit score of <borrower> to <credit score>"
+       }
+      ],
+      "type": "int"
+     },
+     {
+      "documentation": "Gross annual income before tax",
+      "id": "com.acme.loan.Borrower.yearlyIncome",
+      "kind": "attribute",
+      "phrases": [
+       {
+        "kind": "navigation",
+        "text": "yearly income of <borrower>"
+       }
+      ],
+      "type": "int"
+     },
+     {
+      "id": "com.acme.loan.Borrower.monthlyDebt",
+      "kind": "attribute",
+      "phrases": [
+       {
+        "kind": "navigation",
+        "text": "monthly debt of <borrower>"
+       }
+      ],
+      "type": "double"
+     },
+     {
+      "derivedFrom": [
+       "com.acme.loan.Borrower.monthlyDebt",
+       "com.acme.loan.Borrower.yearlyIncome"
+      ],
+      "id": "com.acme.loan.Borrower.debtRatio",
+      "kind": "attribute",
+      "phrases": [
+       {
+        "kind": "navigation",
+        "text": "debt ratio of <borrower>"
+       }
+      ],
+      "readonly": true,
+      "type": "double",
+      "virtual": true
+     },
+     {
+      "id": "com.acme.loan.Borrower.grade",
+      "kind": "attribute",
+      "phrases": [
+       {
+        "kind": "navigation",
+        "text": "grade of <borrower>"
+       }
+      ],
+      "type": "com.acme.loan.Grade"
+     },
+     {
+      "id": "com.acme.loan.Borrower.frozen",
+      "kind": "attribute",
+      "phrases": [
+       {
+        "kind": "navigation",
+        "text": "<borrower> is frozen"
+       }
+      ],
+      "type": "boolean"
+     },
+     {
+      "id": "com.acme.loan.Borrower.MAX_SCORE",
+      "kind": "attribute",
+      "phrases": [],
+      "static": true,
+      "type": "int",
+      "verbalized": false
+     },
+     {
+      "derivedFrom": [
+       "com.acme.loan.Borrower.creditScore",
+       "com.acme.loan.Scored.creditScore"
+      ],
+      "id": "com.acme.loan.Borrower.hasScoreAbove(int)",
+      "kind": "method",
+      "params": [
+       "int"
+      ],
+      "phrases": [
+       {
+        "kind": "navigation",
+        "text": "<borrower> has a score above <int>"
+       }
+      ],
+      "type": "boolean",
+      "virtual": true
+     },
+     {
+      "id": "com.acme.loan.Borrower.Borrower(string,int)",
+      "kind": "constructor",
+      "params": [
+       "string",
+       "int"
+      ],
+      "phrases": [],
+      "type": "com.acme.loan.Borrower",
+      "verbalized": false
+     },
+     {
+      "id": "com.acme.loan.Party.name",
+      "inheritedFrom": "com.acme.loan.Party",
+      "kind": "attribute",
+      "phrases": [
+       {
+        "kind": "navigation",
+        "text": "name of <party>"
+       }
+      ],
+      "readonly": true,
+      "type": "string"
+     }
+    ],
+    "virtual": false
+   },
+   "com.acme.loan.Grade": {
+    "class": "com.acme.loan.Grade",
+    "domain": [
+     "A",
+     "B",
+     "C"
+    ],
+    "extends": [],
+    "label": "grade",
+    "members": [
+     {
+      "id": "com.acme.loan.Grade.A",
+      "kind": "attribute",
+      "phrases": [
+       {
+        "kind": "navigation",
+        "text": "A"
+       }
+      ],
+      "readonly": true,
+      "static": true,
+      "type": "com.acme.loan.Grade"
+     },
+     {
+      "id": "com.acme.loan.Grade.B",
+      "kind": "attribute",
+      "phrases": [
+       {
+        "kind": "navigation",
+        "text": "B"
+       }
+      ],
+      "readonly": true,
+      "static": true,
+      "type": "com.acme.loan.Grade"
+     },
+     {
+      "id": "com.acme.loan.Grade.C",
+      "kind": "attribute",
+      "phrases": [
+       {
+        "kind": "navigation",
+        "text": "C"
+       }
+      ],
+      "readonly": true,
+      "static": true,
+      "type": "com.acme.loan.Grade"
+     }
+    ],
+    "virtual": false
+   },
+   "com.acme.loan.Loan": {
+    "class": "com.acme.loan.Loan",
+    "extends": [],
+    "label": "loan",
+    "members": [
+     {
+      "id": "com.acme.loan.Loan.amount",
+      "kind": "attribute",
+      "phrases": [
+       {
+        "kind": "navigation",
+        "text": "amount of <loan>"
+       }
+      ],
+      "readonly": true,
+      "type": "int"
+     },
+     {
+      "id": "com.acme.loan.Loan.approved",
+      "kind": "attribute",
+      "phrases": [
+       {
+        "kind": "navigation",
+        "text": "<loan> is approved"
+       }
+      ],
+      "type": "boolean"
+     },
+     {
+      "id": "com.acme.loan.Loan.borrower",
+      "kind": "attribute",
+      "phrases": [
+       {
+        "kind": "navigation",
+        "text": "borrower of <loan>"
+       }
+      ],
+      "type": "com.acme.loan.Borrower"
+     },
+     {
+      "id": "com.acme.loan.Loan.scoreBand",
+      "kind": "attribute",
+      "phrases": [
+       {
+        "kind": "navigation",
+        "text": "score band of <loan>"
+       },
+       {
+        "kind": "action",
+        "text": "set the score band of <loan> to <score band>"
+       }
+      ],
+      "type": "string"
+     },
+     {
+      "domain": "0,* class string",
+      "id": "com.acme.loan.Loan.messages",
+      "kind": "attribute",
+      "phrases": [
+       {
+        "kind": "navigation",
+        "text": "messages of <loan>"
+       }
+      ],
+      "readonly": true,
+      "type": "java.util.Collection"
+     },
+     {
+      "id": "com.acme.loan.Loan.addToMessages(string)",
+      "kind": "method",
+      "params": [
+       "string"
+      ],
+      "phrases": [
+       {
+        "kind": "action",
+        "text": "add <string> to the messages of <loan>"
+       }
+      ],
+      "type": "void"
+     },
+     {
+      "id": "com.acme.loan.Loan.reject()",
+      "kind": "method",
+      "phrases": [
+       {
+        "kind": "action",
+        "text": "reject <loan>"
+       }
+      ],
+      "type": "void"
+     }
+    ],
+    "virtual": false
+   },
+   "com.acme.loan.Party": {
+    "class": "com.acme.loan.Party",
+    "extends": [],
+    "label": "party",
+    "members": [
+     {
+      "id": "com.acme.loan.Party.name",
+      "kind": "attribute",
+      "phrases": [
+       {
+        "kind": "navigation",
+        "text": "name of <party>"
+       }
+      ],
+      "readonly": true,
+      "type": "string"
+     }
+    ],
+    "virtual": false
+   },
+   "com.acme.loan.Scored": {
+    "class": "com.acme.loan.Scored",
+    "extends": [],
+    "label": null,
+    "members": [
+     {
+      "id": "com.acme.loan.Scored.creditScore",
+      "kind": "attribute",
+      "phrases": [],
+      "type": "int",
+      "verbalized": false
+     }
+    ],
+    "virtual": false
+   },
+   "com.acme.risk.RiskProfile": {
+    "class": "com.acme.risk.RiskProfile",
+    "extends": [],
+    "label": "risk profile",
+    "members": [
+     {
+      "derivedFrom": [],
+      "id": "com.acme.risk.RiskProfile.riskLevel",
+      "kind": "attribute",
+      "phrases": [
+       {
+        "kind": "navigation",
+        "text": "risk level of <risk profile>"
+       }
+      ],
+      "readonly": true,
+      "type": "int",
+      "virtual": true
+     }
+    ],
+    "virtual": true
+   }
+  },
+  "searchRules": {
+   "check amount": [
+    {
+     "id": "brl-0001",
+     "name": "check amount",
+     "package": "validation",
+     "path": "LoanRules/rules/validation/check amount.brl",
+     "project": "LoanRules",
+     "score": 100,
+     "type": "actionRule"
+    },
+    {
+     "id": "brl-0002",
+     "name": "grade check",
+     "package": "eligibility",
+     "path": "LoanRules/rules/eligibility/grade check.brl",
+     "project": "LoanRules",
+     "score": 1.45,
+     "type": "actionRule"
+    },
+    {
+     "id": "rfl-0001",
+     "name": "main",
+     "package": "",
+     "path": "LoanDS/rules/main.rfl",
+     "project": "LoanDS",
+     "score": 0.94,
+     "type": "ruleflow"
+    }
+   ],
+   "eligibility check": [
+    {
+     "id": "brl-0002",
+     "name": "grade check",
+     "package": "eligibility",
+     "path": "LoanRules/rules/eligibility/grade check.brl",
+     "project": "LoanRules",
+     "score": 1.92,
+     "type": "actionRule"
+    },
+    {
+     "id": "rfl-0001",
+     "name": "main",
+     "package": "",
+     "path": "LoanDS/rules/main.rfl",
+     "project": "LoanDS",
+     "score": 1.5,
+     "type": "ruleflow"
+    },
+    {
+     "id": "brl-0001",
+     "name": "check amount",
+     "package": "validation",
+     "path": "LoanRules/rules/validation/check amount.brl",
+     "project": "LoanRules",
+     "score": 1.31,
+     "type": "actionRule"
+    },
+    {
+     "id": "trl-0001",
+     "name": "score floor",
+     "package": "eligibility.scoring",
+     "path": "LoanRules/rules/eligibility/scoring/score floor.trl",
+     "project": "LoanRules",
+     "score": 0.39,
+     "type": "technicalRule"
+    },
+    {
+     "id": "dta-0001",
+     "name": "dti bands",
+     "package": "eligibility.scoring",
+     "path": "LoanRules/rules/eligibility/scoring/dti bands.dta",
+     "project": "LoanRules",
+     "score": 0.34,
+     "type": "decisionTable"
+    },
+    {
+     "id": "brl-0003",
+     "name": "minimum score",
+     "package": "eligibility.scoring",
+     "path": "LoanRules/rules/eligibility/scoring/minimum score.brl",
+     "project": "LoanRules",
+     "score": 0.26,
+     "type": "actionRule"
+    }
+   ],
+   "grade check": [
+    {
+     "id": "brl-0002",
+     "name": "grade check",
+     "package": "eligibility",
+     "path": "LoanRules/rules/eligibility/grade check.brl",
+     "project": "LoanRules",
+     "score": 100,
+     "type": "actionRule"
+    },
+    {
+     "id": "rfl-0001",
+     "name": "main",
+     "package": "",
+     "path": "LoanDS/rules/main.rfl",
+     "project": "LoanDS",
+     "score": 2.26,
+     "type": "ruleflow"
+    },
+    {
+     "id": "brl-0001",
+     "name": "check amount",
+     "package": "validation",
+     "path": "LoanRules/rules/validation/check amount.brl",
+     "project": "LoanRules",
+     "score": 1.31,
+     "type": "actionRule"
+    }
+   ],
+   "minimum": [
+    {
+     "id": "brl-0003",
+     "name": "minimum score",
+     "package": "eligibility.scoring",
+     "path": "LoanRules/rules/eligibility/scoring/minimum score.brl",
+     "project": "LoanRules",
+     "score": 2.15,
+     "type": "actionRule"
+    }
+   ],
+   "minimum score": [
+    {
+     "id": "brl-0003",
+     "name": "minimum score",
+     "package": "eligibility.scoring",
+     "path": "LoanRules/rules/eligibility/scoring/minimum score.brl",
+     "project": "LoanRules",
+     "score": 100,
+     "type": "actionRule"
+    },
+    {
+     "id": "trl-0001",
+     "name": "score floor",
+     "package": "eligibility.scoring",
+     "path": "LoanRules/rules/eligibility/scoring/score floor.trl",
+     "project": "LoanRules",
+     "score": 0.99,
+     "type": "technicalRule"
+    },
+    {
+     "id": "rfl-0001",
+     "name": "main",
+     "package": "",
+     "path": "LoanDS/rules/main.rfl",
+     "project": "LoanDS",
+     "score": 0.86,
+     "type": "ruleflow"
+    },
+    {
+     "id": "dta-0001",
+     "name": "dti bands",
+     "package": "eligibility.scoring",
+     "path": "LoanRules/rules/eligibility/scoring/dti bands.dta",
+     "project": "LoanRules",
+     "score": 0.74,
+     "type": "decisionTable"
+    }
+   ],
+   "vérification héritée": [
+    {
+     "id": "brl-0004",
+     "name": "vérification héritée",
+     "package": "legacy",
+     "path": "LoanRules/rules/legacy/vérification héritée.brl",
+     "project": "LoanRules",
+     "score": 100,
+     "type": "actionRule"
+    }
+   ]
+  },
+  "validatePhrases": {
+   "A": {
+    "ok": true,
+    "results": [
+     {
+      "ok": true,
+      "phrase": "A",
+      "terms": [
+       {
+        "kind": "navigation",
+        "member": "com.acme.loan.Grade.A",
+        "owner": "com.acme.loan.Grade",
+        "resolved": true,
+        "text": "A",
+        "type": "com.acme.loan.Grade"
+       }
+      ]
+     }
+    ]
+   },
+   "B": {
+    "ok": true,
+    "results": [
+     {
+      "ok": true,
+      "phrase": "B",
+      "terms": [
+       {
+        "kind": "navigation",
+        "member": "com.acme.loan.Grade.B",
+        "owner": "com.acme.loan.Grade",
+        "resolved": true,
+        "text": "B",
+        "type": "com.acme.loan.Grade"
+       }
+      ]
+     }
+    ]
+   },
+   "C": {
+    "ok": true,
+    "results": [
+     {
+      "ok": true,
+      "phrase": "C",
+      "terms": [
+       {
+        "kind": "navigation",
+        "member": "com.acme.loan.Grade.C",
+        "owner": "com.acme.loan.Grade",
+        "resolved": true,
+        "text": "C",
+        "type": "com.acme.loan.Grade"
+       }
+      ]
+     }
+    ]
+   },
+   "add \"Amount too large\" to the messages of 'the loan' ;\n    reject 'the loan' ;": {
+    "ok": true,
+    "results": [
+     {
+      "ok": true,
+      "phrase": "add \"Amount too large\" to the messages of 'the loan' ;\n    reject 'the loan' ;",
+      "terms": [
+       {
+        "kind": "action",
+        "member": "com.acme.loan.Loan.addToMessages(string)",
+        "owner": "com.acme.loan.Loan",
+        "resolved": true,
+        "text": "add <string> to the messages of <loan>"
+       },
+       {
+        "kind": "action",
+        "member": "com.acme.loan.Loan.reject()",
+        "owner": "com.acme.loan.Loan",
+        "resolved": true,
+        "text": "reject <loan>"
+       }
+      ]
+     }
+    ]
+   },
+   "add \"Credit score below 600\" to the messages of 'the loan' ;\n    reject 'the loan' ;": {
+    "ok": true,
+    "results": [
+     {
+      "ok": true,
+      "phrase": "add \"Credit score below 600\" to the messages of 'the loan' ;\n    reject 'the loan' ;",
+      "terms": [
+       {
+        "kind": "action",
+        "member": "com.acme.loan.Loan.addToMessages(string)",
+        "owner": "com.acme.loan.Loan",
+        "resolved": true,
+        "text": "add <string> to the messages of <loan>"
+       },
+       {
+        "kind": "action",
+        "member": "com.acme.loan.Loan.reject()",
+        "owner": "com.acme.loan.Loan",
+        "resolved": true,
+        "text": "reject <loan>"
+       }
+      ]
+     }
+    ]
+   },
+   "add the string to the messages of the loan": {
+    "ok": false,
+    "results": [
+     {
+      "ok": false,
+      "phrase": "add the string to the messages of the loan",
+      "suggestions": {},
+      "terms": [
+       {
+        "kind": "action",
+        "member": "com.acme.loan.Loan.addToMessages(string)",
+        "owner": "com.acme.loan.Loan",
+        "resolved": true,
+        "text": "add <string> to the messages of <loan>"
+       }
+      ],
+      "unknownWords": [
+       "string"
+      ]
+     }
+    ]
+   },
+   "amount of the loan": {
+    "ok": true,
+    "results": [
+     {
+      "ok": true,
+      "phrase": "amount of the loan",
+      "terms": [
+       {
+        "kind": "navigation",
+        "member": "com.acme.loan.Loan.amount",
+        "owner": "com.acme.loan.Loan",
+        "resolved": true,
+        "text": "amount of <loan>",
+        "type": "int"
+       }
+      ]
+     }
+    ]
+   },
+   "borrower of the loan": {
+    "ok": true,
+    "results": [
+     {
+      "ok": true,
+      "phrase": "borrower of the loan",
+      "terms": [
+       {
+        "kind": "navigation",
+        "member": "com.acme.loan.Loan.borrower",
+        "owner": "com.acme.loan.Loan",
+        "resolved": true,
+        "text": "borrower of <loan>",
+        "type": "com.acme.loan.Borrower"
+       }
+      ]
+     }
+    ]
+   },
+   "credit score of the borrower": {
+    "ok": true,
+    "results": [
+     {
+      "ok": true,
+      "phrase": "credit score of the borrower",
+      "terms": [
+       {
+        "kind": "navigation",
+        "member": "com.acme.loan.Borrower.creditScore",
+        "owner": "com.acme.loan.Borrower",
+        "resolved": true,
+        "text": "credit score of <borrower>",
+        "type": "int"
+       }
+      ]
+     }
+    ]
+   },
+   "debt ratio of the borrower": {
+    "ok": true,
+    "results": [
+     {
+      "ok": true,
+      "phrase": "debt ratio of the borrower",
+      "terms": [
+       {
+        "kind": "navigation",
+        "member": "com.acme.loan.Borrower.debtRatio",
+        "owner": "com.acme.loan.Borrower",
+        "resolved": true,
+        "text": "debt ratio of <borrower>",
+        "type": "double",
+        "virtual": true
+       }
+      ]
+     }
+    ]
+   },
+   "grade of the borrower": {
+    "ok": true,
+    "results": [
+     {
+      "ok": true,
+      "phrase": "grade of the borrower",
+      "terms": [
+       {
+        "kind": "navigation",
+        "member": "com.acme.loan.Borrower.grade",
+        "owner": "com.acme.loan.Borrower",
+        "resolved": true,
+        "text": "grade of <borrower>",
+        "type": "com.acme.loan.Grade"
+       }
+      ]
+     }
+    ]
+   },
+   "messages of the loan": {
+    "ok": true,
+    "results": [
+     {
+      "ok": true,
+      "phrase": "messages of the loan",
+      "terms": [
+       {
+        "kind": "navigation",
+        "member": "com.acme.loan.Loan.messages",
+        "owner": "com.acme.loan.Loan",
+        "resolved": true,
+        "text": "messages of <loan>",
+        "type": "java.util.Collection"
+       }
+      ]
+     }
+    ]
+   },
+   "monthly debt of the borrower": {
+    "ok": true,
+    "results": [
+     {
+      "ok": true,
+      "phrase": "monthly debt of the borrower",
+      "terms": [
+       {
+        "kind": "navigation",
+        "member": "com.acme.loan.Borrower.monthlyDebt",
+        "owner": "com.acme.loan.Borrower",
+        "resolved": true,
+        "text": "monthly debt of <borrower>",
+        "type": "double"
+       }
+      ]
+     }
+    ]
+   },
+   "name of the party": {
+    "ok": true,
+    "results": [
+     {
+      "ok": true,
+      "phrase": "name of the party",
+      "terms": [
+       {
+        "kind": "navigation",
+        "member": "com.acme.loan.Party.name",
+        "owner": "com.acme.loan.Party",
+        "resolved": true,
+        "text": "name of <party>",
+        "type": "string"
+       }
+      ]
+     }
+    ]
+   },
+   "reject 'the loan' ;": {
+    "ok": true,
+    "results": [
+     {
+      "ok": true,
+      "phrase": "reject 'the loan' ;",
+      "terms": [
+       {
+        "kind": "action",
+        "member": "com.acme.loan.Loan.reject()",
+        "owner": "com.acme.loan.Loan",
+        "resolved": true,
+        "text": "reject <loan>"
+       }
+      ]
+     }
+    ]
+   },
+   "reject the loan": {
+    "ok": true,
+    "results": [
+     {
+      "ok": true,
+      "phrase": "reject the loan",
+      "terms": [
+       {
+        "kind": "action",
+        "member": "com.acme.loan.Loan.reject()",
+        "owner": "com.acme.loan.Loan",
+        "resolved": true,
+        "text": "reject <loan>"
+       }
+      ]
+     }
+    ]
+   },
+   "score band of the loan": {
+    "ok": true,
+    "results": [
+     {
+      "ok": true,
+      "phrase": "score band of the loan",
+      "terms": [
+       {
+        "kind": "navigation",
+        "member": "com.acme.loan.Loan.scoreBand",
+        "owner": "com.acme.loan.Loan",
+        "resolved": true,
+        "text": "score band of <loan>",
+        "type": "string"
+       }
+      ]
+     }
+    ]
+   },
+   "set the credit score of the borrower to the credit score": {
+    "ok": false,
+    "results": [
+     {
+      "ok": false,
+      "phrase": "set the credit score of the borrower to the credit score",
+      "suggestions": {
+       "credit": [
+        "credit score of <borrower>",
+        "set the credit score of <borrower> to <credit score>"
+       ],
+       "score": [
+        "scored",
+        "score band of <loan>",
+        "set the score band of <loan> to <score band>"
+       ]
+      },
+      "terms": [
+       {
+        "kind": "action",
+        "member": "com.acme.loan.Borrower.creditScore",
+        "owner": "com.acme.loan.Borrower",
+        "resolved": true,
+        "text": "set the credit score of <borrower> to <credit score>"
+       }
+      ],
+      "unknownWords": [
+       "credit",
+       "score"
+      ]
+     }
+    ]
+   },
+   "set the score band of 'the loan' to <a string>": {
+    "ok": true,
+    "results": [
+     {
+      "ok": true,
+      "phrase": "set the score band of 'the loan' to <a string>",
+      "terms": [
+       {
+        "kind": "action",
+        "member": "com.acme.loan.Loan.scoreBand",
+        "owner": "com.acme.loan.Loan",
+        "resolved": true,
+        "text": "set the score band of <loan> to <score band>"
+       }
+      ]
+     }
+    ]
+   },
+   "set the score band of the loan to the score band": {
+    "ok": false,
+    "results": [
+     {
+      "ok": false,
+      "phrase": "set the score band of the loan to the score band",
+      "suggestions": {
+       "band": [
+        "score band of <loan>",
+        "set the score band of <loan> to <score band>"
+       ],
+       "score": [
+        "scored",
+        "score band of <loan>",
+        "set the score band of <loan> to <score band>"
+       ]
+      },
+      "terms": [
+       {
+        "kind": "action",
+        "member": "com.acme.loan.Loan.scoreBand",
+        "owner": "com.acme.loan.Loan",
+        "resolved": true,
+        "text": "set the score band of <loan> to <score band>"
+       }
+      ],
+      "unknownWords": [
+       "score",
+       "band"
+      ]
+     }
+    ]
+   },
+   "the amount of 'the loan' is more than 1000000": {
+    "ok": true,
+    "results": [
+     {
+      "ok": true,
+      "phrase": "the amount of 'the loan' is more than 1000000",
+      "terms": [
+       {
+        "kind": "navigation",
+        "member": "com.acme.loan.Loan.amount",
+        "owner": "com.acme.loan.Loan",
+        "resolved": true,
+        "text": "amount of <loan>",
+        "type": "int"
+       }
+      ]
+     }
+    ]
+   },
+   "the borrower has a score above the int": {
+    "ok": false,
+    "results": [
+     {
+      "ok": false,
+      "phrase": "the borrower has a score above the int",
+      "suggestions": {},
+      "terms": [
+       {
+        "kind": "navigation",
+        "member": "com.acme.loan.Borrower.hasScoreAbove(int)",
+        "owner": "com.acme.loan.Borrower",
+        "resolved": true,
+        "text": "<borrower> has a score above <int>",
+        "type": "boolean",
+        "virtual": true
+       }
+      ],
+      "unknownWords": [
+       "int"
+      ]
+     }
+    ]
+   },
+   "the borrower is frozen": {
+    "ok": true,
+    "results": [
+     {
+      "ok": true,
+      "phrase": "the borrower is frozen",
+      "terms": [
+       {
+        "kind": "navigation",
+        "member": "com.acme.loan.Borrower.frozen",
+        "owner": "com.acme.loan.Borrower",
+        "resolved": true,
+        "text": "<borrower> is frozen",
+        "type": "boolean"
+       }
+      ]
+     }
+    ]
+   },
+   "the colour of the moon is blue": {
+    "ok": false,
+    "results": [
+     {
+      "note": "No vocabulary term found in this phrase.",
+      "ok": false,
+      "phrase": "the colour of the moon is blue",
+      "suggestions": {},
+      "terms": [],
+      "unknownWords": [
+       "colour",
+       "moon",
+       "blue"
+      ]
+     }
+    ]
+   },
+   "the credit score of 'the applicant' is less than 600\n    and the name of 'the applicant' is not null": {
+    "ok": false,
+    "results": [
+     {
+      "ok": false,
+      "phrase": "the credit score of 'the applicant' is less than 600\n    and the name of 'the applicant' is not null",
+      "terms": [
+       {
+        "kind": "navigation",
+        "member": "com.acme.loan.Borrower.creditScore",
+        "owner": "com.acme.loan.Borrower",
+        "resolved": false,
+        "text": "credit score of <borrower>",
+        "type": "int"
+       },
+       {
+        "kind": "navigation",
+        "member": "com.acme.loan.Party.name",
+        "owner": "com.acme.loan.Party",
+        "resolved": false,
+        "text": "name of <party>",
+        "type": "string"
+       }
+      ],
+      "unknownVariables": [
+       "the applicant",
+       "the applicant"
+      ],
+      "untyped": [
+       "''the applicant'' in \"credit score of <borrower>\" could not be typed",
+       "''the applicant'' in \"name of <party>\" could not be typed"
+      ]
+     }
+    ]
+   },
+   "the debt ratio of 'the borrower' is at least <min> and less than <max>": {
+    "ok": true,
+    "results": [
+     {
+      "ok": true,
+      "phrase": "the debt ratio of 'the borrower' is at least <min> and less than <max>",
+      "terms": [
+       {
+        "kind": "navigation",
+        "member": "com.acme.loan.Borrower.debtRatio",
+        "owner": "com.acme.loan.Borrower",
+        "resolved": true,
+        "text": "debt ratio of <borrower>",
+        "type": "double",
+        "virtual": true
+       }
+      ]
+     }
+    ]
+   },
+   "the grade of 'the borrower' is C": {
+    "ok": true,
+    "results": [
+     {
+      "ok": true,
+      "phrase": "the grade of 'the borrower' is C",
+      "terms": [
+       {
+        "kind": "navigation",
+        "member": "com.acme.loan.Borrower.grade",
+        "owner": "com.acme.loan.Borrower",
+        "resolved": true,
+        "text": "grade of <borrower>",
+        "type": "com.acme.loan.Grade"
+       },
+       {
+        "kind": "navigation",
+        "member": "com.acme.loan.Grade.C",
+        "owner": "com.acme.loan.Grade",
+        "resolved": true,
+        "text": "C",
+        "type": "com.acme.loan.Grade"
+       }
+      ]
+     }
+    ]
+   },
+   "the loan is approved": {
+    "ok": true,
+    "results": [
+     {
+      "ok": true,
+      "phrase": "the loan is approved",
+      "terms": [
+       {
+        "kind": "navigation",
+        "member": "com.acme.loan.Loan.approved",
+        "owner": "com.acme.loan.Loan",
+        "resolved": true,
+        "text": "<loan> is approved",
+        "type": "boolean"
+       }
+      ]
+     }
+    ]
+   },
+   "the yearly income of 'the borrower' is less than 1000": {
+    "ok": true,
+    "results": [
+     {
+      "ok": true,
+      "phrase": "the yearly income of 'the borrower' is less than 1000",
+      "terms": [
+       {
+        "kind": "navigation",
+        "member": "com.acme.loan.Borrower.yearlyIncome",
+        "owner": "com.acme.loan.Borrower",
+        "resolved": true,
+        "text": "yearly income of <borrower>",
+        "type": "int"
+       }
+      ]
+     }
+    ]
+   },
+   "yearly income of the borrower": {
+    "ok": true,
+    "results": [
+     {
+      "ok": true,
+      "phrase": "yearly income of the borrower",
+      "terms": [
+       {
+        "kind": "navigation",
+        "member": "com.acme.loan.Borrower.yearlyIncome",
+        "owner": "com.acme.loan.Borrower",
+        "resolved": true,
+        "text": "yearly income of <borrower>",
+        "type": "int"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
  "decisionService": "LoanDS",
  "derived": {
   "decisionServices": {

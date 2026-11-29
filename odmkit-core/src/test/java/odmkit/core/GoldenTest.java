@@ -32,15 +32,44 @@ class GoldenTest {
   @MethodSource("cases")
   void modelMatchesGolden(String golden, String folder) throws Exception {
     JsonNode expected = ModelExporter.JSON.readTree(Files.readString(ROOT.resolve("golden").resolve(golden)));
-    JsonNode actual = ModelExporter.export(Indexer.build(ROOT.resolve(folder)));
+    Indexer.Built built = Indexer.build(ROOT.resolve(folder));
+    JsonNode actual = ModelExporter.export(built);
     List<String> diffs = new ArrayList<>();
     for (String key : List.of("decisionService", "projects", "skipped", "model"))
       diff(key, ModelExporter.canonical(expected.path(key)), actual.path(key), diffs);
+    JsonNode derived = ModelExporter.derived(KnowledgeBase.of(built), ROOT.resolve("fixtures").toString());
+    diff("derived", ModelExporter.canonical(expected.path("derived")), derived, diffs);
+    assertTrue(expected.has("derived"), "golden has derived answers");
+    KnowledgeBase kb = KnowledgeBase.of(built);
+    JsonNode answers = expected.path("answers");
+    for (String section : List.of("getArtifact", "findTerms", "validatePhrases", "findChangeCandidates", "searchRules", "listTerms")) {
+      for (Map.Entry<String, JsonNode> q : answers.path(section).properties()) {
+        String key = q.getKey();
+        JsonNode got =
+            switch (section) {
+              case "getArtifact" -> strip(kb.getArtifact(key, null));
+              case "findTerms" -> strip(kb.findTerms(key, null));
+              case "validatePhrases" -> strip(kb.validatePhrases(List.of(key)));
+              case "findChangeCandidates" -> strip(kb.findChangeCandidates(key.isEmpty() ? List.of() : List.of(key.split(" \\| ", -1)), key.replace(" | ", " "), null));
+              case "searchRules" -> kb.searchRules(key, 10);
+              default -> strip(key.isEmpty() ? kb.listTerms(null, null, null) : kb.listTerms(key, null, null));
+            };
+        diff(section + "[" + key + "]", ModelExporter.canonical(q.getValue()), ModelExporter.canonical(got), diffs);
+      }
+    }
+    assertTrue(derived.path("runs").size() == expected.path("derived").path("runs").size(), "same rules answered");
+    assertTrue(derived.path("impact").size() == expected.path("derived").path("impact").size(), "same members answered");
     assertTrue(diffs.isEmpty(), diffs.size() + " differences:\n" + String.join("\n", diffs.subList(0, Math.min(40, diffs.size()))));
+  }
+
+  static JsonNode strip(tools.jackson.databind.node.ObjectNode node) {
+    node.remove("checked");
+    return node;
   }
 
   static void diff(String path, JsonNode a, JsonNode b, List<String> out) {
     if (a.equals(b)) return;
+    if (a.isNumber() && b.isNumber() && a.asDouble() == b.asDouble()) return;
     if (a.isObject() && b.isObject()) {
       java.util.TreeSet<String> keys = new java.util.TreeSet<>();
       for (Map.Entry<String, JsonNode> e : a.properties()) keys.add(e.getKey());

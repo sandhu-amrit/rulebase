@@ -1,4 +1,2077 @@
 {
+ "answers": {
+  "findChangeCandidates": {
+   "age | nom | client": {
+    "add": [
+     {
+      "operations": [],
+      "package": "eligibilite",
+      "selectedBy": [
+       "ruleflow 'principal' task 'eligibilite'"
+      ],
+      "similarRules": [
+       {
+        "id": "r-2",
+        "name": "client mineur",
+        "package": "eligibilite",
+        "path": "Credit/règles/eligibilite/client mineur.brl",
+        "project": "Credit",
+        "type": "actionRule"
+       },
+       {
+        "id": "r-1",
+        "name": "duree trop longue",
+        "package": "eligibilite",
+        "path": "Credit/règles/eligibilite/duree trop longue.brl",
+        "project": "Credit",
+        "type": "actionRule"
+       }
+      ]
+     }
+    ],
+    "modify": [
+     {
+      "coverage": "2/3 terms",
+      "id": "r-2",
+      "name": "client mineur",
+      "package": "eligibilite",
+      "path": "Credit/règles/eligibilite/client mineur.brl",
+      "project": "Credit",
+      "reasons": [
+       "conditions uses \"âge du 'le client'\"",
+       "definitions uses \"client\""
+      ],
+      "runs": [
+       "ruleflow 'principal' task 'eligibilite'"
+      ],
+      "type": "actionRule"
+     },
+     {
+      "coverage": "2/3 terms",
+      "id": "r-1",
+      "name": "duree trop longue",
+      "package": "eligibilite",
+      "path": "Credit/règles/eligibilite/duree trop longue.brl",
+      "project": "Credit",
+      "reasons": [
+       "else uses \"assigner l'âge du client de 'la demande' à 30\"",
+       "else uses \"client\""
+      ],
+      "runs": [
+       "ruleflow 'principal' task 'eligibilite'"
+      ],
+      "type": "actionRule"
+     }
+    ],
+    "requested": [
+     {
+      "resolvedTo": [
+       "banque.Client.age"
+      ],
+      "term": "age",
+      "via": "term words"
+     },
+     {
+      "resolvedTo": [
+       "banque.Client.nom"
+      ],
+      "term": "nom",
+      "via": "term words"
+     },
+     {
+      "resolvedTo": [
+       "banque.Client"
+      ],
+      "term": "client",
+      "via": "concept"
+     }
+    ],
+    "vocabularyGaps": []
+   },
+   "ajouter the string aux motifs the rapport": {
+    "add": [],
+    "modify": [],
+    "requested": [],
+    "vocabularyGaps": [
+     {
+      "closest": [
+       "ajouter <string> aux motifs <rapport>",
+       "rapport",
+       "le rapport"
+      ],
+      "meaning": "not in the vocabulary: a BOM change is needed before a rule can use it",
+      "term": "ajouter the string aux motifs the rapport",
+      "why": "unknown words: string"
+     }
+    ]
+   },
+   "assigner l'âge the client à the âge": {
+    "add": [],
+    "modify": [],
+    "requested": [],
+    "vocabularyGaps": [
+     {
+      "closest": [
+       "assigner l'âge <client> à <âge>",
+       "âge <client>",
+       "client"
+      ],
+      "meaning": "not in the vocabulary: a BOM change is needed before a rule can use it",
+      "term": "assigner l'âge the client à the âge",
+      "why": "unknown words: age"
+     }
+    ]
+   },
+   "client the demande": {
+    "add": [
+     {
+      "operations": [],
+      "package": "eligibilite",
+      "selectedBy": [
+       "ruleflow 'principal' task 'eligibilite'"
+      ],
+      "similarRules": [
+       {
+        "id": "r-2",
+        "name": "client mineur",
+        "package": "eligibilite",
+        "path": "Credit/règles/eligibilite/client mineur.brl",
+        "project": "Credit",
+        "type": "actionRule"
+       },
+       {
+        "id": "r-1",
+        "name": "duree trop longue",
+        "package": "eligibilite",
+        "path": "Credit/règles/eligibilite/duree trop longue.brl",
+        "project": "Credit",
+        "type": "actionRule"
+       }
+      ]
+     }
+    ],
+    "modify": [
+     {
+      "coverage": "1/1 terms",
+      "id": "r-2",
+      "name": "client mineur",
+      "package": "eligibilite",
+      "path": "Credit/règles/eligibilite/client mineur.brl",
+      "project": "Credit",
+      "reasons": [
+       "definitions uses \"client de 'la demande'\""
+      ],
+      "runs": [
+       "ruleflow 'principal' task 'eligibilite'"
+      ],
+      "type": "actionRule"
+     },
+     {
+      "coverage": "1/1 terms",
+      "id": "r-1",
+      "name": "duree trop longue",
+      "package": "eligibilite",
+      "path": "Credit/règles/eligibilite/duree trop longue.brl",
+      "project": "Credit",
+      "reasons": [
+       "else uses \"client de 'la demande'\""
+      ],
+      "runs": [
+       "ruleflow 'principal' task 'eligibilite'"
+      ],
+      "type": "actionRule"
+     }
+    ],
+    "requested": [
+     {
+      "resolvedTo": [
+       "banque.Demande.client"
+      ],
+      "term": "client the demande",
+      "via": "phrase text"
+     }
+    ],
+    "vocabularyGaps": []
+   },
+   "dans the rapport, rejeter la demande avec le message the string": {
+    "add": [],
+    "modify": [],
+    "requested": [],
+    "vocabularyGaps": [
+     {
+      "closest": [
+       "dans <rapport>, rejeter la demande avec le message <string>",
+       "le rapport",
+       "la demande"
+      ],
+      "meaning": "not in the vocabulary: a BOM change is needed before a rule can use it",
+      "term": "dans the rapport, rejeter la demande avec le message the string",
+      "why": "unknown words: string"
+     }
+    ]
+   },
+   "duree mois the demande": {
+    "add": [
+     {
+      "operations": [],
+      "package": "eligibilite",
+      "selectedBy": [
+       "ruleflow 'principal' task 'eligibilite'"
+      ],
+      "similarRules": [
+       {
+        "id": "r-1",
+        "name": "duree trop longue",
+        "package": "eligibilite",
+        "path": "Credit/règles/eligibilite/duree trop longue.brl",
+        "project": "Credit",
+        "type": "actionRule"
+       }
+      ]
+     }
+    ],
+    "modify": [
+     {
+      "coverage": "1/1 terms",
+      "id": "r-1",
+      "name": "duree trop longue",
+      "package": "eligibilite",
+      "path": "Credit/règles/eligibilite/duree trop longue.brl",
+      "project": "Credit",
+      "reasons": [
+       "conditions uses \"duree mois de 'la demande'\""
+      ],
+      "runs": [
+       "ruleflow 'principal' task 'eligibilite'"
+      ],
+      "type": "actionRule"
+     }
+    ],
+    "requested": [
+     {
+      "resolvedTo": [
+       "banque.Demande.dureeMois"
+      ],
+      "term": "duree mois the demande",
+      "via": "phrase text"
+     }
+    ],
+    "vocabularyGaps": []
+   },
+   "montant the demande": {
+    "add": [
+     {
+      "operations": [],
+      "package": "output",
+      "selectedBy": [
+       "ruleflow 'sorties' task 'output'"
+      ],
+      "similarRules": [
+       {
+        "id": "r-4",
+        "name": "montant eleve",
+        "package": "output",
+        "path": "Credit/règles/output/montant eleve.brl",
+        "project": "Credit",
+        "type": "actionRule"
+       }
+      ]
+     }
+    ],
+    "modify": [
+     {
+      "coverage": "1/1 terms",
+      "id": "r-4",
+      "name": "montant eleve",
+      "package": "output",
+      "path": "Credit/règles/output/montant eleve.brl",
+      "project": "Credit",
+      "reasons": [
+       "conditions uses \"montant de 'la demande'\""
+      ],
+      "runs": [
+       "ruleflow 'sorties' task 'output'; called as a subflow from ruleflow 'principal' task 'sorties'; no decision operation runs the calling ruleflow"
+      ],
+      "type": "actionRule"
+     }
+    ],
+    "requested": [
+     {
+      "resolvedTo": [
+       "banque.Demande.montant"
+      ],
+      "term": "montant the demande",
+      "via": "phrase text"
+     }
+    ],
+    "vocabularyGaps": []
+   },
+   "nom the client": {
+    "add": [
+     {
+      "operations": [],
+      "package": "eligibilite",
+      "selectedBy": [
+       "ruleflow 'principal' task 'eligibilite'"
+      ],
+      "similarRules": [],
+      "warning": "no existing rule uses these terms; this is a package a ruleflow runs"
+     },
+     {
+      "operations": [],
+      "package": "output",
+      "selectedBy": [
+       "ruleflow 'sorties' task 'output'"
+      ],
+      "similarRules": [],
+      "warning": "no existing rule uses these terms; this is a package a ruleflow runs"
+     }
+    ],
+    "modify": [],
+    "requested": [
+     {
+      "resolvedTo": [
+       "banque.Client.nom"
+      ],
+      "term": "nom the client",
+      "via": "phrase text"
+     }
+    ],
+    "vocabularyGaps": []
+   },
+   "something that is not there": {
+    "add": [],
+    "modify": [],
+    "requested": [],
+    "vocabularyGaps": [
+     {
+      "closest": [],
+      "meaning": "not in the vocabulary: a BOM change is needed before a rule can use it",
+      "term": "something that is not there"
+     }
+    ]
+   },
+   "âge the client": {
+    "add": [
+     {
+      "operations": [],
+      "package": "eligibilite",
+      "selectedBy": [
+       "ruleflow 'principal' task 'eligibilite'"
+      ],
+      "similarRules": [
+       {
+        "id": "r-2",
+        "name": "client mineur",
+        "package": "eligibilite",
+        "path": "Credit/règles/eligibilite/client mineur.brl",
+        "project": "Credit",
+        "type": "actionRule"
+       },
+       {
+        "id": "r-1",
+        "name": "duree trop longue",
+        "package": "eligibilite",
+        "path": "Credit/règles/eligibilite/duree trop longue.brl",
+        "project": "Credit",
+        "type": "actionRule"
+       }
+      ]
+     }
+    ],
+    "modify": [
+     {
+      "coverage": "1/1 terms",
+      "id": "r-2",
+      "name": "client mineur",
+      "package": "eligibilite",
+      "path": "Credit/règles/eligibilite/client mineur.brl",
+      "project": "Credit",
+      "reasons": [
+       "conditions uses \"âge du 'le client'\""
+      ],
+      "runs": [
+       "ruleflow 'principal' task 'eligibilite'"
+      ],
+      "type": "actionRule"
+     },
+     {
+      "coverage": "1/1 terms",
+      "id": "r-1",
+      "name": "duree trop longue",
+      "package": "eligibilite",
+      "path": "Credit/règles/eligibilite/duree trop longue.brl",
+      "project": "Credit",
+      "reasons": [
+       "else uses \"assigner l'âge du client de 'la demande' à 30\""
+      ],
+      "runs": [
+       "ruleflow 'principal' task 'eligibilite'"
+      ],
+      "type": "actionRule"
+     }
+    ],
+    "requested": [
+     {
+      "resolvedTo": [
+       "banque.Client.age"
+      ],
+      "term": "âge the client",
+      "via": "phrase text"
+     }
+    ],
+    "vocabularyGaps": []
+   }
+  },
+  "findTerms": {
+   "age": {
+    "glossary": [],
+    "query": "age",
+    "terms": [
+     {
+      "kind": "navigation",
+      "member": "banque.Client.age",
+      "score": 3.14,
+      "text": "âge <client>",
+      "type": "int"
+     },
+     {
+      "kind": "action",
+      "member": "banque.Client.age",
+      "score": 2.31,
+      "text": "assigner l'âge <client> à <âge>",
+      "type": "int"
+     }
+    ]
+   },
+   "ajouter the string aux motifs the rapport": {
+    "glossary": [],
+    "query": "ajouter the string aux motifs the rapport",
+    "terms": [
+     {
+      "kind": "action",
+      "member": "banque.Rapport.ajouterMotif(string)",
+      "score": 11.27,
+      "text": "ajouter <string> aux motifs <rapport>",
+      "type": "void"
+     },
+     {
+      "class": "banque.Rapport",
+      "kind": "concept",
+      "score": 2.09,
+      "text": "rapport"
+     },
+     {
+      "class": "banque.Rapport",
+      "kind": "parameter",
+      "score": 1.99,
+      "text": "le rapport"
+     },
+     {
+      "kind": "action",
+      "member": "banque.Rapport.rejeter(string)",
+      "score": 0.71,
+      "text": "dans <rapport>, rejeter la demande avec le message <string>",
+      "type": "void"
+     }
+    ]
+   },
+   "ajouterMotif": {
+    "glossary": [],
+    "note": "No term matched. Try other words, or browse with list_terms: if a term is not listed there, it is not in the vocabulary.",
+    "query": "ajouterMotif",
+    "terms": []
+   },
+   "assigner l'âge the client à the âge": {
+    "glossary": [],
+    "query": "assigner l'âge the client à the âge",
+    "terms": [
+     {
+      "kind": "action",
+      "member": "banque.Client.age",
+      "score": 10.11,
+      "text": "assigner l'âge <client> à <âge>",
+      "type": "int"
+     },
+     {
+      "kind": "navigation",
+      "member": "banque.Client.age",
+      "score": 4.15,
+      "text": "âge <client>",
+      "type": "int"
+     },
+     {
+      "class": "banque.Client",
+      "kind": "concept",
+      "score": 1.72,
+      "text": "client"
+     },
+     {
+      "kind": "navigation",
+      "member": "banque.Demande.client",
+      "score": 1.7,
+      "text": "client <demande>",
+      "type": "banque.Client"
+     },
+     {
+      "kind": "navigation",
+      "member": "banque.Client.nom",
+      "score": 1.01,
+      "text": "nom <client>",
+      "type": "string"
+     }
+    ]
+   },
+   "clien": {
+    "glossary": [],
+    "query": "clien",
+    "terms": [
+     {
+      "class": "banque.Client",
+      "kind": "concept",
+      "matched": [
+       "clien→client"
+      ],
+      "score": 1.2,
+      "text": "client"
+     },
+     {
+      "kind": "navigation",
+      "matched": [
+       "clien→client"
+      ],
+      "member": "banque.Demande.client",
+      "score": 1.19,
+      "text": "client <demande>",
+      "type": "banque.Client"
+     },
+     {
+      "kind": "navigation",
+      "matched": [
+       "clien→client"
+      ],
+      "member": "banque.Client.age",
+      "score": 0.71,
+      "text": "âge <client>",
+      "type": "int"
+     },
+     {
+      "kind": "navigation",
+      "matched": [
+       "clien→client"
+      ],
+      "member": "banque.Client.nom",
+      "score": 0.71,
+      "text": "nom <client>",
+      "type": "string"
+     },
+     {
+      "kind": "action",
+      "matched": [
+       "clien→client"
+      ],
+      "member": "banque.Client.age",
+      "score": 0.63,
+      "text": "assigner l'âge <client> à <âge>",
+      "type": "int"
+     }
+    ]
+   },
+   "client": {
+    "glossary": [],
+    "query": "client",
+    "terms": [
+     {
+      "class": "banque.Client",
+      "kind": "concept",
+      "score": 1.72,
+      "text": "client"
+     },
+     {
+      "kind": "navigation",
+      "member": "banque.Demande.client",
+      "score": 1.7,
+      "text": "client <demande>",
+      "type": "banque.Client"
+     },
+     {
+      "kind": "navigation",
+      "member": "banque.Client.age",
+      "score": 1.01,
+      "text": "âge <client>",
+      "type": "int"
+     },
+     {
+      "kind": "navigation",
+      "member": "banque.Client.nom",
+      "score": 1.01,
+      "text": "nom <client>",
+      "type": "string"
+     },
+     {
+      "kind": "action",
+      "member": "banque.Client.age",
+      "score": 0.9,
+      "text": "assigner l'âge <client> à <âge>",
+      "type": "int"
+     }
+    ]
+   },
+   "client the demande": {
+    "glossary": [],
+    "query": "client the demande",
+    "terms": [
+     {
+      "kind": "navigation",
+      "member": "banque.Demande.client",
+      "score": 2.54,
+      "text": "client <demande>",
+      "type": "banque.Client"
+     },
+     {
+      "class": "banque.Client",
+      "kind": "concept",
+      "score": 1.72,
+      "text": "client"
+     },
+     {
+      "class": "banque.Demande",
+      "kind": "concept",
+      "score": 1.41,
+      "text": "demande"
+     },
+     {
+      "class": "banque.Demande",
+      "kind": "parameter",
+      "score": 1.34,
+      "text": "la demande"
+     },
+     {
+      "kind": "navigation",
+      "member": "banque.Client.age",
+      "score": 1.01,
+      "text": "âge <client>",
+      "type": "int"
+     },
+     {
+      "kind": "navigation",
+      "member": "banque.Client.nom",
+      "score": 1.01,
+      "text": "nom <client>",
+      "type": "string"
+     },
+     {
+      "kind": "action",
+      "member": "banque.Rapport.rejeter(string)",
+      "score": 0.92,
+      "text": "dans <rapport>, rejeter la demande avec le message <string>",
+      "type": "void"
+     },
+     {
+      "kind": "action",
+      "member": "banque.Client.age",
+      "score": 0.9,
+      "text": "assigner l'âge <client> à <âge>",
+      "type": "int"
+     },
+     {
+      "kind": "navigation",
+      "member": "banque.Demande.montant",
+      "score": 0.83,
+      "text": "montant <demande>",
+      "type": "double"
+     },
+     {
+      "kind": "navigation",
+      "member": "banque.Demande.dureeMois",
+      "score": 0.67,
+      "text": "duree mois <demande>",
+      "type": "int"
+     }
+    ]
+   },
+   "dans the rapport, rejeter la demande avec le message the string": {
+    "glossary": [],
+    "query": "dans the rapport, rejeter la demande avec le message the string",
+    "terms": [
+     {
+      "kind": "action",
+      "member": "banque.Rapport.rejeter(string)",
+      "score": 17.1,
+      "text": "dans <rapport>, rejeter la demande avec le message <string>",
+      "type": "void"
+     },
+     {
+      "class": "banque.Rapport",
+      "kind": "parameter",
+      "score": 4.81,
+      "text": "le rapport"
+     },
+     {
+      "class": "banque.Demande",
+      "kind": "parameter",
+      "score": 4.16,
+      "text": "la demande"
+     },
+     {
+      "class": "banque.Rapport",
+      "kind": "concept",
+      "score": 2.09,
+      "text": "rapport"
+     },
+     {
+      "class": "banque.Demande",
+      "kind": "concept",
+      "score": 1.41,
+      "text": "demande"
+     },
+     {
+      "kind": "action",
+      "member": "banque.Rapport.ajouterMotif(string)",
+      "score": 0.9,
+      "text": "ajouter <string> aux motifs <rapport>",
+      "type": "void"
+     },
+     {
+      "kind": "navigation",
+      "member": "banque.Demande.client",
+      "score": 0.83,
+      "text": "client <demande>",
+      "type": "banque.Client"
+     },
+     {
+      "kind": "navigation",
+      "member": "banque.Demande.montant",
+      "score": 0.83,
+      "text": "montant <demande>",
+      "type": "double"
+     },
+     {
+      "kind": "navigation",
+      "member": "banque.Demande.dureeMois",
+      "score": 0.67,
+      "text": "duree mois <demande>",
+      "type": "int"
+     }
+    ]
+   },
+   "debt ratio": {
+    "glossary": [],
+    "note": "No term matched. Try other words, or browse with list_terms: if a term is not listed there, it is not in the vocabulary.",
+    "query": "debt ratio",
+    "terms": []
+   },
+   "demand": {
+    "glossary": [],
+    "query": "demand",
+    "terms": [
+     {
+      "class": "banque.Demande",
+      "kind": "concept",
+      "score": 1.41,
+      "text": "demande"
+     },
+     {
+      "class": "banque.Demande",
+      "kind": "parameter",
+      "score": 1.34,
+      "text": "la demande"
+     },
+     {
+      "kind": "action",
+      "member": "banque.Rapport.rejeter(string)",
+      "score": 0.92,
+      "text": "dans <rapport>, rejeter la demande avec le message <string>",
+      "type": "void"
+     },
+     {
+      "kind": "navigation",
+      "member": "banque.Demande.client",
+      "score": 0.83,
+      "text": "client <demande>",
+      "type": "banque.Client"
+     },
+     {
+      "kind": "navigation",
+      "member": "banque.Demande.montant",
+      "score": 0.83,
+      "text": "montant <demande>",
+      "type": "double"
+     },
+     {
+      "kind": "navigation",
+      "member": "banque.Demande.dureeMois",
+      "score": 0.67,
+      "text": "duree mois <demande>",
+      "type": "int"
+     }
+    ]
+   },
+   "demande": {
+    "glossary": [],
+    "query": "demande",
+    "terms": [
+     {
+      "class": "banque.Demande",
+      "kind": "concept",
+      "score": 1.41,
+      "text": "demande"
+     },
+     {
+      "class": "banque.Demande",
+      "kind": "parameter",
+      "score": 1.34,
+      "text": "la demande"
+     },
+     {
+      "kind": "action",
+      "member": "banque.Rapport.rejeter(string)",
+      "score": 0.92,
+      "text": "dans <rapport>, rejeter la demande avec le message <string>",
+      "type": "void"
+     },
+     {
+      "kind": "navigation",
+      "member": "banque.Demande.client",
+      "score": 0.83,
+      "text": "client <demande>",
+      "type": "banque.Client"
+     },
+     {
+      "kind": "navigation",
+      "member": "banque.Demande.montant",
+      "score": 0.83,
+      "text": "montant <demande>",
+      "type": "double"
+     },
+     {
+      "kind": "navigation",
+      "member": "banque.Demande.dureeMois",
+      "score": 0.67,
+      "text": "duree mois <demande>",
+      "type": "int"
+     }
+    ]
+   },
+   "duree mois the demande": {
+    "glossary": [],
+    "query": "duree mois the demande",
+    "terms": [
+     {
+      "kind": "navigation",
+      "member": "banque.Demande.dureeMois",
+      "score": 8.21,
+      "text": "duree mois <demande>",
+      "type": "int"
+     },
+     {
+      "class": "banque.Demande",
+      "kind": "concept",
+      "score": 1.41,
+      "text": "demande"
+     },
+     {
+      "class": "banque.Demande",
+      "kind": "parameter",
+      "score": 1.34,
+      "text": "la demande"
+     },
+     {
+      "kind": "action",
+      "member": "banque.Rapport.rejeter(string)",
+      "score": 0.92,
+      "text": "dans <rapport>, rejeter la demande avec le message <string>",
+      "type": "void"
+     },
+     {
+      "kind": "navigation",
+      "member": "banque.Demande.client",
+      "score": 0.83,
+      "text": "client <demande>",
+      "type": "banque.Client"
+     },
+     {
+      "kind": "navigation",
+      "member": "banque.Demande.montant",
+      "score": 0.83,
+      "text": "montant <demande>",
+      "type": "double"
+     }
+    ]
+   },
+   "dureeMois": {
+    "glossary": [],
+    "note": "No term matched. Try other words, or browse with list_terms: if a term is not listed there, it is not in the vocabulary.",
+    "query": "dureeMois",
+    "terms": []
+   },
+   "montant": {
+    "glossary": [],
+    "query": "montant",
+    "terms": [
+     {
+      "kind": "navigation",
+      "member": "banque.Demande.montant",
+      "score": 4.07,
+      "text": "montant <demande>",
+      "type": "double"
+     }
+    ]
+   },
+   "montant the demande": {
+    "glossary": [],
+    "query": "montant the demande",
+    "terms": [
+     {
+      "kind": "navigation",
+      "member": "banque.Demande.montant",
+      "score": 4.9,
+      "text": "montant <demande>",
+      "type": "double"
+     },
+     {
+      "class": "banque.Demande",
+      "kind": "concept",
+      "score": 1.41,
+      "text": "demande"
+     },
+     {
+      "class": "banque.Demande",
+      "kind": "parameter",
+      "score": 1.34,
+      "text": "la demande"
+     },
+     {
+      "kind": "action",
+      "member": "banque.Rapport.rejeter(string)",
+      "score": 0.92,
+      "text": "dans <rapport>, rejeter la demande avec le message <string>",
+      "type": "void"
+     },
+     {
+      "kind": "navigation",
+      "member": "banque.Demande.client",
+      "score": 0.83,
+      "text": "client <demande>",
+      "type": "banque.Client"
+     },
+     {
+      "kind": "navigation",
+      "member": "banque.Demande.dureeMois",
+      "score": 0.67,
+      "text": "duree mois <demande>",
+      "type": "int"
+     }
+    ]
+   },
+   "nom": {
+    "glossary": [],
+    "query": "nom",
+    "terms": [
+     {
+      "kind": "navigation",
+      "member": "banque.Client.nom",
+      "score": 4.07,
+      "text": "nom <client>",
+      "type": "string"
+     }
+    ]
+   },
+   "nom the client": {
+    "glossary": [],
+    "query": "nom the client",
+    "terms": [
+     {
+      "kind": "navigation",
+      "member": "banque.Client.nom",
+      "score": 5.09,
+      "text": "nom <client>",
+      "type": "string"
+     },
+     {
+      "class": "banque.Client",
+      "kind": "concept",
+      "score": 1.72,
+      "text": "client"
+     },
+     {
+      "kind": "navigation",
+      "member": "banque.Demande.client",
+      "score": 1.7,
+      "text": "client <demande>",
+      "type": "banque.Client"
+     },
+     {
+      "kind": "navigation",
+      "member": "banque.Client.age",
+      "score": 1.01,
+      "text": "âge <client>",
+      "type": "int"
+     },
+     {
+      "kind": "action",
+      "member": "banque.Client.age",
+      "score": 0.9,
+      "text": "assigner l'âge <client> à <âge>",
+      "type": "int"
+     }
+    ]
+   },
+   "rappor": {
+    "glossary": [],
+    "query": "rappor",
+    "terms": [
+     {
+      "class": "banque.Rapport",
+      "kind": "concept",
+      "matched": [
+       "rappor→rapport"
+      ],
+      "score": 1.46,
+      "text": "rapport"
+     },
+     {
+      "class": "banque.Rapport",
+      "kind": "parameter",
+      "matched": [
+       "rappor→rapport"
+      ],
+      "score": 1.39,
+      "text": "le rapport"
+     },
+     {
+      "kind": "action",
+      "matched": [
+       "rappor→rapport"
+      ],
+      "member": "banque.Rapport.ajouterMotif(string)",
+      "score": 0.63,
+      "text": "ajouter <string> aux motifs <rapport>",
+      "type": "void"
+     },
+     {
+      "kind": "action",
+      "matched": [
+       "rappor→rapport"
+      ],
+      "member": "banque.Rapport.rejeter(string)",
+      "score": 0.5,
+      "text": "dans <rapport>, rejeter la demande avec le message <string>",
+      "type": "void"
+     }
+    ]
+   },
+   "rapport": {
+    "glossary": [],
+    "query": "rapport",
+    "terms": [
+     {
+      "class": "banque.Rapport",
+      "kind": "concept",
+      "score": 2.09,
+      "text": "rapport"
+     },
+     {
+      "class": "banque.Rapport",
+      "kind": "parameter",
+      "score": 1.99,
+      "text": "le rapport"
+     },
+     {
+      "kind": "action",
+      "member": "banque.Rapport.ajouterMotif(string)",
+      "score": 0.9,
+      "text": "ajouter <string> aux motifs <rapport>",
+      "type": "void"
+     },
+     {
+      "kind": "action",
+      "member": "banque.Rapport.rejeter(string)",
+      "score": 0.71,
+      "text": "dans <rapport>, rejeter la demande avec le message <string>",
+      "type": "void"
+     }
+    ]
+   },
+   "rejeter": {
+    "glossary": [],
+    "query": "rejeter",
+    "terms": [
+     {
+      "kind": "action",
+      "member": "banque.Rapport.rejeter(string)",
+      "score": 3.28,
+      "text": "dans <rapport>, rejeter la demande avec le message <string>",
+      "type": "void"
+     }
+    ]
+   },
+   "zzz unknown words": {
+    "glossary": [],
+    "note": "No term matched. Try other words, or browse with list_terms: if a term is not listed there, it is not in the vocabulary.",
+    "query": "zzz unknown words",
+    "terms": []
+   },
+   "âge the client": {
+    "glossary": [],
+    "query": "âge the client",
+    "terms": [
+     {
+      "kind": "navigation",
+      "member": "banque.Client.age",
+      "score": 4.15,
+      "text": "âge <client>",
+      "type": "int"
+     },
+     {
+      "kind": "action",
+      "member": "banque.Client.age",
+      "score": 3.22,
+      "text": "assigner l'âge <client> à <âge>",
+      "type": "int"
+     },
+     {
+      "class": "banque.Client",
+      "kind": "concept",
+      "score": 1.72,
+      "text": "client"
+     },
+     {
+      "kind": "navigation",
+      "member": "banque.Demande.client",
+      "score": 1.7,
+      "text": "client <demande>",
+      "type": "banque.Client"
+     },
+     {
+      "kind": "navigation",
+      "member": "banque.Client.nom",
+      "score": 1.01,
+      "text": "nom <client>",
+      "type": "string"
+     }
+    ]
+   }
+  },
+  "getArtifact": {
+   "params:Credit": {
+    "artifact": {
+     "id": "params:Credit",
+     "name": "Credit ruleset parameters",
+     "package": "",
+     "provenance": {
+      "path": "Credit/.ruleproject",
+      "project": "Credit"
+     },
+     "type": "variableSet",
+     "variables": [
+      {
+       "name": "demande",
+       "provenance": {
+        "path": "Credit/.ruleproject",
+        "project": "Credit"
+       },
+       "type": "banque.Demande",
+       "verbalization": "la demande"
+      },
+      {
+       "name": "rapport",
+       "provenance": {
+        "path": "Credit/.ruleproject",
+        "project": "Credit"
+       },
+       "type": "banque.Rapport",
+       "verbalization": "le rapport"
+      }
+     ]
+    },
+    "uses": [],
+    "warnings": []
+   },
+   "pkg:eligibilite": {
+    "artifact": {
+     "id": "pkg:eligibilite",
+     "name": "eligibilite",
+     "package": "eligibilite",
+     "provenance": {
+      "path": "Credit/règles/eligibilite/.rulepackage",
+      "project": "Credit",
+      "uuid": "pkg-elig"
+     },
+     "type": "package"
+    },
+    "uses": [],
+    "warnings": []
+   },
+   "pkg:output": {
+    "artifact": {
+     "id": "pkg:output",
+     "name": "output",
+     "package": "output",
+     "provenance": {
+      "path": "Credit/règles/output/.rulepackage",
+      "project": "Credit",
+      "uuid": "pkg-out"
+     },
+     "type": "package"
+    },
+    "uses": [],
+    "warnings": []
+   },
+   "r-1": {
+    "artifact": {
+     "actions": "ajouter \"DUREE_TROP_LONGUE\" aux motifs du 'rapport' ;",
+     "bal": "si\n    la duree mois de 'la demande' est plus grand que 300\nalors\n    ajouter \"DUREE_TROP_LONGUE\" aux motifs du 'rapport' ;\nsinon\n    assigner l'âge du client de 'la demande' à 30 ;",
+     "conditions": "la duree mois de 'la demande' est plus grand que 300",
+     "elseActions": "assigner l'âge du client de 'la demande' à 30 ;",
+     "id": "r-1",
+     "locale": "fr_FR",
+     "name": "duree trop longue",
+     "package": "eligibilite",
+     "provenance": {
+      "path": "Credit/règles/eligibilite/duree trop longue.brl",
+      "project": "Credit",
+      "uuid": "r-1"
+     },
+     "type": "actionRule"
+    },
+    "operations": [],
+    "runs": [
+     "ruleflow 'principal' task 'eligibilite'"
+    ],
+    "uses": [
+     {
+      "target": "banque.Demande.dureeMois",
+      "text": "duree mois de 'la demande'",
+      "where": "conditions"
+     },
+     {
+      "target": "var:demande",
+      "text": "'la demande'",
+      "where": "conditions"
+     },
+     {
+      "target": "banque.Rapport.ajouterMotif(string)",
+      "text": "ajouter \"DUREE_TROP_LONGUE\" aux motifs du 'rapport'",
+      "where": "actions"
+     },
+     {
+      "target": "var:rapport",
+      "text": "'rapport'",
+      "where": "actions"
+     },
+     {
+      "target": "banque.Client.age",
+      "text": "assigner l'âge du client de 'la demande' à 30",
+      "where": "elseActions",
+      "writes": true
+     },
+     {
+      "target": "banque.Client",
+      "text": "client",
+      "where": "elseActions"
+     },
+     {
+      "target": "banque.Demande.client",
+      "text": "client de 'la demande'",
+      "where": "elseActions"
+     },
+     {
+      "target": "var:demande",
+      "text": "'la demande'",
+      "where": "elseActions"
+     }
+    ],
+    "warnings": []
+   },
+   "r-2": {
+    "artifact": {
+     "actions": "dans 'le rapport', rejeter la demande avec le message \"mineur\" ;",
+     "bal": "définitions\n    set 'le client' to le client de 'la demande' ;\nsi\n    l'âge du 'le client' est inférieur à 18\nalors\n    dans 'le rapport', rejeter la demande avec le message \"mineur\" ;",
+     "conditions": "l'âge du 'le client' est inférieur à 18",
+     "definitions": "set 'le client' to le client de 'la demande' ;",
+     "id": "r-2",
+     "locale": "fr_FR",
+     "name": "client mineur",
+     "package": "eligibilite",
+     "provenance": {
+      "path": "Credit/règles/eligibilite/client mineur.brl",
+      "project": "Credit",
+      "uuid": "r-2"
+     },
+     "type": "actionRule"
+    },
+    "operations": [],
+    "runs": [
+     "ruleflow 'principal' task 'eligibilite'"
+    ],
+    "uses": [
+     {
+      "target": "banque.Client",
+      "text": "client",
+      "where": "definitions"
+     },
+     {
+      "target": "banque.Demande.client",
+      "text": "client de 'la demande'",
+      "where": "definitions"
+     },
+     {
+      "target": "var:demande",
+      "text": "'la demande'",
+      "where": "definitions"
+     },
+     {
+      "target": "banque.Client.age",
+      "text": "âge du 'le client'",
+      "where": "conditions"
+     },
+     {
+      "target": "banque.Rapport.rejeter(string)",
+      "text": "dans 'le rapport', rejeter la demande avec le message \"mineur\"",
+      "where": "actions"
+     },
+     {
+      "target": "var:rapport",
+      "text": "'le rapport'",
+      "where": "actions"
+     }
+    ],
+    "warnings": []
+   },
+   "r-3": {
+    "artifact": {
+     "bal": "",
+     "documentation": "si le montant de 'la demande' est plus grand que 1 alors ...",
+     "id": "r-3",
+     "locale": "fr_FR",
+     "name": "brouillon",
+     "package": "eligibilite",
+     "provenance": {
+      "path": "Credit/règles/eligibilite/brouillon.brl",
+      "project": "Credit",
+      "uuid": "r-3"
+     },
+     "type": "actionRule"
+    },
+    "operations": [],
+    "runs": [
+     "ruleflow 'principal' task 'eligibilite'"
+    ],
+    "uses": [],
+    "warnings": [
+     "action rule has an empty definition (a draft or disabled rule); its documentation holds rule text, which is not indexed as rule logic"
+    ]
+   },
+   "r-4": {
+    "artifact": {
+     "actions": "ajouter \"MONTANT\" aux motifs du 'rapport' ;",
+     "bal": "si\n    le montant de 'la demande' est plus grand que 100000\nalors\n    ajouter \"MONTANT\" aux motifs du 'rapport' ;",
+     "conditions": "le montant de 'la demande' est plus grand que 100000",
+     "id": "r-4",
+     "locale": "fr_FR",
+     "name": "montant eleve",
+     "package": "output",
+     "provenance": {
+      "path": "Credit/règles/output/montant eleve.brl",
+      "project": "Credit",
+      "uuid": "r-4"
+     },
+     "type": "actionRule"
+    },
+    "operations": [],
+    "runs": [
+     "ruleflow 'sorties' task 'output'; called as a subflow from ruleflow 'principal' task 'sorties'; no decision operation runs the calling ruleflow"
+    ],
+    "uses": [
+     {
+      "target": "banque.Demande.montant",
+      "text": "montant de 'la demande'",
+      "where": "conditions"
+     },
+     {
+      "target": "var:demande",
+      "text": "'la demande'",
+      "where": "conditions"
+     },
+     {
+      "target": "banque.Rapport.ajouterMotif(string)",
+      "text": "ajouter \"MONTANT\" aux motifs du 'rapport'",
+      "where": "actions"
+     },
+     {
+      "target": "var:rapport",
+      "text": "'rapport'",
+      "where": "actions"
+     }
+    ],
+    "warnings": []
+   },
+   "rfl-main": {
+    "artifact": {
+     "id": "rfl-main",
+     "locale": "fr_FR",
+     "name": "principal",
+     "package": "",
+     "provenance": {
+      "path": "Credit/règles/principal.rfl",
+      "project": "Credit",
+      "uuid": "rfl-main"
+     },
+     "tasks": [
+      {
+       "id": "debut",
+       "kind": "start",
+       "packages": [],
+       "rules": []
+      },
+      {
+       "algorithm": "Fastpath",
+       "id": "eligibilite",
+       "kind": "rule",
+       "packages": [
+        "eligibilite"
+       ],
+       "rules": []
+      },
+      {
+       "id": "sorties",
+       "kind": "subflow",
+       "packages": [],
+       "rules": [],
+       "subflow": "rfl-sub"
+      },
+      {
+       "id": "fin",
+       "kind": "stop",
+       "packages": [],
+       "rules": []
+      }
+     ],
+     "transitions": [
+      {
+       "id": "t0",
+       "source": "debut",
+       "target": "eligibilite"
+      },
+      {
+       "id": "t1",
+       "source": "eligibilite",
+       "target": "sorties"
+      },
+      {
+       "id": "t2",
+       "source": "sorties",
+       "target": "fin"
+      }
+     ],
+     "type": "ruleflow"
+    },
+    "uses": [],
+    "warnings": []
+   },
+   "rfl-sub": {
+    "artifact": {
+     "id": "rfl-sub",
+     "locale": "fr_FR",
+     "name": "sorties",
+     "package": "",
+     "provenance": {
+      "path": "Credit/règles/sorties.rfl",
+      "project": "Credit",
+      "uuid": "rfl-sub"
+     },
+     "tasks": [
+      {
+       "id": "s",
+       "kind": "start",
+       "packages": [],
+       "rules": []
+      },
+      {
+       "algorithm": "Fastpath",
+       "id": "output",
+       "kind": "rule",
+       "packages": [
+        "output"
+       ],
+       "rules": []
+      },
+      {
+       "id": "e",
+       "kind": "stop",
+       "packages": [],
+       "rules": []
+      }
+     ],
+     "transitions": [
+      {
+       "id": "u0",
+       "source": "s",
+       "target": "output"
+      },
+      {
+       "id": "u1",
+       "source": "output",
+       "target": "e"
+      }
+     ],
+     "type": "ruleflow"
+    },
+    "uses": [],
+    "warnings": []
+   }
+  },
+  "listTerms": {
+   "": {
+    "classes": [
+     {
+      "class": "banque.Client",
+      "extends": [],
+      "kind": "class",
+      "label": "client",
+      "members": 2,
+      "virtual": false
+     },
+     {
+      "class": "banque.Demande",
+      "extends": [],
+      "kind": "class",
+      "label": "demande",
+      "members": 3,
+      "virtual": false
+     },
+     {
+      "class": "banque.Rapport",
+      "extends": [],
+      "kind": "class",
+      "label": "rapport",
+      "members": 2,
+      "virtual": false
+     }
+    ],
+    "hint": "Call list_terms with class=<fqn> to see its members and phrases.",
+    "offset": 0,
+    "total": 3
+   },
+   "banque.Client": {
+    "class": "banque.Client",
+    "extends": [],
+    "label": "client",
+    "members": [
+     {
+      "id": "banque.Client.age",
+      "kind": "attribute",
+      "phrases": [
+       {
+        "kind": "navigation",
+        "text": "âge <client>"
+       },
+       {
+        "kind": "action",
+        "text": "assigner l'âge <client> à <âge>"
+       }
+      ],
+      "type": "int"
+     },
+     {
+      "id": "banque.Client.nom",
+      "kind": "attribute",
+      "phrases": [
+       {
+        "kind": "navigation",
+        "text": "nom <client>"
+       }
+      ],
+      "type": "string"
+     }
+    ],
+    "virtual": false
+   },
+   "banque.Demande": {
+    "class": "banque.Demande",
+    "extends": [],
+    "label": "demande",
+    "members": [
+     {
+      "id": "banque.Demande.dureeMois",
+      "kind": "attribute",
+      "phrases": [
+       {
+        "kind": "navigation",
+        "text": "duree mois <demande>"
+       }
+      ],
+      "type": "int"
+     },
+     {
+      "id": "banque.Demande.montant",
+      "kind": "attribute",
+      "phrases": [
+       {
+        "kind": "navigation",
+        "text": "montant <demande>"
+       }
+      ],
+      "type": "double"
+     },
+     {
+      "id": "banque.Demande.client",
+      "kind": "attribute",
+      "phrases": [
+       {
+        "kind": "navigation",
+        "text": "client <demande>"
+       }
+      ],
+      "type": "banque.Client"
+     }
+    ],
+    "virtual": false
+   },
+   "banque.Rapport": {
+    "class": "banque.Rapport",
+    "extends": [],
+    "label": "rapport",
+    "members": [
+     {
+      "id": "banque.Rapport.ajouterMotif(string)",
+      "kind": "method",
+      "params": [
+       "string"
+      ],
+      "phrases": [
+       {
+        "kind": "action",
+        "text": "ajouter <string> aux motifs <rapport>"
+       }
+      ],
+      "type": "void"
+     },
+     {
+      "id": "banque.Rapport.rejeter(string)",
+      "kind": "method",
+      "params": [
+       "string"
+      ],
+      "phrases": [
+       {
+        "kind": "action",
+        "text": "dans <rapport>, rejeter la demande avec le message <string>"
+       }
+      ],
+      "type": "void"
+     }
+    ],
+    "virtual": false
+   }
+  },
+  "searchRules": {
+   "brouillon": [
+    {
+     "id": "r-3",
+     "name": "brouillon",
+     "package": "eligibilite",
+     "path": "Credit/règles/eligibilite/brouillon.brl",
+     "project": "Credit",
+     "score": 100,
+     "type": "actionRule"
+    }
+   ],
+   "client mineur": [
+    {
+     "id": "r-2",
+     "name": "client mineur",
+     "package": "eligibilite",
+     "path": "Credit/règles/eligibilite/client mineur.brl",
+     "project": "Credit",
+     "score": 100,
+     "type": "actionRule"
+    },
+    {
+     "id": "r-1",
+     "name": "duree trop longue",
+     "package": "eligibilite",
+     "path": "Credit/règles/eligibilite/duree trop longue.brl",
+     "project": "Credit",
+     "score": 0.77,
+     "type": "actionRule"
+    }
+   ],
+   "duree trop longue": [
+    {
+     "id": "r-1",
+     "name": "duree trop longue",
+     "package": "eligibilite",
+     "path": "Credit/règles/eligibilite/duree trop longue.brl",
+     "project": "Credit",
+     "score": 100,
+     "type": "actionRule"
+    }
+   ],
+   "eligibility check": [
+    {
+     "id": "rfl-main",
+     "name": "principal",
+     "package": "",
+     "path": "Credit/règles/principal.rfl",
+     "project": "Credit",
+     "score": 0.53,
+     "type": "ruleflow"
+    },
+    {
+     "id": "r-3",
+     "name": "brouillon",
+     "package": "eligibilite",
+     "path": "Credit/règles/eligibilite/brouillon.brl",
+     "project": "Credit",
+     "score": 0.34,
+     "type": "actionRule"
+    },
+    {
+     "id": "r-2",
+     "name": "client mineur",
+     "package": "eligibilite",
+     "path": "Credit/règles/eligibilite/client mineur.brl",
+     "project": "Credit",
+     "score": 0.24,
+     "type": "actionRule"
+    },
+    {
+     "id": "r-1",
+     "name": "duree trop longue",
+     "package": "eligibilite",
+     "path": "Credit/règles/eligibilite/duree trop longue.brl",
+     "project": "Credit",
+     "score": 0.23,
+     "type": "actionRule"
+    }
+   ],
+   "minimum": [],
+   "montant eleve": [
+    {
+     "id": "r-4",
+     "name": "montant eleve",
+     "package": "output",
+     "path": "Credit/règles/output/montant eleve.brl",
+     "project": "Credit",
+     "score": 100,
+     "type": "actionRule"
+    },
+    {
+     "id": "r-3",
+     "name": "brouillon",
+     "package": "eligibilite",
+     "path": "Credit/règles/eligibilite/brouillon.brl",
+     "project": "Credit",
+     "score": 1.14,
+     "type": "actionRule"
+    }
+   ]
+  },
+  "validatePhrases": {
+   "ajouter \"DUREE_TROP_LONGUE\" aux motifs du 'rapport' ;": {
+    "ok": true,
+    "results": [
+     {
+      "ok": true,
+      "phrase": "ajouter \"DUREE_TROP_LONGUE\" aux motifs du 'rapport' ;",
+      "terms": [
+       {
+        "kind": "action",
+        "member": "banque.Rapport.ajouterMotif(string)",
+        "owner": "banque.Rapport",
+        "resolved": true,
+        "text": "ajouter <string> aux motifs <rapport>"
+       }
+      ]
+     }
+    ]
+   },
+   "ajouter \"MONTANT\" aux motifs du 'rapport' ;": {
+    "ok": true,
+    "results": [
+     {
+      "ok": true,
+      "phrase": "ajouter \"MONTANT\" aux motifs du 'rapport' ;",
+      "terms": [
+       {
+        "kind": "action",
+        "member": "banque.Rapport.ajouterMotif(string)",
+        "owner": "banque.Rapport",
+        "resolved": true,
+        "text": "ajouter <string> aux motifs <rapport>"
+       }
+      ]
+     }
+    ]
+   },
+   "ajouter the string aux motifs the rapport": {
+    "ok": false,
+    "results": [
+     {
+      "ok": false,
+      "phrase": "ajouter the string aux motifs the rapport",
+      "suggestions": {},
+      "terms": [
+       {
+        "kind": "action",
+        "member": "banque.Rapport.ajouterMotif(string)",
+        "owner": "banque.Rapport",
+        "resolved": true,
+        "text": "ajouter <string> aux motifs <rapport>"
+       }
+      ],
+      "unknownWords": [
+       "string"
+      ]
+     }
+    ]
+   },
+   "assigner l'âge the client à the âge": {
+    "ok": false,
+    "results": [
+     {
+      "ok": false,
+      "phrase": "assigner l'âge the client à the âge",
+      "suggestions": {
+       "age": [
+        "âge <client>",
+        "assigner l'âge <client> à <âge>"
+       ]
+      },
+      "terms": [
+       {
+        "kind": "action",
+        "member": "banque.Client.age",
+        "owner": "banque.Client",
+        "resolved": true,
+        "text": "assigner l'âge <client> à <âge>"
+       }
+      ],
+      "unknownWords": [
+       "age"
+      ]
+     }
+    ]
+   },
+   "client the demande": {
+    "ok": true,
+    "results": [
+     {
+      "ok": true,
+      "phrase": "client the demande",
+      "terms": [
+       {
+        "kind": "navigation",
+        "member": "banque.Demande.client",
+        "owner": "banque.Demande",
+        "resolved": true,
+        "text": "client <demande>",
+        "type": "banque.Client"
+       }
+      ]
+     }
+    ]
+   },
+   "dans 'le rapport', rejeter la demande avec le message \"mineur\" ;": {
+    "ok": true,
+    "results": [
+     {
+      "ok": true,
+      "phrase": "dans 'le rapport', rejeter la demande avec le message \"mineur\" ;",
+      "terms": [
+       {
+        "kind": "action",
+        "member": "banque.Rapport.rejeter(string)",
+        "owner": "banque.Rapport",
+        "resolved": true,
+        "text": "dans <rapport>, rejeter la demande avec le message <string>"
+       }
+      ]
+     }
+    ]
+   },
+   "dans the rapport, rejeter la demande avec le message the string": {
+    "ok": false,
+    "results": [
+     {
+      "ok": false,
+      "phrase": "dans the rapport, rejeter la demande avec le message the string",
+      "suggestions": {},
+      "terms": [
+       {
+        "kind": "action",
+        "member": "banque.Rapport.rejeter(string)",
+        "owner": "banque.Rapport",
+        "resolved": true,
+        "text": "dans <rapport>, rejeter la demande avec le message <string>"
+       }
+      ],
+      "unknownWords": [
+       "string"
+      ]
+     }
+    ]
+   },
+   "duree mois the demande": {
+    "ok": true,
+    "results": [
+     {
+      "ok": true,
+      "phrase": "duree mois the demande",
+      "terms": [
+       {
+        "kind": "navigation",
+        "member": "banque.Demande.dureeMois",
+        "owner": "banque.Demande",
+        "resolved": true,
+        "text": "duree mois <demande>",
+        "type": "int"
+       }
+      ]
+     }
+    ]
+   },
+   "l'âge du 'le client' est inférieur à 18": {
+    "ok": false,
+    "results": [
+     {
+      "ok": false,
+      "phrase": "l'âge du 'le client' est inférieur à 18",
+      "terms": [
+       {
+        "kind": "navigation",
+        "member": "banque.Client.age",
+        "owner": "banque.Client",
+        "resolved": false,
+        "text": "âge <client>",
+        "type": "int"
+       }
+      ],
+      "unknownVariables": [
+       "le client"
+      ],
+      "untyped": [
+       "''le client'' in \"âge <client>\" could not be typed"
+      ]
+     }
+    ]
+   },
+   "la duree mois de 'la demande' est plus grand que 300": {
+    "ok": true,
+    "results": [
+     {
+      "ok": true,
+      "phrase": "la duree mois de 'la demande' est plus grand que 300",
+      "terms": [
+       {
+        "kind": "navigation",
+        "member": "banque.Demande.dureeMois",
+        "owner": "banque.Demande",
+        "resolved": true,
+        "text": "duree mois <demande>",
+        "type": "int"
+       }
+      ]
+     }
+    ]
+   },
+   "le montant de 'la demande' est plus grand que 100000": {
+    "ok": true,
+    "results": [
+     {
+      "ok": true,
+      "phrase": "le montant de 'la demande' est plus grand que 100000",
+      "terms": [
+       {
+        "kind": "navigation",
+        "member": "banque.Demande.montant",
+        "owner": "banque.Demande",
+        "resolved": true,
+        "text": "montant <demande>",
+        "type": "double"
+       }
+      ]
+     }
+    ]
+   },
+   "montant the demande": {
+    "ok": true,
+    "results": [
+     {
+      "ok": true,
+      "phrase": "montant the demande",
+      "terms": [
+       {
+        "kind": "navigation",
+        "member": "banque.Demande.montant",
+        "owner": "banque.Demande",
+        "resolved": true,
+        "text": "montant <demande>",
+        "type": "double"
+       }
+      ]
+     }
+    ]
+   },
+   "nom the client": {
+    "ok": true,
+    "results": [
+     {
+      "ok": true,
+      "phrase": "nom the client",
+      "terms": [
+       {
+        "kind": "navigation",
+        "member": "banque.Client.nom",
+        "owner": "banque.Client",
+        "resolved": true,
+        "text": "nom <client>",
+        "type": "string"
+       }
+      ]
+     }
+    ]
+   },
+   "the colour of the moon is blue": {
+    "ok": false,
+    "results": [
+     {
+      "note": "No vocabulary term found in this phrase.",
+      "ok": false,
+      "phrase": "the colour of the moon is blue",
+      "suggestions": {},
+      "terms": [],
+      "unknownWords": [
+       "colour",
+       "moon",
+       "blue"
+      ]
+     }
+    ]
+   },
+   "âge the client": {
+    "ok": true,
+    "results": [
+     {
+      "ok": true,
+      "phrase": "âge the client",
+      "terms": [
+       {
+        "kind": "navigation",
+        "member": "banque.Client.age",
+        "owner": "banque.Client",
+        "resolved": true,
+        "text": "âge <client>",
+        "type": "int"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
  "decisionService": "Credit",
  "derived": {
   "decisionServices": {
