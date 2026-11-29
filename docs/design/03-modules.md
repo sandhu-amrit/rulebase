@@ -1,25 +1,21 @@
 # 3. Modules and packages
 
-odmkit is one Maven multi-module build (Java 17, group id `odmkit`). Each module depends only on modules below it in this list, and only `odmkit-odm-runner` touches IBM classes.
+odmkit is one Maven build with three modules (Java 17, group id `odmkit`). Each module depends only on modules above it in this list. A module boundary is kept only where it protects something: the knowledge base stays free of ODM, MCP and change logic, and the change logic stays free of the MCP server. Inside a module, components are packages.
 
-| Module                | Component                                | Depends on                               | Third-party libraries                 |
-| --------------------- | ---------------------------------------- | ---------------------------------------- | ------------------------------------- |
-| `odmkit-core`         | C1 knowledge base                        | —                                        | Jackson, sqlite-jdbc, ASM, JavaParser |
-| `odmkit-requirements` | C9 requirements                          | core                                     | Jackson                              |
-| `odmkit-odm-runner`   | C4, child-process side                   | —                                        | Jackson (shaded)                      |
-| `odmkit-odm`          | C4, odmkit side                          | core, odm-runner (protocol classes only) | —                                     |
-| `odmkit-author`       | C3 writers and preview rendering         | core                                     | —                                     |
-| `odmkit-changes`      | C2 changes, apply coordinator, jobs      | core, requirements, author, odm          | Jackson                               |
-| `odmkit-app`          | C5 setup, C6 MCP server, C7 command line | all of the above                         | MCP Java SDK, picocli                 |
+| Module           | Components                                                                 | Depends on   | Third-party libraries |
+| ---------------- | -------------------------------------------------------------------------- | ------------ | --------------------- |
+| `odmkit-core`    | C1 knowledge base                                                          | —            | Jackson               |
+| `odmkit-changes` | C9 requirements, C2 changes and approval, C3 authoring, C4 ODM bridge      | core         | Jackson               |
+| `odmkit-app`     | C5 setup, C6 MCP server, C7 command line; builds the jar and release zip   | core, changes | MCP Java SDK, picocli |
 
 The procedure (C8) is text in `assistant/`, bundled into the release by `odmkit-app`. Jackson reads YAML through its YAML module.
 
+The rule runner (C4's child-process side) becomes a fourth module, `odmkit-runner`, when 0.7 builds it: it runs as a separate JVM with IBM's jars and the XOM on its classpath, so it has to be its own small jar.
+
 ```text
-odmkit-app ──► odmkit-changes ──► odmkit-author ──► odmkit-core
-     │               │  └──────► odmkit-requirements ──► odmkit-core
-     │               └─────────► odmkit-odm ──► odmkit-core
-     │                                 └── starts ──► odmkit-odm-runner (separate JVM, IBM jars on its classpath)
-     └─────────────────────────────────────────────────────────────► every module
+odmkit-app ──► odmkit-changes ──► odmkit-core
+     └────────────────────────────► odmkit-core
+                   odmkit.odm ── starts ──► odmkit-runner (0.7; separate JVM, IBM jars on its classpath)
 ```
 
 ## 3.1 `odmkit-core` (C1)
@@ -57,15 +53,13 @@ public interface KnowledgeBase extends AutoCloseable {
 
 `KnowledgeBase` never writes to the workspace. C3 and C2 don't use it for exact positions: they call `FileParser` on the file read from disk at that moment.
 
-## 3.2 `odmkit-requirements` (C9)
+## 3.2 Requirements (C9): `odmkit.requirements` in `odmkit-changes`
 
 | Package                       | Main types                                                                                                             |
 | ----------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `odmkit.requirements.extract` | `DocxReader` (reads the .docx XML directly, with no extra library: headings, paragraphs, list items and tables in order; counts tracked changes so a document with them is refused; ignores comments), `TextExtractor`                 |
-| `odmkit.requirements.format`  | `StandardFormatParser` and `StandardFormatValidator` for `requirement.md` (section 1.6), `ClauseDiff` between versions |
-| `odmkit.requirements.store`   | `RequirementStore` (folders, `record.yaml`, counter), `RequirementRecord`                                              |
+| `odmkit.requirements`         | `DocxReader` (reads the .docx XML directly, with no extra library: headings, paragraphs, list items and tables in order; counts tracked changes so a document with them is refused; ignores comments), `StandardFormat` (parses and checks `requirement.md`, section 1.6; rewrites its header and answers), `RequirementStore` (folders, `record.yaml`, the counter) |
 
-## 3.3 `odmkit-author` (C3)
+## 3.3 Authoring (C3): `odmkit.author` in `odmkit-changes`
 
 Writers are pure functions from the file's current bytes and one edit to new bytes, so they're tested without a workspace. A writer **splices**: it replaces only the byte ranges the edit covers, using the spans the parser recorded, and every other byte of the file stays as it was. Diffs stay minimal, and Rule Designer and Decision Center see only the intended change.
 
@@ -88,19 +82,19 @@ public interface PreviewRenderer<E extends Edit> {
 | `odmkit.author.preview` | `PreviewRenderer`s (grid, flow, outline, code diff), `PreviewDocument` (assembles `preview.md`)                                                                                                           |
 | `odmkit.author.diff`    | `UnifiedDiff` (writes `diff.patch`)                                                                                                                                                                       |
 
-## 3.4 `odmkit-odm` and `odmkit-odm-runner` (C4)
+## 3.4 ODM bridge (C4): `odmkit.odm` in `odmkit-changes`, and `odmkit-runner`
 
-odmkit never loads IBM classes into its own JVM. `odmkit-odm` starts a child JVM running `odmkit-odm-runner` on **the Java that ships with the ODM or Rule Designer install** (ODM 9.6's engine is compiled for Java 21, while odmkit itself runs on Java 17 or later), with the ODM jars and the XOM classpath (`mvn dependency:build-classpath`) on its classpath, and talks to it over stdin and stdout in JSON Lines.
+odmkit never loads IBM classes into its own JVM. The build runs IBM's rules compiler as a separate process (decision D15). For running rules, `odmkit.odm` starts a child JVM running `odmkit-runner` on **the Java that ships with the ODM or Rule Designer install** (ODM 9.6's engine is compiled for Java 21, while odmkit itself runs on Java 17 or later), with the ODM jars and the XOM classpath (`mvn dependency:build-classpath`) on its classpath, and talks to it over stdin and stdout in JSON Lines.
 
 | Package                                             | Main types                                                                                                                                                                                                                                                                                                                                                                                                                           |
 | --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `odmkit.odm`                                        | `OdmLocator` (finds Rule Designer or the build command; checks the version), `BuildService` (Rule Designer's headless build, or the build command when configured; the scratch copy of the project set), `RunnerClient` (starts and talks to the child; one child per decision service, kept warm between calls and restarted when the ruleset is rebuilt), `Payloads` (checks a request against the operation signature)            |
+| `odmkit.odm`                                        | `OdmLocator` (finds the ODM install, the rules compiler and the JDK its manifest names, or Rule Designer as the fallback), `BuildService` (writes the compiler's `.properties` and prepares the XOM in odmkit's cache, runs the rules compiler, or Rule Designer's headless build when no compiler is found; the scratch copy of the project set), `RunnerClient` (starts and talks to the child; one child per decision service, kept warm between calls and restarted when the ruleset is rebuilt), `Payloads` (checks a request against the operation signature)            |
 | `odmkit.odm.runner.protocol` (in the runner module) | `RunRequest` (ruleset archive, operation, format, payload), `RunResult` (response payload, fired rules in order, ruleflow path, timings), `RunError`                                                                                                                                                                                                                                                                                 |
 | `odmkit.odm.runner`                                 | `Main` (the request loop), `DecisionEngine` (the only class that calls IBM's API, by reflection: `com.ibm.rules.engine.load.EngineLoader` loads the decision service archive (`.dsar`) produced by the build, `Engine.execute(Map)` runs it, and a `RuleEngineObserver` and a `RuleflowObserver` record fired rules and the tasks taken), `JsonPayloads` (Jackson), `XmlPayloads` (JAXB), both loaded through the XOM's class loader |
 
 The runner's own Jackson is shaded, so it never clashes with a Jackson version the XOM brings.
 
-## 3.5 `odmkit-changes` (C2)
+## 3.5 Changes and approval (C2): `odmkit.changes` in `odmkit-changes`
 
 | Package                   | Main types                                                                                                                                                                                        |
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -136,8 +130,8 @@ public final class ApplyCoordinator {
 | Module          | Tests                                                                                                                                                                                |
 | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | core            | Parser round-trips on every fixture; `ModelExporter` output compared with `golden/` (structurally); index and query tests; the performance benchmark                                 |
-| requirements    | Extraction from sample `.docx` files (including one with tracked changes); format validation cases                                                                                   |
-| author          | Each writer on hand-written fixtures: the exact output bytes against `golden/`, and IBM's build with a local ODM install (`-Podm`)                                                   |
-| odm, odm-runner | Protocol tests with a fake runner; real runs with a local ODM install (`-Podm`)                                                                                                      |
-| changes         | Stage transitions; apply, recovery and undo with fake build and run services; journal crash tests (killed at every step); lock contention between two processes; `TreeCompare` cases |
+| changes: requirements | Extraction from sample `.docx` files (including one with tracked changes); format validation cases                                                                                   |
+| changes: author | Each writer on hand-written fixtures: the exact output bytes against `golden/`, and IBM's build with a local ODM install (`-Podm`)                                                   |
+| changes: odm, runner | Protocol tests with a fake runner; real runs with a local ODM install (`-Podm`)                                                                                                      |
+| changes         | Proposal checks against the files on disk; stage transitions; apply, recovery and undo with fake build and run services; journal crash tests (killed at every step); lock contention between two processes; `TreeCompare` cases |
 | app             | Each tool's schema and error codes; a test that stdout carries only protocol messages; setup and doctor against fake assistant installs, with Windows-style paths                    |

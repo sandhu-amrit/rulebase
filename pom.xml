@@ -13,10 +13,6 @@
 
   <modules>
     <module>odmkit-core</module>
-    <module>odmkit-requirements</module>
-    <module>odmkit-odm-runner</module>
-    <module>odmkit-odm</module>
-    <module>odmkit-author</module>
     <module>odmkit-changes</module>
     <module>odmkit-app</module>
   </modules>
@@ -35,26 +31,6 @@
       <dependency>
         <groupId>odmkit</groupId>
         <artifactId>odmkit-core</artifactId>
-        <version>${project.version}</version>
-      </dependency>
-      <dependency>
-        <groupId>odmkit</groupId>
-        <artifactId>odmkit-requirements</artifactId>
-        <version>${project.version}</version>
-      </dependency>
-      <dependency>
-        <groupId>odmkit</groupId>
-        <artifactId>odmkit-odm-runner</artifactId>
-        <version>${project.version}</version>
-      </dependency>
-      <dependency>
-        <groupId>odmkit</groupId>
-        <artifactId>odmkit-odm</artifactId>
-        <version>${project.version}</version>
-      </dependency>
-      <dependency>
-        <groupId>odmkit</groupId>
-        <artifactId>odmkit-author</artifactId>
         <version>${project.version}</version>
       </dependency>
       <dependency>

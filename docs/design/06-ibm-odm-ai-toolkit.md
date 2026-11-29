@@ -4,7 +4,7 @@ Why odmkit uses IBM's rules compiler but not the toolkit's own tool or skill. Th
 
 ## Decision
 
-- **Used:** IBM's **rules compiler** (the ODM Build Command, `rules-compiler.jar`), which the toolkit relies on. It becomes odmkit's build in 0.3. odmkit runs it itself, from the existing `odmkit-odm` module (C4).
+- **Used:** IBM's **rules compiler** (the ODM Build Command, `rules-compiler.jar`), which the toolkit relies on. It becomes odmkit's build in 0.3. odmkit runs it itself, from its ODM bridge (C4, the `odmkit.odm` package in `odmkit-changes`).
 - **Not used:** the toolkit's `odm` command-line tool (`odm.jar` / `Odm.java`), its Bob mode and its `odm-builder` skill.
 - **On hold:** using the toolkit's knowledge (BAL constructs that break builds, the compiler-error-to-fix table, design best practices) as reference skills next to odmkit's own. To be decided later; nothing of it is copied into odmkit.
 

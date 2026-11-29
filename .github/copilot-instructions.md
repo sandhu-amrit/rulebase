@@ -31,6 +31,9 @@ The pipeline is: scan → parse (pure, one file at a time) → link (one model) 
 | Freshness and incremental re-indexing | `odmkit-core/.../Session.java` |
 | Quality gates, drift, anonymize | `Checks.java`, `Drift.java`, `Anonymizer.java` in `odmkit-core` |
 | An MCP tool's name, description or schema | `odmkit-app/.../mcp/Tools.java` (also update `docs/REFERENCE.md` and the skills) |
+| Reading a requirement, the standard format, requirement records | `odmkit-changes/.../requirements/` (`DocxReader`, `StandardFormat`, `RequirementStore`) |
+| Checking a proposal's edits, change records, the rendered proposal | `odmkit-changes/.../changes/` (`Proposals`, `ChangeStore`, `Preview`) |
+| The requirement and change tools, odmkit's questions to the person | `odmkit-app/.../mcp/RequirementTools.java`, `ChangeTools.java` |
 | Which decision services are served | `odmkit-app/.../Registry.java` |
 | Setup, doctor, connectors, skills install | `odmkit-app/.../setup/` |
 | Commands | `odmkit-app/.../Main.java`, `Commands.java` |
