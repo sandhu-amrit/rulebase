@@ -1,0 +1,17 @@
+<assembly xmlns="http://maven.apache.org/ASSEMBLY/2.2.0"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://maven.apache.org/ASSEMBLY/2.2.0 https://maven.apache.org/xsd/assembly-2.2.0.xsd">
+  <id>release</id>
+  <formats><format>zip</format></formats>
+  <baseDirectory>odmkit-${project.version}</baseDirectory>
+  <files>
+    <file><source>${project.build.directory}/odmkit.jar</source></file>
+    <file><source>src/dist/VERSION</source><filtered>true</filtered></file>
+    <file><source>src/dist/odmkit</source><fileMode>0755</fileMode></file>
+    <file><source>src/dist/install.sh</source><fileMode>0755</fileMode></file>
+    <file><source>src/dist/uninstall.sh</source><fileMode>0755</fileMode></file>
+    <file><source>src/dist/odmkit.cmd</source></file>
+    <file><source>src/dist/install.cmd</source></file>
+    <file><source>src/dist/uninstall.cmd</source></file>
+  </files>
+</assembly>

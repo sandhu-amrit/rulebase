@@ -1,0 +1,14 @@
+#!/bin/sh
+# odmkit launcher: runs the version named in 'current' with ODMKIT_JAVA, JAVA_HOME's java, or java on the PATH.
+self="$0"
+while [ -h "$self" ]; do
+  link=$(ls -ld "$self" | sed 's/.* -> //')
+  case "$link" in /*) self="$link" ;; *) self="$(dirname "$self")/$link" ;; esac
+done
+here=$(cd "$(dirname "$self")" && pwd)
+version=$(cat "$here/current")
+if [ -n "$ODMKIT_JAVA" ]; then java="$ODMKIT_JAVA"
+elif [ -n "$JAVA_HOME" ] && [ -x "$JAVA_HOME/bin/java" ]; then java="$JAVA_HOME/bin/java"
+else java=java
+fi
+exec "$java" -Dfile.encoding=UTF-8 -jar "$here/versions/$version/odmkit.jar" "$@"

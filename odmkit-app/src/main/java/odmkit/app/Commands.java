@@ -1,0 +1,236 @@
+package odmkit.app;
+
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.PrintWriter;
+import java.io.UncheckedIOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+import java.util.concurrent.Callable;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipInputStream;
+import odmkit.app.config.Config;
+import odmkit.app.config.Paths;
+import odmkit.app.logging.StdoutGuard;
+import odmkit.app.setup.Connector;
+import odmkit.app.setup.Doctor;
+import odmkit.app.setup.Launcher;
+import odmkit.app.setup.OdmLocator;
+import odmkit.app.setup.Setup;
+import odmkit.app.setup.Workspaces;
+import picocli.CommandLine.Command;
+import picocli.CommandLine.Option;
+import picocli.CommandLine.Parameters;
+
+/** The setup and support commands. Rule work happens through the MCP server, never here. */
+final class Commands {
+  private Commands() {}
+
+  static PrintWriter out() {
+    return StdoutGuard.console();
+  }
+
+  static Config config() {
+    return Config.load(Paths.config());
+  }
+
+  @Command(name = "setup", description = "Set odmkit up, or repair it: ODM, workspaces, assistants, skills, then doctor. Safe to run again.")
+  static final class SetupCommand implements Callable<Integer> {
+    @Option(names = "--workspace", description = "A workspace folder to add (repeatable).")
+    List<Path> workspaces = new ArrayList<>();
+
+    @Option(names = "--odm", description = "The Rule Designer or ODM folder, or 'none'.")
+    String odm;
+
+    @Option(names = "--assistant", description = "claude-code, copilot-vscode or generic (repeatable).")
+    List<String> assistants = new ArrayList<>();
+
+    @Option(names = "--yes", description = "Accept what's shown without asking.")
+    boolean yes;
+
+    @Override
+    public Integer call() {
+      BufferedReader in = new BufferedReader(new InputStreamReader(System.in, StandardCharsets.UTF_8));
+      return new Setup(out(), in, yes).run(workspaces, odm, assistants);
+    }
+  }
+
+  @Command(name = "add", description = "Register a workspace and index its decision services.")
+  static final class Add implements Callable<Integer> {
+    @Parameters(paramLabel = "WORKSPACE")
+    Path workspace;
+
+    @Override
+    public Integer call() {
+      Config config = config();
+      Workspaces.Added added = Workspaces.add(config, workspace);
+      config.save(Paths.config());
+      out().println("Added " + added.entry().path + ": " + String.join(", ", added.decisionServices()));
+      for (String p : added.problems()) out().println("  ! " + p);
+      return 0;
+    }
+  }
+
+  @Command(name = "remove", description = "Stop serving a workspace (its files are untouched).")
+  static final class Remove implements Callable<Integer> {
+    @Parameters(paramLabel = "WORKSPACE")
+    Path workspace;
+
+    @Override
+    public Integer call() {
+      Config config = config();
+      if (!Workspaces.remove(config, workspace)) {
+        out().println("Not registered: " + workspace.toAbsolutePath().normalize());
+        return 1;
+      }
+      config.save(Paths.config());
+      out().println("Removed " + workspace.toAbsolutePath().normalize());
+      return 0;
+    }
+  }
+
+  @Command(name = "list", description = "Registered workspaces and their decision services.")
+  static final class ListCommand implements Callable<Integer> {
+    @Override
+    public Integer call() {
+      Config config = config();
+      if (config.workspaces.isEmpty()) out().println("No workspaces registered. Run 'odmkit add <workspace>'.");
+      Registry registry = Main.registry(List.of());
+      for (Registry.Entry e : registry.entries()) out().println(e.id + "    " + e.workspace);
+      for (String p : registry.problems()) out().println("! " + p);
+      return 0;
+    }
+  }
+
+  @Command(name = "doctor", description = "Check the installation, workspaces and assistant connections, with the fix for anything wrong.")
+  static final class DoctorCommand implements Callable<Integer> {
+    @Option(names = "--json", description = "Print the report as JSON (holds no rule content).")
+    boolean json;
+
+    @Override
+    public Integer call() {
+      List<Doctor.Check> checks = Doctor.run(config());
+      if (json) out().println(Doctor.json(checks).toPrettyString());
+      else Setup.print(out(), checks);
+      return checks.stream().anyMatch(c -> c.status() == Doctor.Status.FAIL) ? 1 : 0;
+    }
+  }
+
+  @Command(name = "uninstall", description = "Disconnect assistants and remove skills, cache and workspace settings. Asks before deleting your history.")
+  static final class Uninstall implements Callable<Integer> {
+    @Option(names = "--delete-history", description = "Also delete requirements, changes and personal settings, without asking.")
+    boolean deleteHistory;
+
+    @Option(names = "--keep-history", description = "Keep requirements, changes and personal settings, without asking.")
+    boolean keepHistory;
+
+    @Override
+    public Integer call() throws IOException {
+      PrintWriter o = out();
+      Config config = config();
+      for (Connector c : Connector.all()) {
+        c.disconnect();
+        if (c.skillsDir() != null) odmkit.app.setup.SkillsInstaller.remove(c.skillsDir());
+      }
+      config.assistants.clear();
+      if (java.nio.file.Files.exists(Paths.config())) config.save(Paths.config());
+      o.println("Disconnected the assistants and removed the odmkit skills.");
+      deleteTree(Paths.cache());
+      for (Config.Workspace w : config.workspaces) deleteTree(Path.of(w.path).resolve(".odmkit"));
+      o.println("Removed the cache and the .odmkit folder of each workspace.");
+      boolean delete = deleteHistory;
+      if (!deleteHistory && !keepHistory) {
+        o.print("Delete your history (requirements, changes) and personal settings in " + Paths.home() + "? [y/N] ");
+        o.flush();
+        String answer = new BufferedReader(new InputStreamReader(System.in, StandardCharsets.UTF_8)).readLine();
+        delete = answer != null && answer.strip().toLowerCase(Locale.ROOT).startsWith("y");
+      }
+      if (delete) {
+        deleteTree(Paths.home());
+        o.println("Deleted " + Paths.home());
+      } else o.println("Kept " + Paths.home());
+      Path uninstaller = Paths.programs().resolve(Paths.windows() ? "uninstall.cmd" : "uninstall.sh");
+      o.println(
+          Files.exists(uninstaller)
+              ? "Last step: run " + uninstaller + " to remove the program and its PATH entry."
+              : "odmkit is not installed as a program here; nothing else to remove.");
+      return 0;
+    }
+  }
+
+  @Command(name = "upgrade", description = "Install another odmkit release zip. Makes no network calls.")
+  static final class Upgrade implements Callable<Integer> {
+    @Parameters(paramLabel = "ZIP")
+    Path zip;
+
+    @Override
+    public Integer call() throws IOException {
+      PrintWriter o = out();
+      if (Launcher.installed() == null) {
+        o.println("odmkit is not installed as a program; run install.cmd or install.sh from the zip instead.");
+        return 1;
+      }
+      String version = null;
+      Path staging = Files.createTempDirectory(Paths.programs(), "upgrade-");
+      try (ZipInputStream z = new ZipInputStream(Files.newInputStream(zip))) {
+        for (ZipEntry e; (e = z.getNextEntry()) != null; ) {
+          String name = e.getName().replace('\\', '/');
+          String rel = name.contains("/") ? name.substring(name.indexOf('/') + 1) : name;
+          if (e.isDirectory() || rel.isEmpty() || rel.contains("..")) continue;
+          Path target = staging.resolve(rel);
+          Files.createDirectories(target.getParent());
+          Files.copy(z, target, StandardCopyOption.REPLACE_EXISTING);
+          if (rel.equals("VERSION")) version = Files.readString(target).strip();
+        }
+      }
+      if (version == null || !Files.exists(staging.resolve("odmkit.jar"))) {
+        deleteTree(staging);
+        o.println(zip + " is not an odmkit release (no VERSION and odmkit.jar).");
+        return 1;
+      }
+      Path versions = Paths.programs().resolve("versions");
+      Path target = versions.resolve(version);
+      String previous = Launcher.currentVersion();
+      deleteTree(target);
+      Files.createDirectories(versions);
+      Files.move(staging, target);
+      Files.writeString(Paths.programs().resolve("current"), version + "\n");
+      for (String script : List.of("odmkit.cmd", "odmkit", "uninstall.cmd", "uninstall.sh"))
+        if (Files.exists(target.resolve(script))) Files.copy(target.resolve(script), Paths.programs().resolve(script), StandardCopyOption.REPLACE_EXISTING);
+      o.println("Installed odmkit " + version + (previous != null ? " (was " + previous + ")" : "") + ". Run 'odmkit setup' to refresh the skills, then 'odmkit doctor'.");
+      o.println("The previous version is removed the next time odmkit starts.");
+      return 0;
+    }
+  }
+
+  /** Removes version folders other than the current one (left over by an upgrade). */
+  static void pruneVersions() {
+    String current = Launcher.currentVersion();
+    Path versions = Paths.programs().resolve("versions");
+    if (current == null || !Files.isDirectory(versions)) return;
+    try (var list = Files.list(versions)) {
+      for (Path p : list.toList()) if (!p.getFileName().toString().equals(current)) deleteTree(p);
+    } catch (IOException | RuntimeException e) {
+      // still in use: try again next start
+    }
+  }
+
+  static void deleteTree(Path dir) {
+    if (!Files.exists(dir)) return;
+    try (var walk = Files.walk(dir)) {
+      for (Path p : walk.sorted(java.util.Comparator.reverseOrder()).toList()) Files.deleteIfExists(p);
+    } catch (IOException e) {
+      throw new UncheckedIOException(e);
+    }
+  }
+
+  static List<OdmLocator.Found> odmCandidates() {
+    return OdmLocator.find();
+  }
+}

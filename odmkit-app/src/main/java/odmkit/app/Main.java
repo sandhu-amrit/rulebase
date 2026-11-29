@@ -12,12 +12,22 @@ import picocli.CommandLine.Command;
     mixinStandardHelpOptions = true,
     versionProvider = Main.VersionProvider.class,
     description = "Assistant tooling for IBM ODM rule projects.",
-    subcommands = {Main.Mcp.class})
+    subcommands = {
+      Main.Mcp.class,
+      Commands.SetupCommand.class,
+      Commands.Add.class,
+      Commands.Remove.class,
+      Commands.ListCommand.class,
+      Commands.DoctorCommand.class,
+      Commands.Upgrade.class,
+      Commands.Uninstall.class
+    })
 public final class Main implements Callable<Integer> {
 
   public static void main(String[] args) {
     // Nothing but the MCP protocol may reach stdout; claim it before anything else runs.
     StdoutGuard.install();
+    Commands.pruneVersions();
     int code = new CommandLine(new Main()).setOut(StdoutGuard.console()).execute(args);
     System.exit(code);
   }

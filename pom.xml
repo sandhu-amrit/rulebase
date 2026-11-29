@@ -123,6 +123,13 @@
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-surefire-plugin</artifactId>
           <version>3.6.1</version>
+          <configuration>
+            <!-- Tests never touch the real home folder, cache or assistant settings. -->
+            <systemPropertyVariables>
+              <user.home>${project.build.directory}/test-home</user.home>
+              <odmkit.noAssistantCli>true</odmkit.noAssistantCli>
+            </systemPropertyVariables>
+          </configuration>
         </plugin>
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
