@@ -70,10 +70,24 @@ public final class Session {
     return current();
   }
 
+  private static String contentHash(Path file) {
+    try {
+      return java.nio.file.Files.exists(file) ? WorkspaceScanner.sha(java.nio.file.Files.readAllBytes(file)) : "-";
+    } catch (java.io.IOException e) {
+      return "unreadable";
+    }
+  }
+
   private void refresh() {
     WorkspaceScan scan = WorkspaceScanner.scan(root, decisionService, stats);
     StringBuilder print = new StringBuilder(scan.configHash());
     for (WorkspaceFile f : scan.files()) print.append('\n').append(f.project).append('|').append(f.path).append('|').append(f.packageName).append('|').append(f.hash);
+    // Project metadata and the glossary change answers too, though they are not indexed files.
+    for (var project : scan.projects())
+      for (String name : java.util.List.of(".ruleproject", ".project"))
+        print.append('\n').append(project.folder).append('/').append(name).append('|').append(contentHash(scan.root().resolve(project.folder).resolve(name)));
+    Path glossaryFile = scan.root().resolve(scan.config().glossary != null ? scan.config().glossary : ".odmkit/glossary.yaml");
+    print.append("\nglossary|").append(contentHash(glossaryFile));
     String next = WorkspaceScanner.sha(print.toString());
     stats = scan.stats();
     if (kb != null && next.equals(fingerprint)) return;

@@ -79,12 +79,33 @@ public final class Registry {
       }
     }
     for (Map.Entry<String, List<Path>> e : byName.entrySet()) {
-      for (Path root : e.getValue()) {
-        String id = e.getValue().size() > 1 ? e.getKey() + "@" + root.getFileName() : e.getKey();
+      List<Path> roots = e.getValue();
+      for (Path root : roots) {
+        String id = roots.size() > 1 ? e.getKey() + "@" + qualifier(root, roots) : e.getKey();
         entries.put(id, new Entry(id, e.getKey(), root));
       }
     }
     if (aliases != null) this.aliases.putAll(aliases);
+  }
+
+  /**
+   * The shortest tail of the workspace path that tells it apart from the other workspaces holding a
+   * decision service of the same name: the folder name, then parent/folder, and so on, then the full path.
+   */
+  static String qualifier(Path root, List<Path> all) {
+    for (int depth = 1; depth <= root.getNameCount(); depth++) {
+      String tail = tail(root, depth);
+      final int d = depth;
+      long same = all.stream().filter(other -> tail(other, d).equals(tail)).count();
+      if (same == 1) return tail;
+    }
+    return root.toString();
+  }
+
+  private static String tail(Path p, int depth) {
+    int n = p.getNameCount();
+    if (depth >= n) return p.toString().replace('\\', '/');
+    return p.subpath(n - depth, n).toString().replace('\\', '/');
   }
 
   public List<Entry> entries() {

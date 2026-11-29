@@ -164,6 +164,9 @@ final class Commands {
     }
   }
 
+  /** A version is one path component of letters, digits, dots, dashes and underscores, never "." or "..". */
+  static final java.util.regex.Pattern SAFE_VERSION = java.util.regex.Pattern.compile("(?!\\.{1,2}$)[A-Za-z0-9][A-Za-z0-9._-]{0,63}");
+
   @Command(name = "upgrade", description = "Install another odmkit release zip. Makes no network calls.")
   static final class Upgrade implements Callable<Integer> {
     @Parameters(paramLabel = "ZIP")
@@ -188,6 +191,11 @@ final class Commands {
           Files.copy(z, target, StandardCopyOption.REPLACE_EXISTING);
           if (rel.equals("VERSION")) version = Files.readString(target).strip();
         }
+      }
+      if (version != null && !SAFE_VERSION.matcher(version).matches()) {
+        deleteTree(staging);
+        o.println(zip + " names version '" + version + "', which is not a plain version number; nothing was changed.");
+        return 1;
       }
       if (version == null || !Files.exists(staging.resolve("odmkit.jar"))) {
         deleteTree(staging);

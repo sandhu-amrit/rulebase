@@ -45,6 +45,34 @@ class SessionTest {
   }
 
   @Test
+  void reindexesWhenProjectMetadataOrTheGlossaryChanges(@TempDir Path dir) throws Exception {
+    copy(FIXTURES.resolve("acme-workspace"), dir.resolve("acme"));
+    Session session = new Session(dir.resolve("acme"), null);
+    session.refreshNow();
+    Path glossary = dir.resolve("acme/.odmkit/glossary.yaml");
+    Files.writeString(glossary, Files.readString(glossary) + "\n");
+    session.refreshNow();
+    assertEquals(2, session.rebuilds(), "a glossary change re-links");
+    Path project;
+    try (Stream<Path> walk = Files.walk(dir.resolve("acme"))) {
+      project =
+          walk.filter(p -> p.getFileName().toString().equals(".ruleproject"))
+              .filter(p -> {
+                try {
+                  return Files.readString(p).contains("isADecisionService=\"true\"");
+                } catch (java.io.IOException e) {
+                  return false;
+                }
+              })
+              .findFirst()
+              .orElseThrow();
+    }
+    Files.writeString(project, Files.readString(project) + "\n");
+    session.refreshNow();
+    assertEquals(3, session.rebuilds(), "a .ruleproject change re-links");
+  }
+
+  @Test
   void findsProjectsImportedFromElsewhereThroughEclipseRecords(@TempDir Path dir) throws Exception {
     Path elsewhere = dir.resolve("checkout/miniloan");
     copy(FIXTURES.resolve("miniloan"), elsewhere);
