@@ -82,3 +82,7 @@ Start with `list_decision_services`, and pass the right `decision_service` to ev
 ```
 
 Every BAL line in the proposal has passed `validate_phrases`. Leave out a section that is empty, except **Open points**: if there are none, write "none".
+
+## Saving the proposal and getting approval
+
+When the person wants the change made, save the edits with `change_propose` and call `change_approve`, as in steps 6 and 7 of the `odmkit-requirement` skill (leave out `requirement` for a single request). odmkit checks the edits against the files, shows the person the proposal it renders itself, and asks them to approve it. Nothing in the workspace changes before that approval. Changes to decision-table rows and BOM members are proposed in the chat only for now.

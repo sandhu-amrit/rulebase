@@ -35,6 +35,8 @@ public final class Tools {
 
       For a requirement document or a policy, start with requirement_start: the requirement is written down as clauses with their source words, confirmed by the person (requirement_confirm asks them directly), and analysed clause by clause once every question is answered.
 
+      Before any edit, save the exact edits with change_propose and call change_approve: odmkit shows the person the proposal it renders and asks them to approve it. You cannot approve for them.
+
       Every answer ends with "checked": what was indexed, when, and any file that could not be read. Tell the user about errors there; an unread file can hide a rule.
       Never invent vocabulary. If a term is missing, report it as a vocabulary gap.""";
 
@@ -249,7 +251,9 @@ public final class Tools {
               if (!registry.problems().isEmpty()) o.set("problems", ModelExporter.JSON.valueToTree(registry.problems()));
               return o;
             }));
-    out.addAll(RequirementTools.specs(new odmkit.requirements.RequirementStore(odmkit.app.config.Paths.home().resolve("requirements"))));
+    odmkit.requirements.RequirementStore requirements = new odmkit.requirements.RequirementStore(odmkit.app.config.Paths.home().resolve("requirements"));
+    out.addAll(RequirementTools.specs(requirements));
+    out.addAll(ChangeTools.specs(registry, requirements, new odmkit.changes.ChangeStore(odmkit.app.config.Paths.home().resolve("changes"))));
     for (Def def : defs()) {
       out.add(
           spec(
@@ -323,6 +327,10 @@ public final class Tools {
       ObjectNode o = ModelExporter.JSON.createObjectNode();
       o.put("error", e.getMessage());
       return error(e.code, o);
+    } catch (odmkit.changes.ChangeStore.ChangeException e) {
+      ObjectNode o = ModelExporter.JSON.createObjectNode();
+      o.put("error", e.getMessage());
+      return error(e.code, o);
     } catch (ToolError e) {
       ObjectNode o = e.detail != null ? e.detail.deepCopy() : ModelExporter.JSON.createObjectNode();
       o.put("error", e.getMessage());
@@ -389,6 +397,9 @@ public final class Tools {
       case "get_ruleflow_paths" -> a.path("ruleflows").size() + " ruleflow(s)";
       case "drift" -> a.path("added").size() + " added, " + a.path("changed").size() + " changed, " + a.path("removed").size() + " removed";
       case "check" -> a.path("gates").size() + " gates";
+      case "change_propose" -> a.path("change").asString() + " proposed";
+      case "change_approve" -> a.path("approved").asBoolean() ? a.path("change").asString() + " approved" : a.path("change").asString() + " rejected";
+      case "change_status" -> a.has("changes") ? a.path("changes").size() + " change(s)" : a.path("change").asString() + " is " + a.path("status").asString();
       case "requirement_start" -> "requirement " + a.path("id").asString() + " created; convert it to the standard format";
       case "requirement_save" -> a.path("id").asString() + " saved, version " + a.path("version").asString() + ", " + a.path("clauses").size() + " clause(s)";
       case "requirement_confirm" -> a.path("confirmed").asBoolean() ? a.path("id").asString() + " confirmed" : a.path("id").asString() + " needs changes";

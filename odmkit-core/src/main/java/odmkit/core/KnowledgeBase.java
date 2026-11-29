@@ -260,7 +260,7 @@ public final class KnowledgeBase {
   }
 
   /** Tasks that select a package, directly or through a parent package. */
-  List<Selection> tasksSelectingPackage(String pkg) {
+  public List<Selection> tasksSelectingPackage(String pkg) {
     List<Selection> out = new ArrayList<>();
     String current = pkg;
     while (!current.isEmpty()) {

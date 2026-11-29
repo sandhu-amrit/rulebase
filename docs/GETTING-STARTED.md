@@ -68,7 +68,9 @@ Give the assistant the requirement: *"Work this requirement: C:\requirements\loa
 1. The assistant writes it down as numbered clauses, each quoting the words it comes from, and lists what is unclear as questions.
 2. It asks you the questions in the chat. Answer in your own words.
 3. odmkit asks **you** directly, in the assistant's window, whether the clauses say what the requirement means. The assistant can't answer this for you.
-4. Only then does it analyse each clause against the rules, and write one proposal: what to change, what to add, what's missing from the vocabulary, and what's already true.
+4. Only then does it analyse each clause against the rules.
+5. It saves one proposal with the exact edits: each rule's text before and after, new rules, and the clauses that need nothing (already true, or missing from the vocabulary). odmkit checks every edit against the files and shows you the proposal it renders itself.
+6. You approve it, or reject it with a comment and get a new one. Nothing in the workspace changes before your approval.
 
 If the Word document still has tracked changes, accept or reject them first. Requirements are kept in `%USERPROFILE%\odmkit\requirements\`.
 

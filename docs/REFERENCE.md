@@ -49,6 +49,18 @@ A requirement is written down as clauses, each quoting the words it comes from, 
 | `requirement_classify` | `id`, `clause`, `classification`, `suggestion` | Records the analysis of a clause; only once the requirement is confirmed and the clause has no open questions |
 | `requirement_status` | `id` | One requirement in full, or every requirement with its state |
 
+### Proposal tools
+
+A proposal holds the exact edits. odmkit checks them against the files as they are now, renders the proposal, and asks you to approve it. Nothing in the workspace changes here.
+
+| Tool | Inputs | Does |
+| --- | --- | --- |
+| `change_propose` | `decision_service`, `requirement`, `summary`, `edits`, `unchanged` | Checks and saves `C<n>`: each artifact exists, each `before` is its current text, every condition and action validates, a new rule's package is run by a ruleflow, and, for a requirement, every clause is confirmed, classified and covered. A proposal with problems is not saved; every problem is listed. A new proposal for the same requirement replaces the open one |
+| `change_approve` | `change`, `chat_approval` | Shows you the proposal and asks: Approve these edits, or Reject with a comment. The approval covers exactly those edits (by hash); if a file changed since the proposal, it must be proposed again |
+| `change_status` | `change` | One change with its rendered proposal and history, or every change with its status |
+
+Edits this version proposes: a rule's text (`definitions`, `if`, `then` or `else`), a new rule, and what a ruleflow task runs.
+
 The standard form, `requirement.md`, has a header and four sections in this order: **Clauses** (`### R7.1 <title>`, a statement, then `> Source: "<exact words>"`), **Examples** (`### R7.1-E1` with `- Given:` and `- Expect:`), **Open questions** and **Answers** (`- R7.1: <text>`). A section with nothing in it holds `None.`
 
 Each result is structured content plus a one-line summary for assistants that read only text.
@@ -68,6 +80,9 @@ An error sets `isError` and returns `{ "error": { "code", "message", … } }`, k
 | `TRACKED_CHANGES`, `UNREADABLE` | The requirement document can't be read as it is (accept or reject tracked changes; save as `.docx`) |
 | `FORMAT` | The standard form has problems (all listed); it was not saved |
 | `REQUIREMENT_UNCONFIRMED`, `OPEN_QUESTIONS` | The requirement isn't confirmed yet, or a clause still has unanswered questions |
+| `PROPOSAL_INVALID` | The proposal has problems (all listed); it was not saved |
+| `STALE` | A file changed since the proposal; propose again |
+| `CHANGE_STATE` | The change isn't waiting for approval (already approved, rejected or replaced) |
 | `ELICITATION_UNAVAILABLE` | The assistant can't show odmkit's question; confirm in the chat instead |
 | `NOT_NOW` | You didn't answer odmkit's question (or it timed out); nothing was recorded |
 | `SCHEMA_VERSION` | A record from another odmkit version; it stays readable as text |
@@ -89,6 +104,7 @@ An error sets `isError` and returns `{ "error": { "code", "message", … } }`, k
 | --- | --- |
 | `%USERPROFILE%\odmkit\config.yaml` (`~/odmkit/` elsewhere) | Registered workspaces, ODM folder, connected assistants, defaults |
 | `%USERPROFILE%\odmkit\requirements\R<n>\` | A requirement: `original/`, `original.txt`, `requirement.md` (the standard form; earlier confirmed versions as `requirement.v<k>.md`), `record.yaml` (classifications, confirmations) |
+| `%USERPROFILE%\odmkit\changes\C<n>\` | A change: `change.json` (the exact edits, their hash, status and history) and `proposal.md` (the proposal as you were shown it) |
 | `%USERPROFILE%\odmkit\logs\` | Logs; no rule content |
 | `%LOCALAPPDATA%\odmkit\cache\` (`~/Library/Caches/odmkit/`, `~/.cache/odmkit/`) | Disposable: drift snapshots |
 | `%LOCALAPPDATA%\Programs\odmkit\` (`~/.local/share/odmkit/`) | The program: a launcher, `current`, and one folder per version |

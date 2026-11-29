@@ -15,5 +15,6 @@
     <dependency><groupId>odmkit</groupId><artifactId>odmkit-requirements</artifactId></dependency>
     <dependency><groupId>odmkit</groupId><artifactId>odmkit-author</artifactId></dependency>
     <dependency><groupId>odmkit</groupId><artifactId>odmkit-odm</artifactId></dependency>
+    <dependency><groupId>tools.jackson.dataformat</groupId><artifactId>jackson-dataformat-yaml</artifactId></dependency>
   </dependencies>
 </project>

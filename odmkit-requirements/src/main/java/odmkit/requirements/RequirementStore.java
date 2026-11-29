@@ -2,13 +2,10 @@ package odmkit.requirements;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
-import java.nio.channels.FileChannel;
-import java.nio.channels.FileLock;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
-import java.nio.file.StandardOpenOption;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -16,7 +13,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.regex.Pattern;
-import java.util.stream.Stream;
 import tools.jackson.dataformat.yaml.YAMLMapper;
 
 /**
@@ -75,7 +71,7 @@ public final class RequirementStore {
         } else extracted = Files.readString(file, StandardCharsets.UTF_8);
       } else if (text != null && !text.isBlank()) extracted = text;
       else throw new RequirementException("INPUT_INVALID", "Give a file or the text of the requirement.");
-      String id = "R" + nextNumber();
+      String id = "R" + odmkit.core.store.Records.next(root, "R");
       Path dir = root.resolve(id);
       Files.createDirectories(dir.resolve("original"));
       if (file != null) Files.copy(file, dir.resolve("original").resolve(file.getFileName()), StandardCopyOption.REPLACE_EXISTING);
@@ -230,15 +226,7 @@ public final class RequirementStore {
   }
 
   public List<String> ids() {
-    List<String> out = new ArrayList<>();
-    if (!Files.isDirectory(root)) return out;
-    try (Stream<Path> list = Files.list(root)) {
-      for (Path p : list.toList()) if (ID.matcher(p.getFileName().toString()).matches()) out.add(p.getFileName().toString());
-    } catch (IOException e) {
-      throw new UncheckedIOException(e);
-    }
-    out.sort((a, b) -> Integer.compare(Integer.parseInt(a.substring(1)), Integer.parseInt(b.substring(1))));
-    return out;
+    return odmkit.core.store.Records.ids(root, "R");
   }
 
   @SuppressWarnings("unchecked")
@@ -260,32 +248,7 @@ public final class RequirementStore {
   }
 
   private static void write(Path file, String text) {
-    try {
-      Path tmp = file.resolveSibling(file.getFileName() + ".tmp");
-      Files.writeString(tmp, text, StandardCharsets.UTF_8);
-      Files.move(tmp, file, StandardCopyOption.REPLACE_EXISTING);
-    } catch (IOException e) {
-      throw new UncheckedIOException(e);
-    }
-  }
-
-  /** The next requirement number, taken under a file lock so two sessions never take the same one. */
-  private int nextNumber() throws IOException {
-    Files.createDirectories(root);
-    Path counter = root.resolve("next");
-    try (FileChannel ch = FileChannel.open(counter, StandardOpenOption.CREATE, StandardOpenOption.READ, StandardOpenOption.WRITE);
-        FileLock lock = ch.lock()) {
-      if (!lock.isValid()) throw new IOException("could not lock " + counter);
-      java.nio.ByteBuffer buf = java.nio.ByteBuffer.allocate(32);
-      int read = ch.read(buf, 0);
-      String current = read > 0 ? new String(buf.array(), 0, read, StandardCharsets.UTF_8).strip() : "";
-      int n = parseInt(current, 0);
-      for (String existing : ids()) n = Math.max(n, Integer.parseInt(existing.substring(1)));
-      n++;
-      ch.truncate(0);
-      ch.write(java.nio.ByteBuffer.wrap((n + "\n").getBytes(StandardCharsets.UTF_8)), 0);
-      return n;
-    }
+    odmkit.core.store.Records.write(file, text);
   }
 
   private static int parseInt(String s, int fallback) {

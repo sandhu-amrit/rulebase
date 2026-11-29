@@ -58,17 +58,25 @@ Record the result of each clause with `requirement_classify`:
 | `out-of-scope` | Not about these rules (another system, a process) |
 | `unclear` | Still needs the person |
 
-## 6. Report
+## 6. Propose the exact edits
 
-Write one proposal for the whole requirement, in the shape of the `odmkit-change` skill, with a **Clauses** section first:
+Once every clause is classified, call `change_propose` once for the whole requirement, with `requirement` set to its id:
 
-```markdown
-### Clauses
+- **`edits`**: the exact edits, each naming the clauses it serves and why.
+  - Change a rule: `{"kind": "edit", "artifact": "rule", "ref": "<id or name>", "part": "if", "before": "<the exact current text, from get_artifact>", "after": "<the new text>", "clauses": ["R7.1"], "why": "..."}`.
+  - New rule: `{"kind": "add", "artifact": "rule", "package": "<package>", "name": "<name>", "text": "<the whole BAL>", "clauses": ["R7.2"], "why": "..."}`. Pick a package a ruleflow runs.
+  - What a ruleflow task runs: `{"kind": "edit", "artifact": "ruleflow", "ruleflow": "<id>", "task": "<task id>", "add": ["<package>"], "clauses": [...], "why": "..."}`.
+- **`unchanged`**: every clause without an edit, with the reason: already true (cite the rule), a vocabulary gap (BOM changes come later), out of scope.
 
-| # | Clause | Result |
-| R7.1 | Decline above 40% debt-to-income | change 1 |
-| R7.2 | Minimum score rises to 620 | change 2 |
-| R7.3 | Flag temporary employment | vocabulary gap |
-```
+Merge clauses that change the same rule into one edit. Validate every new condition and action with `validate_phrases` first. odmkit checks everything again; if it answers `PROPOSAL_INVALID`, fix each listed problem and propose again.
 
-Merge clauses that change the same artifact into one change, and list conflicts between clauses under Open points without picking a side.
+## 7. Get the person's approval
+
+Call `change_approve` with the change id. odmkit shows the person the proposal it rendered itself and asks them to approve it or reject it with a comment. You cannot approve for them.
+
+- Rejected: change the proposal as the comment says, call `change_propose` again (it replaces the open one), then `change_approve`.
+- `ELICITATION_UNAVAILABLE`: show the `proposal` from `change_status` in the chat exactly as it is, ask the person to approve it in their own words, and call `change_approve` again with `chat_approval` set to their words.
+- `STALE`: a file changed since the proposal. Read the rules again and propose again.
+- `NOT_NOW`: stop and wait.
+
+An approved change is applied in the next step of odmkit (writing the files and building them); until then nothing in the workspace changes. Tell the person what was approved, in two or three lines, and list any conflicts between clauses under open points without picking a side.
