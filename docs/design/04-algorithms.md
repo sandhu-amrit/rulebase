@@ -75,7 +75,7 @@ Undo journals recover the same way, with the roles of `before` and `after` swapp
 - Each job writes `job.yaml` when it starts, at each progress step (at most once a second) and when it ends.
 - Progress goes to the assistant as MCP progress notifications when the tool call carried a progress token, and always into `job.yaml`.
 - `job_wait` blocks on the job's completion for up to `seconds`, then returns its state. If the session restarted, a job whose process id is gone is reported `interrupted`.
-- The rule runner (`odmkit-runner`, added in 0.7) is one JVM per decision service, kept warm. It's restarted when its ruleset archive changes, and stopped after 15 minutes idle or when the server exits.
+- The rule runner (`odmkit.runner`, a separate JVM started from odmkit's own jar, built in 0.7) is one JVM per decision service, kept warm. It's restarted when its ruleset archive changes, and stopped after 15 minutes idle or when the server exits.
 
 ## 4.8 The approval question
 
