@@ -539,7 +539,7 @@
         "task": "eligibility"
        },
        {
-        "actions": "&#13;print the approval status of 'the loan' ;",
+        "actions": "print the approval status of 'the loan' ;",
         "after": [],
         "before": [
          "task_3",
@@ -1069,7 +1069,7 @@
       "rules": []
      },
      {
-      "actions": "&#13;print the approval status of 'the loan' ;",
+      "actions": "print the approval status of 'the loan' ;",
       "id": "task_2",
       "kind": "stop",
       "packages": [],

@@ -141,9 +141,17 @@ public final class WorkspaceScanner {
     }
   }
 
+  /** Workspace-relative path, NFC-normalized: macOS can list accented names decomposed. */
   private static String rel(Path root, Path p) {
-    String r = Text.portablePath(root.relativize(p).toString());
-    return r;
+    return nfc(Text.portablePath(root.relativize(p).toString()));
+  }
+
+  private static String nfc(String s) {
+    return java.text.Normalizer.normalize(s, java.text.Normalizer.Form.NFC);
+  }
+
+  private static Path key(Path p) {
+    return Path.of(nfc(p.toAbsolutePath().normalize().toString()));
   }
 
   private static final Pattern PLATFORM = Pattern.compile("^platform:/([^/]+)");
@@ -410,13 +418,13 @@ public final class WorkspaceScanner {
             Warning.info(project.folder + "/" + folder, "source folder declared in .ruleproject does not exist"));
         continue;
       }
-      seen.add(dir.toAbsolutePath().normalize());
+      seen.add(key(dir));
       walk(root, project, dir, "source", dir, files, skipped, warnings, previous, stats);
     }
     for (String folder : project.bomFolders) {
       Path dir = projectDir.resolve(folder);
       if (!Files.exists(dir)) continue;
-      seen.add(dir.toAbsolutePath().normalize());
+      seen.add(key(dir));
       walk(root, project, dir, "bom", null, files, skipped, warnings, previous, stats);
     }
     List<Path> top = list(projectDir);
@@ -425,7 +433,7 @@ public final class WorkspaceScanner {
       String name = entry.getFileName().toString();
       if (!Files.isDirectory(entry) || SKIP_DIRS.contains(name) || name.startsWith(".")) continue;
       Path dir = entry.toAbsolutePath().normalize();
-      if (seen.contains(dir)) continue;
+      if (seen.contains(key(dir))) continue;
       if (name.equals("templates") || name.equals("queries")) {
         countInto(dir, skipped, name);
         continue;
@@ -470,7 +478,7 @@ public final class WorkspaceScanner {
           warnings.add(Warning.info(relPath, "file type '" + key + "' is not indexed"));
         continue;
       }
-      String packageName = sourceRoot != null ? packageOf(sourceRoot.relativize(dir).toString()) : "";
+      String packageName = sourceRoot != null ? nfc(packageOf(sourceRoot.relativize(dir).toString())) : "";
       BasicFileAttributes attributes;
       try {
         attributes = Files.readAttributes(full, BasicFileAttributes.class);

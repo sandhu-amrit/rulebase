@@ -14,6 +14,8 @@ const parser = new XMLParser({
     ignorePiTags: true,
     parseTagValue: false,
     parseAttributeValue: false,
+    // Numeric character references (`&#13;` in rule text) are decoded like any XML parser does.
+    htmlEntities: true,
     // Callbacks get a matcher, not a path string: building strings per element was the top cost.
     jPath: false,
     isArray: (_name, _jpath, _isLeaf, isAttribute) => !isAttribute,

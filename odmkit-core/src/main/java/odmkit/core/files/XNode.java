@@ -1,8 +1,6 @@
 package odmkit.core.files;
 
-import java.io.ByteArrayInputStream;
 import java.io.IOException;
-import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 import javax.xml.XMLConstants;
@@ -50,8 +48,8 @@ public final class XNode {
               throw e;
             }
           });
-      Document doc =
-          builder.parse(new ByteArrayInputStream(content.getBytes(StandardCharsets.UTF_8)));
+      // Already decoded text: a Reader, so the declared encoding is not applied a second time.
+      Document doc = builder.parse(new org.xml.sax.InputSource(new java.io.StringReader(content)));
       Element root = doc.getDocumentElement();
       if (root == null) throw new XmlException("no root element");
       return new XNode(root);

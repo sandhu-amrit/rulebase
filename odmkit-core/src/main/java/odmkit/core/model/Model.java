@@ -1,5 +1,6 @@
 package odmkit.core.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -120,6 +121,7 @@ public final class Model {
     public Operation operation;
     public List<Variable> variables;
 
+    @JsonIgnore
     public boolean isRule() {
       return RULE_KINDS.contains(type);
     }
@@ -239,9 +241,10 @@ public final class Model {
 
   public static final class Warning {
     public String path;
-    public String message;
     /** error | info */
     public String severity;
+
+    public String message;
 
     public Warning() {}
 
