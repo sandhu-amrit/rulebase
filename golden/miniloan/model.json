@@ -1,0 +1,2257 @@
+{
+ "decisionService": "Miniloan Service",
+ "derived": {
+  "decisionServices": {
+   "counts": {
+    "actionRule": 3,
+    "classes": 2,
+    "decisionOperation": 1,
+    "decisionTable": 1,
+    "glossaryEntries": 0,
+    "members": 17,
+    "package": 2,
+    "phrases": 20,
+    "ruleflow": 1,
+    "rulesetParameters": 2,
+    "variableSet": 1,
+    "virtualMembers": 0
+   },
+   "decisionService": "Miniloan Service",
+   "locale": "en_US",
+   "notIndexed": {},
+   "projects": [
+    {
+     "decisionService": true,
+     "folder": "miniloan",
+     "name": "Miniloan Service",
+     "references": [
+      "miniloan-xom"
+     ]
+    }
+   ],
+   "warnings": {
+    "errors": [],
+    "infoCount": 0
+   },
+   "workspace": "<fixtures>"
+  },
+  "impact": {
+   "miniloan.Borrower.Borrower()": {
+    "affected": [],
+    "derived": [],
+    "resolvedTo": [
+     "miniloan.Borrower.Borrower()"
+    ],
+    "target": "miniloan.Borrower.Borrower()",
+    "total": 0
+   },
+   "miniloan.Borrower.Borrower(string,int,int)": {
+    "affected": [],
+    "derived": [],
+    "resolvedTo": [
+     "miniloan.Borrower.Borrower(string,int,int)"
+    ],
+    "target": "miniloan.Borrower.Borrower(string,int,int)",
+    "total": 0
+   },
+   "miniloan.Borrower.creditScore": {
+    "affected": [
+     {
+      "artifact": {
+       "id": "9bc888e9-e5d9-4cd1-948b-2c435648e0d9",
+       "name": "minimum credit score",
+       "package": "eligibility",
+       "path": "miniloan/rules/eligibility/minimum credit score.brl",
+       "project": "Miniloan Service",
+       "type": "actionRule"
+      },
+      "reason": "conditions uses \"credit score of 'the borrower'\"",
+      "resolved": true
+     },
+     {
+      "artifact": {
+       "id": "91025540-61cb-4392-9731-d5c155081a58",
+       "name": "repayment and score",
+       "package": "eligibility",
+       "path": "miniloan/rules/eligibility/repayment and score.dta",
+       "project": "Miniloan Service",
+       "type": "decisionTable"
+      },
+      "reason": "column C1 (condition) uses \"credit score of 'the borrower'\"",
+      "resolved": true
+     }
+    ],
+    "derived": [],
+    "resolvedTo": [
+     "miniloan.Borrower.creditScore"
+    ],
+    "target": "miniloan.Borrower.creditScore",
+    "total": 2
+   },
+   "miniloan.Borrower.name": {
+    "affected": [],
+    "derived": [],
+    "resolvedTo": [
+     "miniloan.Borrower.name"
+    ],
+    "target": "miniloan.Borrower.name",
+    "total": 0
+   },
+   "miniloan.Borrower.yearlyIncome": {
+    "affected": [
+     {
+      "artifact": {
+       "id": "f5ad9c90-3892-433d-88ad-12de47e9d6ae",
+       "name": "minimum income",
+       "package": "eligibility",
+       "path": "miniloan/rules/eligibility/minimum income.brl",
+       "project": "Miniloan Service",
+       "type": "actionRule"
+      },
+      "reason": "conditions uses \"yearly income of 'the borrower'\"",
+      "resolved": true
+     },
+     {
+      "artifact": {
+       "id": "91025540-61cb-4392-9731-d5c155081a58",
+       "name": "repayment and score",
+       "package": "eligibility",
+       "path": "miniloan/rules/eligibility/repayment and score.dta",
+       "project": "Miniloan Service",
+       "type": "decisionTable"
+      },
+      "reason": "preconditions uses \"yearly income of 'the borrower'\"",
+      "resolved": true
+     },
+     {
+      "artifact": {
+       "id": "91025540-61cb-4392-9731-d5c155081a58",
+       "name": "repayment and score",
+       "package": "eligibility",
+       "path": "miniloan/rules/eligibility/repayment and score.dta",
+       "project": "Miniloan Service",
+       "type": "decisionTable"
+      },
+      "reason": "column C0 (condition) uses \"yearly income of 'the borrower'\"",
+      "resolved": true
+     }
+    ],
+    "derived": [],
+    "resolvedTo": [
+     "miniloan.Borrower.yearlyIncome"
+    ],
+    "target": "miniloan.Borrower.yearlyIncome",
+    "total": 3
+   },
+   "miniloan.Loan.Loan()": {
+    "affected": [],
+    "derived": [],
+    "resolvedTo": [
+     "miniloan.Loan.Loan()"
+    ],
+    "target": "miniloan.Loan.Loan()",
+    "total": 0
+   },
+   "miniloan.Loan.Loan(int,int,double)": {
+    "affected": [],
+    "derived": [],
+    "resolvedTo": [
+     "miniloan.Loan.Loan(int,int,double)"
+    ],
+    "target": "miniloan.Loan.Loan(int,int,double)",
+    "total": 0
+   },
+   "miniloan.Loan.addToMessages(string)": {
+    "affected": [
+     {
+      "artifact": {
+       "id": "9bc888e9-e5d9-4cd1-948b-2c435648e0d9",
+       "name": "minimum credit score",
+       "package": "eligibility",
+       "path": "miniloan/rules/eligibility/minimum credit score.brl",
+       "project": "Miniloan Service",
+       "type": "actionRule"
+      },
+      "reason": "actions uses \"add \"Credit score below 200\" to the messages of 'the loan'\"",
+      "resolved": true
+     },
+     {
+      "artifact": {
+       "id": "f5ad9c90-3892-433d-88ad-12de47e9d6ae",
+       "name": "minimum income",
+       "package": "eligibility",
+       "path": "miniloan/rules/eligibility/minimum income.brl",
+       "project": "Miniloan Service",
+       "type": "actionRule"
+      },
+      "reason": "actions uses \"add \"Too big Debt-To-Income ratio\" to the messages of 'the loan'\"",
+      "resolved": true
+     },
+     {
+      "artifact": {
+       "id": "91025540-61cb-4392-9731-d5c155081a58",
+       "name": "repayment and score",
+       "package": "eligibility",
+       "path": "miniloan/rules/eligibility/repayment and score.dta",
+       "project": "Miniloan Service",
+       "type": "decisionTable"
+      },
+      "reason": "column A0 (action) uses \"add <a string> to the messages of 'the loan'\"",
+      "resolved": true
+     },
+     {
+      "artifact": {
+       "id": "50dc8154-1da8-4263-8666-d33e4e8b6c79",
+       "name": "maximum amount",
+       "package": "validation",
+       "path": "miniloan/rules/validation/maximum amount.brl",
+       "project": "Miniloan Service",
+       "type": "actionRule"
+      },
+      "reason": "actions uses \"add \"The loan cannot exceed 1,000,000\" to the messages of 'the loan'\"",
+      "resolved": true
+     }
+    ],
+    "derived": [],
+    "resolvedTo": [
+     "miniloan.Loan.addToMessages(string)"
+    ],
+    "target": "miniloan.Loan.addToMessages(string)",
+    "total": 4
+   },
+   "miniloan.Loan.amount": {
+    "affected": [
+     {
+      "artifact": {
+       "id": "50dc8154-1da8-4263-8666-d33e4e8b6c79",
+       "name": "maximum amount",
+       "package": "validation",
+       "path": "miniloan/rules/validation/maximum amount.brl",
+       "project": "Miniloan Service",
+       "type": "actionRule"
+      },
+      "reason": "conditions uses \"amount of 'the loan'\"",
+      "resolved": true
+     }
+    ],
+    "derived": [],
+    "resolvedTo": [
+     "miniloan.Loan.amount"
+    ],
+    "target": "miniloan.Loan.amount",
+    "total": 1
+   },
+   "miniloan.Loan.approvalStatus": {
+    "affected": [
+     {
+      "artifact": {
+       "id": "f52ba17a-2a7e-4caa-9092-fecf906fcd6d",
+       "name": "miniloan",
+       "package": "",
+       "path": "miniloan/rules/miniloan.rfl",
+       "project": "Miniloan Service",
+       "type": "ruleflow"
+      },
+      "reason": "task task_2 uses \"approval status of 'the loan'\"",
+      "resolved": true
+     }
+    ],
+    "derived": [],
+    "resolvedTo": [
+     "miniloan.Loan.approvalStatus"
+    ],
+    "target": "miniloan.Loan.approvalStatus",
+    "total": 1
+   },
+   "miniloan.Loan.approved": {
+    "affected": [
+     {
+      "artifact": {
+       "id": "91025540-61cb-4392-9731-d5c155081a58",
+       "name": "repayment and score",
+       "package": "eligibility",
+       "path": "miniloan/rules/eligibility/repayment and score.dta",
+       "project": "Miniloan Service",
+       "type": "decisionTable"
+      },
+      "reason": "column A1 (action) sets \"make it <a boolean> that 'the loan' is approved\"",
+      "resolved": true
+     },
+     {
+      "artifact": {
+       "id": "f52ba17a-2a7e-4caa-9092-fecf906fcd6d",
+       "name": "miniloan",
+       "package": "",
+       "path": "miniloan/rules/miniloan.rfl",
+       "project": "Miniloan Service",
+       "type": "ruleflow"
+      },
+      "reason": "transition transition_1 condition uses \"'the loan' is approved\"",
+      "resolved": true
+     }
+    ],
+    "derived": [],
+    "resolvedTo": [
+     "miniloan.Loan.approved"
+    ],
+    "target": "miniloan.Loan.approved",
+    "total": 2
+   },
+   "miniloan.Loan.duration": {
+    "affected": [],
+    "derived": [],
+    "resolvedTo": [
+     "miniloan.Loan.duration"
+    ],
+    "target": "miniloan.Loan.duration",
+    "total": 0
+   },
+   "miniloan.Loan.messages": {
+    "affected": [],
+    "derived": [],
+    "resolvedTo": [
+     "miniloan.Loan.messages"
+    ],
+    "target": "miniloan.Loan.messages",
+    "total": 0
+   },
+   "miniloan.Loan.reject()": {
+    "affected": [
+     {
+      "artifact": {
+       "id": "9bc888e9-e5d9-4cd1-948b-2c435648e0d9",
+       "name": "minimum credit score",
+       "package": "eligibility",
+       "path": "miniloan/rules/eligibility/minimum credit score.brl",
+       "project": "Miniloan Service",
+       "type": "actionRule"
+      },
+      "reason": "actions uses \"reject 'the loan'\"",
+      "resolved": true
+     },
+     {
+      "artifact": {
+       "id": "f5ad9c90-3892-433d-88ad-12de47e9d6ae",
+       "name": "minimum income",
+       "package": "eligibility",
+       "path": "miniloan/rules/eligibility/minimum income.brl",
+       "project": "Miniloan Service",
+       "type": "actionRule"
+      },
+      "reason": "actions uses \"reject 'the loan'\"",
+      "resolved": true
+     },
+     {
+      "artifact": {
+       "id": "50dc8154-1da8-4263-8666-d33e4e8b6c79",
+       "name": "maximum amount",
+       "package": "validation",
+       "path": "miniloan/rules/validation/maximum amount.brl",
+       "project": "Miniloan Service",
+       "type": "actionRule"
+      },
+      "reason": "actions uses \"reject 'the loan'\"",
+      "resolved": true
+     }
+    ],
+    "derived": [],
+    "resolvedTo": [
+     "miniloan.Loan.reject()"
+    ],
+    "target": "miniloan.Loan.reject()",
+    "total": 3
+   },
+   "miniloan.Loan.removeFromMessages(string)": {
+    "affected": [],
+    "derived": [],
+    "resolvedTo": [
+     "miniloan.Loan.removeFromMessages(string)"
+    ],
+    "target": "miniloan.Loan.removeFromMessages(string)",
+    "total": 0
+   },
+   "miniloan.Loan.yearlyInterestRate": {
+    "affected": [],
+    "derived": [],
+    "resolvedTo": [
+     "miniloan.Loan.yearlyInterestRate"
+    ],
+    "target": "miniloan.Loan.yearlyInterestRate",
+    "total": 0
+   },
+   "miniloan.Loan.yearlyRepayment": {
+    "affected": [
+     {
+      "artifact": {
+       "id": "f5ad9c90-3892-433d-88ad-12de47e9d6ae",
+       "name": "minimum income",
+       "package": "eligibility",
+       "path": "miniloan/rules/eligibility/minimum income.brl",
+       "project": "Miniloan Service",
+       "type": "actionRule"
+      },
+      "reason": "conditions uses \"yearly repayment of 'the loan'\"",
+      "resolved": true
+     },
+     {
+      "artifact": {
+       "id": "91025540-61cb-4392-9731-d5c155081a58",
+       "name": "repayment and score",
+       "package": "eligibility",
+       "path": "miniloan/rules/eligibility/repayment and score.dta",
+       "project": "Miniloan Service",
+       "type": "decisionTable"
+      },
+      "reason": "column C0 (condition) uses \"yearly repayment of 'the loan'\"",
+      "resolved": true
+     }
+    ],
+    "derived": [],
+    "resolvedTo": [
+     "miniloan.Loan.yearlyRepayment"
+    ],
+    "target": "miniloan.Loan.yearlyRepayment",
+    "total": 2
+   }
+  },
+  "operations": {
+   "30b58bec-77bb-430f-a9dd-2ed16dfa4426": {
+    "operations": [
+     {
+      "id": "30b58bec-77bb-430f-a9dd-2ed16dfa4426",
+      "name": "Miniloan Service Operation",
+      "package": "",
+      "path": "miniloan/deployment/Miniloan Service Operation.dop",
+      "project": "Miniloan Service",
+      "ruleflow": "miniloan",
+      "ruleset": "Miniloan_ServiceRuleset",
+      "signature": [
+       {
+        "direction": "IN",
+        "name": "borrower",
+        "type": "miniloan.Borrower",
+        "verbalization": "the borrower"
+       },
+       {
+        "direction": "IN_OUT",
+        "name": "loan",
+        "type": "miniloan.Loan",
+        "verbalization": "the loan"
+       }
+      ],
+      "type": "decisionOperation"
+     }
+    ]
+   }
+  },
+  "ruleflowPaths": {
+   "f52ba17a-2a7e-4caa-9092-fecf906fcd6d": {
+    "legend": "order: steps from the start (tasks with the same order can run on different branches). reachedWhen: the conditions on every path from the start; 'otherwise' is the transition taken when none of its siblings' conditions hold.",
+    "ruleflows": [
+     {
+      "id": "f52ba17a-2a7e-4caa-9092-fecf906fcd6d",
+      "name": "miniloan",
+      "package": "",
+      "path": "miniloan/rules/miniloan.rfl",
+      "project": "Miniloan Service",
+      "runBy": [
+       "operation 'Miniloan Service Operation'"
+      ],
+      "start": [
+       "task_3"
+      ],
+      "tasks": [
+       {
+        "after": [
+         "validation",
+         "eligibility",
+         "task_2"
+        ],
+        "before": [],
+        "kind": "start",
+        "next": [
+         "validation"
+        ],
+        "order": 0,
+        "reachedWhen": "always",
+        "task": "task_3"
+       },
+       {
+        "after": [
+         "eligibility",
+         "task_2"
+        ],
+        "algorithm": "Fastpath",
+        "before": [
+         "task_3"
+        ],
+        "kind": "rule",
+        "next": [
+         "eligibility",
+         "task_2"
+        ],
+        "notes": [
+         "Fastpath: rules are matched once against the data; changes made by actions do not re-trigger rules in this task."
+        ],
+        "order": 1,
+        "reachedWhen": "always",
+        "ruleNames": [
+         "maximum amount"
+        ],
+        "rules": 1,
+        "selectsPackages": [
+         "validation"
+        ],
+        "task": "validation"
+       },
+       {
+        "after": [
+         "task_2"
+        ],
+        "algorithm": "RetePlus",
+        "before": [
+         "task_3",
+         "validation"
+        ],
+        "kind": "rule",
+        "next": [
+         "task_2"
+        ],
+        "notes": [
+         "RetePlus: inference. An action that changes data can make other rules in this task eligible again; rule priority decides the order."
+        ],
+        "order": 2,
+        "paths": [
+         [
+          "'the loan' is approved"
+         ]
+        ],
+        "reachedWhen": "'the loan' is approved",
+        "ruleNames": [
+         "minimum credit score",
+         "minimum income",
+         "repayment and score"
+        ],
+        "rules": 3,
+        "selectsPackages": [
+         "eligibility"
+        ],
+        "task": "eligibility"
+       },
+       {
+        "actions": "&#13;print the approval status of 'the loan' ;",
+        "after": [],
+        "before": [
+         "task_3",
+         "validation",
+         "eligibility"
+        ],
+        "kind": "stop",
+        "next": [],
+        "order": 3,
+        "reachedWhen": "always",
+        "task": "task_2"
+       }
+      ],
+      "type": "ruleflow"
+     }
+    ]
+   }
+  },
+  "runs": {
+   "50dc8154-1da8-4263-8666-d33e4e8b6c79": {
+    "description": {
+     "lines": [
+      "ruleflow 'miniloan' task 'validation'"
+     ],
+     "runs": true
+    },
+    "path": {
+     "operations": [
+      "30b58bec-77bb-430f-a9dd-2ed16dfa4426"
+     ],
+     "selectedBy": [
+      {
+       "flow": "f52ba17a-2a7e-4caa-9092-fecf906fcd6d",
+       "reason": "ruleflow 'miniloan' task 'validation'",
+       "task": "validation"
+      }
+     ]
+    }
+   },
+   "91025540-61cb-4392-9731-d5c155081a58": {
+    "description": {
+     "lines": [
+      "ruleflow 'miniloan' task 'eligibility'; reached when: 'the loan' is approved"
+     ],
+     "runs": true
+    },
+    "path": {
+     "operations": [
+      "30b58bec-77bb-430f-a9dd-2ed16dfa4426"
+     ],
+     "selectedBy": [
+      {
+       "flow": "f52ba17a-2a7e-4caa-9092-fecf906fcd6d",
+       "reason": "ruleflow 'miniloan' task 'eligibility'; reached when: 'the loan' is approved",
+       "task": "eligibility"
+      }
+     ]
+    }
+   },
+   "9bc888e9-e5d9-4cd1-948b-2c435648e0d9": {
+    "description": {
+     "lines": [
+      "ruleflow 'miniloan' task 'eligibility'; reached when: 'the loan' is approved"
+     ],
+     "runs": true
+    },
+    "path": {
+     "operations": [
+      "30b58bec-77bb-430f-a9dd-2ed16dfa4426"
+     ],
+     "selectedBy": [
+      {
+       "flow": "f52ba17a-2a7e-4caa-9092-fecf906fcd6d",
+       "reason": "ruleflow 'miniloan' task 'eligibility'; reached when: 'the loan' is approved",
+       "task": "eligibility"
+      }
+     ]
+    }
+   },
+   "f5ad9c90-3892-433d-88ad-12de47e9d6ae": {
+    "description": {
+     "lines": [
+      "ruleflow 'miniloan' task 'eligibility'; reached when: 'the loan' is approved"
+     ],
+     "runs": true
+    },
+    "path": {
+     "operations": [
+      "30b58bec-77bb-430f-a9dd-2ed16dfa4426"
+     ],
+     "selectedBy": [
+      {
+       "flow": "f52ba17a-2a7e-4caa-9092-fecf906fcd6d",
+       "reason": "ruleflow 'miniloan' task 'eligibility'; reached when: 'the loan' is approved",
+       "task": "eligibility"
+      }
+     ]
+    }
+   }
+  },
+  "warnings": []
+ },
+ "model": {
+  "artifacts": [
+   {
+    "id": "30b58bec-77bb-430f-a9dd-2ed16dfa4426",
+    "name": "Miniloan Service Operation",
+    "operation": {
+     "ruleflowName": "miniloan",
+     "ruleflowUuid": "f52ba17a-2a7e-4caa-9092-fecf906fcd6d",
+     "rulesetName": "Miniloan_ServiceRuleset",
+     "signature": [
+      {
+       "direction": "IN",
+       "name": "borrower",
+       "variableSet": "Miniloan Service Parameters.var"
+      },
+      {
+       "direction": "IN_OUT",
+       "name": "loan",
+       "variableSet": "Miniloan Service Parameters.var"
+      }
+     ],
+     "targetProject": "Miniloan Service"
+    },
+    "package": "",
+    "provenance": {
+     "path": "miniloan/deployment/Miniloan Service Operation.dop",
+     "project": "Miniloan Service",
+     "uuid": "30b58bec-77bb-430f-a9dd-2ed16dfa4426"
+    },
+    "type": "decisionOperation"
+   },
+   {
+    "actions": "add \"The loan cannot exceed 1,000,000\" to the messages of 'the loan' ;\n  reject 'the loan' ;",
+    "bal": "if \n  the amount of 'the loan' is more than 1,000,000 \nthen\n  add \"The loan cannot exceed 1,000,000\" to the messages of 'the loan' ;\n  reject 'the loan' ;",
+    "conditions": "the amount of 'the loan' is more than 1,000,000",
+    "id": "50dc8154-1da8-4263-8666-d33e4e8b6c79",
+    "locale": "en_US",
+    "name": "maximum amount",
+    "package": "validation",
+    "provenance": {
+     "path": "miniloan/rules/validation/maximum amount.brl",
+     "project": "Miniloan Service",
+     "uuid": "50dc8154-1da8-4263-8666-d33e4e8b6c79"
+    },
+    "type": "actionRule"
+   },
+   {
+    "columns": [
+     {
+      "id": "C0",
+      "kind": "condition",
+      "template": "the yearly repayment of 'the loan' * 100 / the yearly income of 'the borrower' is at least <min> and less than <max>"
+     },
+     {
+      "id": "C1",
+      "kind": "condition",
+      "template": "the credit score of 'the borrower' is at least <min> and less than <max>"
+     },
+     {
+      "id": "A0",
+      "kind": "action",
+      "template": "add <a string> to the messages of 'the loan'"
+     },
+     {
+      "id": "A1",
+      "kind": "action",
+      "template": "make it <a boolean> that 'the loan'  is approved"
+     }
+    ],
+    "id": "91025540-61cb-4392-9731-d5c155081a58",
+    "locale": "en_US",
+    "name": "repayment and score",
+    "package": "eligibility",
+    "preconditions": "if the yearly income of 'the borrower' is more than 0",
+    "provenance": {
+     "path": "miniloan/rules/eligibility/repayment and score.dta",
+     "project": "Miniloan Service",
+     "uuid": "91025540-61cb-4392-9731-d5c155081a58"
+    },
+    "rows": [
+     {
+      "actions": [
+       {
+        "columnId": "A0",
+        "enabled": true,
+        "params": [
+         "\"debt-to-income too high compared to credit score\""
+        ]
+       },
+       {
+        "columnId": "A1",
+        "enabled": true,
+        "params": [
+         "false"
+        ]
+       }
+      ],
+      "conditions": [
+       {
+        "columnId": "C0",
+        "enabled": true,
+        "params": [
+         "0",
+         "30"
+        ]
+       },
+       {
+        "columnId": "C1",
+        "enabled": true,
+        "params": [
+         "0",
+         "200"
+        ]
+       }
+      ],
+      "index": 1
+     },
+     {
+      "actions": [
+       {
+        "columnId": "A0",
+        "enabled": false,
+        "params": []
+       },
+       {
+        "columnId": "A1",
+        "enabled": false,
+        "params": [
+         "true"
+        ]
+       }
+      ],
+      "conditions": [
+       {
+        "columnId": "C0",
+        "enabled": true,
+        "params": [
+         "0",
+         "30"
+        ]
+       },
+       {
+        "columnId": "C1",
+        "enabled": true,
+        "params": [
+         "200",
+         "800"
+        ]
+       }
+      ],
+      "index": 2
+     },
+     {
+      "actions": [
+       {
+        "columnId": "A0",
+        "enabled": true,
+        "params": [
+         "\"debt-to-income too high compared to credit score\""
+        ]
+       },
+       {
+        "columnId": "A1",
+        "enabled": true,
+        "params": [
+         "false"
+        ]
+       }
+      ],
+      "conditions": [
+       {
+        "columnId": "C0",
+        "enabled": true,
+        "params": [
+         "30",
+         "45"
+        ]
+       },
+       {
+        "columnId": "C1",
+        "enabled": true,
+        "params": [
+         "0",
+         "400"
+        ]
+       }
+      ],
+      "index": 3
+     },
+     {
+      "actions": [
+       {
+        "columnId": "A0",
+        "enabled": false,
+        "params": []
+       },
+       {
+        "columnId": "A1",
+        "enabled": false,
+        "params": [
+         "true"
+        ]
+       }
+      ],
+      "conditions": [
+       {
+        "columnId": "C0",
+        "enabled": true,
+        "params": [
+         "30",
+         "45"
+        ]
+       },
+       {
+        "columnId": "C1",
+        "enabled": true,
+        "params": [
+         "400",
+         "800"
+        ]
+       }
+      ],
+      "index": 4
+     },
+     {
+      "actions": [
+       {
+        "columnId": "A0",
+        "enabled": true,
+        "params": [
+         "\"debt-to-income too high compared to credit score\""
+        ]
+       },
+       {
+        "columnId": "A1",
+        "enabled": true,
+        "params": [
+         "false"
+        ]
+       }
+      ],
+      "conditions": [
+       {
+        "columnId": "C0",
+        "enabled": true,
+        "params": [
+         "45",
+         "50"
+        ]
+       },
+       {
+        "columnId": "C1",
+        "enabled": true,
+        "params": [
+         "0",
+         "600"
+        ]
+       }
+      ],
+      "index": 5
+     },
+     {
+      "actions": [
+       {
+        "columnId": "A0",
+        "enabled": false,
+        "params": []
+       },
+       {
+        "columnId": "A1",
+        "enabled": false,
+        "params": [
+         "true"
+        ]
+       }
+      ],
+      "conditions": [
+       {
+        "columnId": "C0",
+        "enabled": true,
+        "params": [
+         "45",
+         "50"
+        ]
+       },
+       {
+        "columnId": "C1",
+        "enabled": true,
+        "params": [
+         "600",
+         "800"
+        ]
+       }
+      ],
+      "index": 6
+     },
+     {
+      "actions": [
+       {
+        "columnId": "A0",
+        "enabled": true,
+        "params": [
+         "\"debt-to-income too high compared to credit score\""
+        ]
+       },
+       {
+        "columnId": "A1",
+        "enabled": true,
+        "params": [
+         "false"
+        ]
+       }
+      ],
+      "conditions": [
+       {
+        "columnId": "C0",
+        "enabled": true,
+        "params": [
+         "50"
+        ],
+        "template": "<a number> is at least <a number>"
+       },
+       {
+        "columnId": "C1",
+        "enabled": true,
+        "params": [
+         "0",
+         "800"
+        ]
+       }
+      ],
+      "index": 7
+     }
+    ],
+    "type": "decisionTable"
+   },
+   {
+    "id": "92d289c8-4db8-4669-bb9f-4a48010ba78c",
+    "name": "Miniloan Service Parameters",
+    "package": "",
+    "provenance": {
+     "path": "miniloan/rules/Miniloan Service Parameters.var",
+     "project": "Miniloan Service",
+     "uuid": "92d289c8-4db8-4669-bb9f-4a48010ba78c"
+    },
+    "type": "variableSet",
+    "variables": [
+     {
+      "name": "borrower",
+      "provenance": {
+       "path": "miniloan/rules/Miniloan Service Parameters.var",
+       "project": "Miniloan Service",
+       "uuid": "92d289c8-4db8-4669-bb9f-4a48010ba78c"
+      },
+      "type": "miniloan.Borrower",
+      "verbalization": "the borrower"
+     },
+     {
+      "name": "loan",
+      "provenance": {
+       "path": "miniloan/rules/Miniloan Service Parameters.var",
+       "project": "Miniloan Service",
+       "uuid": "92d289c8-4db8-4669-bb9f-4a48010ba78c"
+      },
+      "type": "miniloan.Loan",
+      "verbalization": "the loan"
+     }
+    ]
+   },
+   {
+    "actions": "add \"Credit score below 200\" to the messages of 'the loan' ;\n    reject 'the loan';",
+    "bal": "if\n    the credit score of 'the borrower' is less than 200\nthen\n    add \"Credit score below 200\" to the messages of 'the loan' ;\n    reject 'the loan';",
+    "conditions": "the credit score of 'the borrower' is less than 200",
+    "id": "9bc888e9-e5d9-4cd1-948b-2c435648e0d9",
+    "locale": "en_US",
+    "name": "minimum credit score",
+    "package": "eligibility",
+    "provenance": {
+     "path": "miniloan/rules/eligibility/minimum credit score.brl",
+     "project": "Miniloan Service",
+     "uuid": "9bc888e9-e5d9-4cd1-948b-2c435648e0d9"
+    },
+    "type": "actionRule"
+   },
+   {
+    "id": "f52ba17a-2a7e-4caa-9092-fecf906fcd6d",
+    "locale": "en_US",
+    "name": "miniloan",
+    "package": "",
+    "properties": {
+     "categories": "any"
+    },
+    "provenance": {
+     "path": "miniloan/rules/miniloan.rfl",
+     "project": "Miniloan Service",
+     "uuid": "f52ba17a-2a7e-4caa-9092-fecf906fcd6d"
+    },
+    "tasks": [
+     {
+      "id": "task_3",
+      "kind": "start",
+      "packages": [],
+      "rules": []
+     },
+     {
+      "algorithm": "Fastpath",
+      "exitCriteria": "None",
+      "id": "validation",
+      "kind": "rule",
+      "ordering": "Default",
+      "packages": [
+       "validation"
+      ],
+      "rules": []
+     },
+     {
+      "algorithm": "RetePlus",
+      "exitCriteria": "None",
+      "id": "eligibility",
+      "kind": "rule",
+      "ordering": "Default",
+      "packages": [
+       "eligibility"
+      ],
+      "rules": []
+     },
+     {
+      "actions": "&#13;print the approval status of 'the loan' ;",
+      "id": "task_2",
+      "kind": "stop",
+      "packages": [],
+      "rules": []
+     }
+    ],
+    "transitions": [
+     {
+      "id": "transition_0",
+      "source": "task_3",
+      "target": "validation"
+     },
+     {
+      "condition": "'the loan' is approved",
+      "id": "transition_1",
+      "source": "validation",
+      "target": "eligibility"
+     },
+     {
+      "id": "transition_2",
+      "source": "eligibility",
+      "target": "task_2"
+     },
+     {
+      "id": "transition_3",
+      "source": "validation",
+      "target": "task_2"
+     }
+    ],
+    "type": "ruleflow"
+   },
+   {
+    "actions": "add \"Too big Debt-To-Income ratio\" to the messages of 'the loan' ;\n  reject 'the loan' ;",
+    "bal": "if \n  the yearly repayment of 'the loan' is more than the yearly income of 'the borrower' * 0.3\nthen \n  add \"Too big Debt-To-Income ratio\" to the messages of 'the loan' ;\n  reject 'the loan' ;",
+    "conditions": "the yearly repayment of 'the loan' is more than the yearly income of 'the borrower' * 0.3",
+    "id": "f5ad9c90-3892-433d-88ad-12de47e9d6ae",
+    "locale": "en_US",
+    "name": "minimum income",
+    "package": "eligibility",
+    "provenance": {
+     "path": "miniloan/rules/eligibility/minimum income.brl",
+     "project": "Miniloan Service",
+     "uuid": "f5ad9c90-3892-433d-88ad-12de47e9d6ae"
+    },
+    "type": "actionRule"
+   },
+   {
+    "id": "pkg:eligibility",
+    "name": "eligibility",
+    "package": "eligibility",
+    "provenance": {
+     "path": "miniloan/rules/eligibility/.rulepackage",
+     "project": "Miniloan Service",
+     "uuid": "14871ffa-5aeb-4078-865e-f3d08d54ab77"
+    },
+    "type": "package"
+   },
+   {
+    "id": "pkg:validation",
+    "name": "validation",
+    "package": "validation",
+    "provenance": {
+     "path": "miniloan/rules/validation/.rulepackage",
+     "project": "Miniloan Service",
+     "uuid": "7f852e6a-8858-4c95-b072-9bb68f56417a"
+    },
+    "type": "package"
+   }
+  ],
+  "classes": [
+   {
+    "bomEntry": "miniloan",
+    "fqn": "miniloan.Borrower",
+    "kind": "class",
+    "label": "borrower",
+    "modifiers": [
+     "public"
+    ],
+    "name": "Borrower",
+    "packageName": "miniloan",
+    "properties": {},
+    "provenance": {
+     "path": "miniloan/bom/miniloan.bom",
+     "project": "Miniloan Service"
+    },
+    "superTypes": [],
+    "virtual": false
+   },
+   {
+    "bomEntry": "miniloan",
+    "fqn": "miniloan.Loan",
+    "kind": "class",
+    "label": "loan",
+    "modifiers": [
+     "public"
+    ],
+    "name": "Loan",
+    "packageName": "miniloan",
+    "properties": {},
+    "provenance": {
+     "path": "miniloan/bom/miniloan.bom",
+     "project": "Miniloan Service"
+    },
+    "superTypes": [],
+    "virtual": false
+   }
+  ],
+  "edges": [
+   {
+    "detail": "IN",
+    "from": "30b58bec-77bb-430f-a9dd-2ed16dfa4426",
+    "to": "var:borrower",
+    "type": "BINDS"
+   },
+   {
+    "detail": "IN_OUT",
+    "from": "30b58bec-77bb-430f-a9dd-2ed16dfa4426",
+    "to": "var:loan",
+    "type": "BINDS"
+   },
+   {
+    "from": "pkg:eligibility",
+    "to": "91025540-61cb-4392-9731-d5c155081a58",
+    "type": "CONTAINS"
+   },
+   {
+    "from": "pkg:eligibility",
+    "to": "9bc888e9-e5d9-4cd1-948b-2c435648e0d9",
+    "type": "CONTAINS"
+   },
+   {
+    "from": "pkg:eligibility",
+    "to": "f5ad9c90-3892-433d-88ad-12de47e9d6ae",
+    "type": "CONTAINS"
+   },
+   {
+    "from": "pkg:validation",
+    "to": "50dc8154-1da8-4263-8666-d33e4e8b6c79",
+    "type": "CONTAINS"
+   },
+   {
+    "detail": "Miniloan_ServiceRuleset",
+    "from": "30b58bec-77bb-430f-a9dd-2ed16dfa4426",
+    "resolved": true,
+    "to": "f52ba17a-2a7e-4caa-9092-fecf906fcd6d",
+    "type": "RUNS"
+   },
+   {
+    "detail": "ruleflow 'miniloan' task 'eligibility'; reached when: 'the loan' is approved",
+    "from": "f52ba17a-2a7e-4caa-9092-fecf906fcd6d#eligibility",
+    "to": "pkg:eligibility",
+    "type": "SELECTS"
+   },
+   {
+    "detail": "ruleflow 'miniloan' task 'validation'",
+    "from": "f52ba17a-2a7e-4caa-9092-fecf906fcd6d#validation",
+    "to": "pkg:validation",
+    "type": "SELECTS"
+   }
+  ],
+  "glossary": [],
+  "locale": "en_US",
+  "members": [
+   {
+    "derivedFrom": [],
+    "final": false,
+    "id": "miniloan.Borrower.Borrower()",
+    "kind": "constructor",
+    "name": "Borrower",
+    "owner": "miniloan.Borrower",
+    "params": [],
+    "properties": {},
+    "provenance": {
+     "path": "miniloan/bom/miniloan.bom",
+     "project": "Miniloan Service"
+    },
+    "readonly": false,
+    "static": false,
+    "type": "miniloan.Borrower",
+    "virtual": false
+   },
+   {
+    "derivedFrom": [],
+    "final": false,
+    "id": "miniloan.Borrower.Borrower(string,int,int)",
+    "kind": "constructor",
+    "name": "Borrower",
+    "owner": "miniloan.Borrower",
+    "params": [
+     {
+      "name": "name",
+      "type": "string"
+     },
+     {
+      "name": "creditScore",
+      "type": "int"
+     },
+     {
+      "name": "yearlyIncome",
+      "type": "int"
+     }
+    ],
+    "properties": {
+     "ilog.rules.engine.dataio.forConversion": "true"
+    },
+    "provenance": {
+     "path": "miniloan/bom/miniloan.bom",
+     "project": "Miniloan Service"
+    },
+    "readonly": false,
+    "static": false,
+    "type": "miniloan.Borrower",
+    "virtual": false
+   },
+   {
+    "derivedFrom": [],
+    "final": false,
+    "id": "miniloan.Borrower.creditScore",
+    "kind": "attribute",
+    "name": "creditScore",
+    "owner": "miniloan.Borrower",
+    "params": [],
+    "properties": {},
+    "provenance": {
+     "path": "miniloan/bom/miniloan.bom",
+     "project": "Miniloan Service"
+    },
+    "readonly": false,
+    "static": false,
+    "type": "int",
+    "virtual": false
+   },
+   {
+    "derivedFrom": [],
+    "final": false,
+    "id": "miniloan.Borrower.name",
+    "kind": "attribute",
+    "name": "name",
+    "owner": "miniloan.Borrower",
+    "params": [],
+    "properties": {},
+    "provenance": {
+     "path": "miniloan/bom/miniloan.bom",
+     "project": "Miniloan Service"
+    },
+    "readonly": true,
+    "static": false,
+    "type": "string",
+    "virtual": false
+   },
+   {
+    "derivedFrom": [],
+    "final": false,
+    "id": "miniloan.Borrower.yearlyIncome",
+    "kind": "attribute",
+    "name": "yearlyIncome",
+    "owner": "miniloan.Borrower",
+    "params": [],
+    "properties": {},
+    "provenance": {
+     "path": "miniloan/bom/miniloan.bom",
+     "project": "Miniloan Service"
+    },
+    "readonly": false,
+    "static": false,
+    "type": "int",
+    "virtual": false
+   },
+   {
+    "derivedFrom": [],
+    "final": false,
+    "id": "miniloan.Loan.Loan()",
+    "kind": "constructor",
+    "name": "Loan",
+    "owner": "miniloan.Loan",
+    "params": [],
+    "properties": {},
+    "provenance": {
+     "path": "miniloan/bom/miniloan.bom",
+     "project": "Miniloan Service"
+    },
+    "readonly": false,
+    "static": false,
+    "type": "miniloan.Loan",
+    "virtual": false
+   },
+   {
+    "derivedFrom": [],
+    "final": false,
+    "id": "miniloan.Loan.Loan(int,int,double)",
+    "kind": "constructor",
+    "name": "Loan",
+    "owner": "miniloan.Loan",
+    "params": [
+     {
+      "name": "amount",
+      "type": "int"
+     },
+     {
+      "name": "duration",
+      "type": "int"
+     },
+     {
+      "name": "yearlyInterestRate",
+      "type": "double"
+     }
+    ],
+    "properties": {
+     "ilog.rules.engine.dataio.forConversion": "true"
+    },
+    "provenance": {
+     "path": "miniloan/bom/miniloan.bom",
+     "project": "Miniloan Service"
+    },
+    "readonly": false,
+    "static": false,
+    "type": "miniloan.Loan",
+    "virtual": false
+   },
+   {
+    "derivedFrom": [],
+    "final": false,
+    "id": "miniloan.Loan.addToMessages(string)",
+    "kind": "method",
+    "name": "addToMessages",
+    "owner": "miniloan.Loan",
+    "params": [
+     {
+      "name": "arg",
+      "type": "string"
+     }
+    ],
+    "properties": {},
+    "provenance": {
+     "path": "miniloan/bom/miniloan.bom",
+     "project": "Miniloan Service"
+    },
+    "readonly": false,
+    "static": false,
+    "type": "void",
+    "virtual": false
+   },
+   {
+    "derivedFrom": [],
+    "final": false,
+    "id": "miniloan.Loan.amount",
+    "kind": "attribute",
+    "name": "amount",
+    "owner": "miniloan.Loan",
+    "params": [],
+    "properties": {},
+    "provenance": {
+     "path": "miniloan/bom/miniloan.bom",
+     "project": "Miniloan Service"
+    },
+    "readonly": true,
+    "static": false,
+    "type": "int",
+    "virtual": false
+   },
+   {
+    "derivedFrom": [],
+    "final": false,
+    "id": "miniloan.Loan.approvalStatus",
+    "kind": "attribute",
+    "name": "approvalStatus",
+    "owner": "miniloan.Loan",
+    "params": [],
+    "properties": {
+     "factory.ignore": "true"
+    },
+    "provenance": {
+     "path": "miniloan/bom/miniloan.bom",
+     "project": "Miniloan Service"
+    },
+    "readonly": true,
+    "static": false,
+    "type": "string",
+    "virtual": false
+   },
+   {
+    "derivedFrom": [],
+    "final": false,
+    "id": "miniloan.Loan.approved",
+    "kind": "attribute",
+    "name": "approved",
+    "owner": "miniloan.Loan",
+    "params": [],
+    "properties": {
+     "factory.ignore": "true"
+    },
+    "provenance": {
+     "path": "miniloan/bom/miniloan.bom",
+     "project": "Miniloan Service"
+    },
+    "readonly": false,
+    "static": false,
+    "type": "boolean",
+    "virtual": false
+   },
+   {
+    "derivedFrom": [],
+    "final": false,
+    "id": "miniloan.Loan.duration",
+    "kind": "attribute",
+    "name": "duration",
+    "owner": "miniloan.Loan",
+    "params": [],
+    "properties": {},
+    "provenance": {
+     "path": "miniloan/bom/miniloan.bom",
+     "project": "Miniloan Service"
+    },
+    "readonly": true,
+    "static": false,
+    "type": "int",
+    "virtual": false
+   },
+   {
+    "derivedFrom": [],
+    "domain": "0,* class string",
+    "final": false,
+    "id": "miniloan.Loan.messages",
+    "kind": "attribute",
+    "name": "messages",
+    "owner": "miniloan.Loan",
+    "params": [],
+    "properties": {},
+    "provenance": {
+     "path": "miniloan/bom/miniloan.bom",
+     "project": "Miniloan Service"
+    },
+    "readonly": true,
+    "static": false,
+    "type": "java.util.Collection",
+    "virtual": false
+   },
+   {
+    "derivedFrom": [],
+    "final": false,
+    "id": "miniloan.Loan.reject()",
+    "kind": "method",
+    "name": "reject",
+    "owner": "miniloan.Loan",
+    "params": [],
+    "properties": {},
+    "provenance": {
+     "path": "miniloan/bom/miniloan.bom",
+     "project": "Miniloan Service"
+    },
+    "readonly": false,
+    "static": false,
+    "type": "void",
+    "virtual": false
+   },
+   {
+    "derivedFrom": [],
+    "final": false,
+    "id": "miniloan.Loan.removeFromMessages(string)",
+    "kind": "method",
+    "name": "removeFromMessages",
+    "owner": "miniloan.Loan",
+    "params": [
+     {
+      "name": "arg",
+      "type": "string"
+     }
+    ],
+    "properties": {},
+    "provenance": {
+     "path": "miniloan/bom/miniloan.bom",
+     "project": "Miniloan Service"
+    },
+    "readonly": false,
+    "static": false,
+    "type": "void",
+    "virtual": false
+   },
+   {
+    "derivedFrom": [],
+    "final": false,
+    "id": "miniloan.Loan.yearlyInterestRate",
+    "kind": "attribute",
+    "name": "yearlyInterestRate",
+    "owner": "miniloan.Loan",
+    "params": [],
+    "properties": {},
+    "provenance": {
+     "path": "miniloan/bom/miniloan.bom",
+     "project": "Miniloan Service"
+    },
+    "readonly": true,
+    "static": false,
+    "type": "double",
+    "virtual": false
+   },
+   {
+    "derivedFrom": [],
+    "final": false,
+    "id": "miniloan.Loan.yearlyRepayment",
+    "kind": "attribute",
+    "name": "yearlyRepayment",
+    "owner": "miniloan.Loan",
+    "params": [],
+    "properties": {},
+    "provenance": {
+     "path": "miniloan/bom/miniloan.bom",
+     "project": "Miniloan Service"
+    },
+    "readonly": true,
+    "static": false,
+    "type": "int",
+    "virtual": false
+   }
+  ],
+  "phrases": [
+   {
+    "id": "action:miniloan.Borrower.creditScore",
+    "kind": "action",
+    "memberId": "miniloan.Borrower.creditScore",
+    "owner": "miniloan.Borrower",
+    "provenance": {
+     "path": "miniloan/bom/miniloan_en.voc",
+     "project": "Miniloan Service"
+    },
+    "slots": [
+     {
+      "name": "this",
+      "type": "miniloan.Borrower"
+     },
+     {
+      "name": "credit score",
+      "type": "int"
+     }
+    ],
+    "template": "set the credit score of {this} to {credit score}",
+    "text": "set the credit score of <borrower> to <credit score>",
+    "virtual": false
+   },
+   {
+    "id": "action:miniloan.Borrower.yearlyIncome",
+    "kind": "action",
+    "memberId": "miniloan.Borrower.yearlyIncome",
+    "owner": "miniloan.Borrower",
+    "provenance": {
+     "path": "miniloan/bom/miniloan_en.voc",
+     "project": "Miniloan Service"
+    },
+    "slots": [
+     {
+      "name": "this",
+      "type": "miniloan.Borrower"
+     },
+     {
+      "name": "yearly income",
+      "type": "int"
+     }
+    ],
+    "template": "set the yearly income of {this} to {yearly income}",
+    "text": "set the yearly income of <borrower> to <yearly income>",
+    "virtual": false
+   },
+   {
+    "id": "action:miniloan.Loan.addToMessages(string)",
+    "kind": "action",
+    "memberId": "miniloan.Loan.addToMessages(string)",
+    "owner": "miniloan.Loan",
+    "provenance": {
+     "path": "miniloan/bom/miniloan_en.voc",
+     "project": "Miniloan Service"
+    },
+    "slots": [
+     {
+      "name": "0",
+      "type": "string"
+     },
+     {
+      "name": "this",
+      "type": "miniloan.Loan"
+     }
+    ],
+    "template": "add {0} to the messages of {this}",
+    "text": "add <string> to the messages of <loan>",
+    "virtual": false
+   },
+   {
+    "id": "action:miniloan.Loan.approved",
+    "kind": "action",
+    "memberId": "miniloan.Loan.approved",
+    "owner": "miniloan.Loan",
+    "provenance": {
+     "path": "miniloan/bom/miniloan_en.voc",
+     "project": "Miniloan Service"
+    },
+    "slots": [
+     {
+      "name": "approved",
+      "type": "boolean"
+     },
+     {
+      "name": "this",
+      "type": "miniloan.Loan"
+     }
+    ],
+    "template": "make it {approved} that {this} is approved",
+    "text": "make it approved that <loan> is approved",
+    "virtual": false
+   },
+   {
+    "id": "action:miniloan.Loan.reject()",
+    "kind": "action",
+    "memberId": "miniloan.Loan.reject()",
+    "owner": "miniloan.Loan",
+    "provenance": {
+     "path": "miniloan/bom/miniloan_en.voc",
+     "project": "Miniloan Service"
+    },
+    "slots": [
+     {
+      "name": "this",
+      "type": "miniloan.Loan"
+     }
+    ],
+    "template": "reject {this}",
+    "text": "reject <loan>",
+    "virtual": false
+   },
+   {
+    "id": "action:miniloan.Loan.removeFromMessages(string)",
+    "kind": "action",
+    "memberId": "miniloan.Loan.removeFromMessages(string)",
+    "owner": "miniloan.Loan",
+    "provenance": {
+     "path": "miniloan/bom/miniloan_en.voc",
+     "project": "Miniloan Service"
+    },
+    "slots": [
+     {
+      "name": "0",
+      "type": "string"
+     },
+     {
+      "name": "this",
+      "type": "miniloan.Loan"
+     }
+    ],
+    "template": "remove {0} from the messages of {this}",
+    "text": "remove <string> from the messages of <loan>",
+    "virtual": false
+   },
+   {
+    "id": "concept:miniloan.Borrower",
+    "kind": "concept",
+    "owner": "miniloan.Borrower",
+    "provenance": {
+     "path": "miniloan/bom/miniloan.bom",
+     "project": "Miniloan Service"
+    },
+    "slots": [],
+    "template": "borrower",
+    "text": "borrower",
+    "type": "miniloan.Borrower",
+    "virtual": false
+   },
+   {
+    "id": "concept:miniloan.Loan",
+    "kind": "concept",
+    "owner": "miniloan.Loan",
+    "provenance": {
+     "path": "miniloan/bom/miniloan.bom",
+     "project": "Miniloan Service"
+    },
+    "slots": [],
+    "template": "loan",
+    "text": "loan",
+    "type": "miniloan.Loan",
+    "virtual": false
+   },
+   {
+    "id": "navigation:miniloan.Borrower.creditScore",
+    "kind": "navigation",
+    "memberId": "miniloan.Borrower.creditScore",
+    "owner": "miniloan.Borrower",
+    "provenance": {
+     "path": "miniloan/bom/miniloan_en.voc",
+     "project": "Miniloan Service"
+    },
+    "slots": [
+     {
+      "name": "this",
+      "type": "miniloan.Borrower"
+     }
+    ],
+    "template": "{credit score} of {this}",
+    "text": "credit score of <borrower>",
+    "type": "int",
+    "virtual": false
+   },
+   {
+    "id": "navigation:miniloan.Borrower.name",
+    "kind": "navigation",
+    "memberId": "miniloan.Borrower.name",
+    "owner": "miniloan.Borrower",
+    "provenance": {
+     "path": "miniloan/bom/miniloan_en.voc",
+     "project": "Miniloan Service"
+    },
+    "slots": [
+     {
+      "name": "this",
+      "type": "miniloan.Borrower"
+     }
+    ],
+    "template": "{name} of {this}",
+    "text": "name of <borrower>",
+    "type": "string",
+    "virtual": false
+   },
+   {
+    "id": "navigation:miniloan.Borrower.yearlyIncome",
+    "kind": "navigation",
+    "memberId": "miniloan.Borrower.yearlyIncome",
+    "owner": "miniloan.Borrower",
+    "provenance": {
+     "path": "miniloan/bom/miniloan_en.voc",
+     "project": "Miniloan Service"
+    },
+    "slots": [
+     {
+      "name": "this",
+      "type": "miniloan.Borrower"
+     }
+    ],
+    "template": "{yearly income} of {this}",
+    "text": "yearly income of <borrower>",
+    "type": "int",
+    "virtual": false
+   },
+   {
+    "id": "navigation:miniloan.Loan.amount",
+    "kind": "navigation",
+    "memberId": "miniloan.Loan.amount",
+    "owner": "miniloan.Loan",
+    "provenance": {
+     "path": "miniloan/bom/miniloan_en.voc",
+     "project": "Miniloan Service"
+    },
+    "slots": [
+     {
+      "name": "this",
+      "type": "miniloan.Loan"
+     }
+    ],
+    "template": "{amount} of {this}",
+    "text": "amount of <loan>",
+    "type": "int",
+    "virtual": false
+   },
+   {
+    "id": "navigation:miniloan.Loan.approvalStatus",
+    "kind": "navigation",
+    "memberId": "miniloan.Loan.approvalStatus",
+    "owner": "miniloan.Loan",
+    "provenance": {
+     "path": "miniloan/bom/miniloan_en.voc",
+     "project": "Miniloan Service"
+    },
+    "slots": [
+     {
+      "name": "this",
+      "type": "miniloan.Loan"
+     }
+    ],
+    "template": "{approval status} of {this}",
+    "text": "approval status of <loan>",
+    "type": "string",
+    "virtual": false
+   },
+   {
+    "id": "navigation:miniloan.Loan.approved",
+    "kind": "navigation",
+    "memberId": "miniloan.Loan.approved",
+    "owner": "miniloan.Loan",
+    "provenance": {
+     "path": "miniloan/bom/miniloan_en.voc",
+     "project": "Miniloan Service"
+    },
+    "slots": [
+     {
+      "name": "this",
+      "type": "miniloan.Loan"
+     }
+    ],
+    "template": "{this} is approved",
+    "text": "<loan> is approved",
+    "type": "boolean",
+    "virtual": false
+   },
+   {
+    "id": "navigation:miniloan.Loan.duration",
+    "kind": "navigation",
+    "memberId": "miniloan.Loan.duration",
+    "owner": "miniloan.Loan",
+    "provenance": {
+     "path": "miniloan/bom/miniloan_en.voc",
+     "project": "Miniloan Service"
+    },
+    "slots": [
+     {
+      "name": "this",
+      "type": "miniloan.Loan"
+     }
+    ],
+    "template": "{duration} of {this}",
+    "text": "duration of <loan>",
+    "type": "int",
+    "virtual": false
+   },
+   {
+    "id": "navigation:miniloan.Loan.messages",
+    "kind": "navigation",
+    "memberId": "miniloan.Loan.messages",
+    "owner": "miniloan.Loan",
+    "provenance": {
+     "path": "miniloan/bom/miniloan_en.voc",
+     "project": "Miniloan Service"
+    },
+    "slots": [
+     {
+      "name": "this",
+      "type": "miniloan.Loan"
+     }
+    ],
+    "template": "{message} of {this}",
+    "text": "message of <loan>",
+    "type": "java.util.Collection",
+    "virtual": false
+   },
+   {
+    "id": "navigation:miniloan.Loan.yearlyInterestRate",
+    "kind": "navigation",
+    "memberId": "miniloan.Loan.yearlyInterestRate",
+    "owner": "miniloan.Loan",
+    "provenance": {
+     "path": "miniloan/bom/miniloan_en.voc",
+     "project": "Miniloan Service"
+    },
+    "slots": [
+     {
+      "name": "this",
+      "type": "miniloan.Loan"
+     }
+    ],
+    "template": "{yearly interest rate} of {this}",
+    "text": "yearly interest rate of <loan>",
+    "type": "double",
+    "virtual": false
+   },
+   {
+    "id": "navigation:miniloan.Loan.yearlyRepayment",
+    "kind": "navigation",
+    "memberId": "miniloan.Loan.yearlyRepayment",
+    "owner": "miniloan.Loan",
+    "provenance": {
+     "path": "miniloan/bom/miniloan_en.voc",
+     "project": "Miniloan Service"
+    },
+    "slots": [
+     {
+      "name": "this",
+      "type": "miniloan.Loan"
+     }
+    ],
+    "template": "{yearly repayment} of {this}",
+    "text": "yearly repayment of <loan>",
+    "type": "int",
+    "virtual": false
+   },
+   {
+    "id": "parameter:borrower",
+    "kind": "parameter",
+    "owner": "miniloan.Borrower",
+    "provenance": {
+     "path": "miniloan/rules/Miniloan Service Parameters.var",
+     "project": "Miniloan Service",
+     "uuid": "92d289c8-4db8-4669-bb9f-4a48010ba78c"
+    },
+    "slots": [],
+    "template": "the borrower",
+    "text": "the borrower",
+    "type": "miniloan.Borrower",
+    "virtual": false
+   },
+   {
+    "id": "parameter:loan",
+    "kind": "parameter",
+    "owner": "miniloan.Loan",
+    "provenance": {
+     "path": "miniloan/rules/Miniloan Service Parameters.var",
+     "project": "Miniloan Service",
+     "uuid": "92d289c8-4db8-4669-bb9f-4a48010ba78c"
+    },
+    "slots": [],
+    "template": "the loan",
+    "text": "the loan",
+    "type": "miniloan.Loan",
+    "virtual": false
+   }
+  ],
+  "uses": {
+   "30b58bec-77bb-430f-a9dd-2ed16dfa4426": [],
+   "50dc8154-1da8-4263-8666-d33e4e8b6c79": [
+    {
+     "phraseId": "navigation:miniloan.Loan.amount",
+     "resolved": true,
+     "target": "miniloan.Loan.amount",
+     "text": "amount of 'the loan'",
+     "where": "conditions"
+    },
+    {
+     "resolved": true,
+     "target": "var:loan",
+     "text": "'the loan'",
+     "where": "conditions"
+    },
+    {
+     "phraseId": "action:miniloan.Loan.addToMessages(string)",
+     "resolved": true,
+     "target": "miniloan.Loan.addToMessages(string)",
+     "text": "add \"The loan cannot exceed 1,000,000\" to the messages of 'the loan'",
+     "where": "actions"
+    },
+    {
+     "phraseId": "action:miniloan.Loan.reject()",
+     "resolved": true,
+     "target": "miniloan.Loan.reject()",
+     "text": "reject 'the loan'",
+     "where": "actions"
+    },
+    {
+     "resolved": true,
+     "target": "var:loan",
+     "text": "'the loan'",
+     "where": "actions"
+    }
+   ],
+   "91025540-61cb-4392-9731-d5c155081a58": [
+    {
+     "phraseId": "navigation:miniloan.Borrower.yearlyIncome",
+     "resolved": true,
+     "target": "miniloan.Borrower.yearlyIncome",
+     "text": "yearly income of 'the borrower'",
+     "where": "preconditions"
+    },
+    {
+     "resolved": true,
+     "target": "var:borrower",
+     "text": "'the borrower'",
+     "where": "preconditions"
+    },
+    {
+     "phraseId": "navigation:miniloan.Loan.yearlyRepayment",
+     "resolved": true,
+     "target": "miniloan.Loan.yearlyRepayment",
+     "text": "yearly repayment of 'the loan'",
+     "where": "column:C0"
+    },
+    {
+     "phraseId": "navigation:miniloan.Borrower.yearlyIncome",
+     "resolved": true,
+     "target": "miniloan.Borrower.yearlyIncome",
+     "text": "yearly income of 'the borrower'",
+     "where": "column:C0"
+    },
+    {
+     "resolved": true,
+     "target": "var:loan",
+     "text": "'the loan'",
+     "where": "column:C0"
+    },
+    {
+     "resolved": true,
+     "target": "var:borrower",
+     "text": "'the borrower'",
+     "where": "column:C0"
+    },
+    {
+     "phraseId": "navigation:miniloan.Borrower.creditScore",
+     "resolved": true,
+     "target": "miniloan.Borrower.creditScore",
+     "text": "credit score of 'the borrower'",
+     "where": "column:C1"
+    },
+    {
+     "resolved": true,
+     "target": "var:borrower",
+     "text": "'the borrower'",
+     "where": "column:C1"
+    },
+    {
+     "phraseId": "action:miniloan.Loan.addToMessages(string)",
+     "resolved": true,
+     "target": "miniloan.Loan.addToMessages(string)",
+     "text": "add <a string> to the messages of 'the loan'",
+     "where": "column:A0"
+    },
+    {
+     "resolved": true,
+     "target": "var:loan",
+     "text": "'the loan'",
+     "where": "column:A0"
+    },
+    {
+     "phraseId": "action:miniloan.Loan.approved",
+     "resolved": true,
+     "target": "miniloan.Loan.approved",
+     "text": "make it <a boolean> that 'the loan' is approved",
+     "where": "column:A1",
+     "writes": true
+    },
+    {
+     "resolved": true,
+     "target": "var:loan",
+     "text": "'the loan'",
+     "where": "column:A1"
+    }
+   ],
+   "92d289c8-4db8-4669-bb9f-4a48010ba78c": [],
+   "9bc888e9-e5d9-4cd1-948b-2c435648e0d9": [
+    {
+     "phraseId": "navigation:miniloan.Borrower.creditScore",
+     "resolved": true,
+     "target": "miniloan.Borrower.creditScore",
+     "text": "credit score of 'the borrower'",
+     "where": "conditions"
+    },
+    {
+     "resolved": true,
+     "target": "var:borrower",
+     "text": "'the borrower'",
+     "where": "conditions"
+    },
+    {
+     "phraseId": "action:miniloan.Loan.addToMessages(string)",
+     "resolved": true,
+     "target": "miniloan.Loan.addToMessages(string)",
+     "text": "add \"Credit score below 200\" to the messages of 'the loan'",
+     "where": "actions"
+    },
+    {
+     "phraseId": "action:miniloan.Loan.reject()",
+     "resolved": true,
+     "target": "miniloan.Loan.reject()",
+     "text": "reject 'the loan'",
+     "where": "actions"
+    },
+    {
+     "resolved": true,
+     "target": "var:loan",
+     "text": "'the loan'",
+     "where": "actions"
+    }
+   ],
+   "f52ba17a-2a7e-4caa-9092-fecf906fcd6d": [
+    {
+     "phraseId": "navigation:miniloan.Loan.approved",
+     "resolved": true,
+     "target": "miniloan.Loan.approved",
+     "text": "'the loan' is approved",
+     "where": "transition:transition_1"
+    },
+    {
+     "resolved": true,
+     "target": "var:loan",
+     "text": "'the loan'",
+     "where": "transition:transition_1"
+    },
+    {
+     "phraseId": "navigation:miniloan.Loan.approvalStatus",
+     "resolved": true,
+     "target": "miniloan.Loan.approvalStatus",
+     "text": "approval status of 'the loan'",
+     "where": "task:task_2"
+    },
+    {
+     "resolved": true,
+     "target": "var:loan",
+     "text": "'the loan'",
+     "where": "task:task_2"
+    }
+   ],
+   "f5ad9c90-3892-433d-88ad-12de47e9d6ae": [
+    {
+     "phraseId": "navigation:miniloan.Loan.yearlyRepayment",
+     "resolved": true,
+     "target": "miniloan.Loan.yearlyRepayment",
+     "text": "yearly repayment of 'the loan'",
+     "where": "conditions"
+    },
+    {
+     "phraseId": "navigation:miniloan.Borrower.yearlyIncome",
+     "resolved": true,
+     "target": "miniloan.Borrower.yearlyIncome",
+     "text": "yearly income of 'the borrower'",
+     "where": "conditions"
+    },
+    {
+     "resolved": true,
+     "target": "var:loan",
+     "text": "'the loan'",
+     "where": "conditions"
+    },
+    {
+     "resolved": true,
+     "target": "var:borrower",
+     "text": "'the borrower'",
+     "where": "conditions"
+    },
+    {
+     "phraseId": "action:miniloan.Loan.addToMessages(string)",
+     "resolved": true,
+     "target": "miniloan.Loan.addToMessages(string)",
+     "text": "add \"Too big Debt-To-Income ratio\" to the messages of 'the loan'",
+     "where": "actions"
+    },
+    {
+     "phraseId": "action:miniloan.Loan.reject()",
+     "resolved": true,
+     "target": "miniloan.Loan.reject()",
+     "text": "reject 'the loan'",
+     "where": "actions"
+    },
+    {
+     "resolved": true,
+     "target": "var:loan",
+     "text": "'the loan'",
+     "where": "actions"
+    }
+   ],
+   "pkg:eligibility": [],
+   "pkg:validation": []
+  },
+  "variables": [
+   {
+    "name": "borrower",
+    "provenance": {
+     "path": "miniloan/rules/Miniloan Service Parameters.var",
+     "project": "Miniloan Service",
+     "uuid": "92d289c8-4db8-4669-bb9f-4a48010ba78c"
+    },
+    "type": "miniloan.Borrower",
+    "verbalization": "the borrower"
+   },
+   {
+    "name": "loan",
+    "provenance": {
+     "path": "miniloan/rules/Miniloan Service Parameters.var",
+     "project": "Miniloan Service",
+     "uuid": "92d289c8-4db8-4669-bb9f-4a48010ba78c"
+    },
+    "type": "miniloan.Loan",
+    "verbalization": "the loan"
+   }
+  ],
+  "warnings": []
+ },
+ "projects": [
+  {
+   "bomFolders": [
+    "bom"
+   ],
+   "folder": "miniloan",
+   "isDecisionService": true,
+   "name": "Miniloan Service",
+   "references": [
+    "miniloan-xom"
+   ],
+   "sourceFolders": [
+    "rules"
+   ],
+   "uuid": "f4440cab-4dca-471c-8a9e-ec05ede7c031"
+  }
+ ],
+ "skipped": {}
+}

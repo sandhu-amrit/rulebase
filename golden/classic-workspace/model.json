@@ -1,0 +1,2102 @@
+{
+ "decisionService": "ShopRules",
+ "derived": {
+  "decisionServices": {
+   "counts": {
+    "actionRule": 4,
+    "classes": 5,
+    "glossaryEntries": 0,
+    "members": 17,
+    "package": 2,
+    "phrases": 22,
+    "ruleflow": 1,
+    "rulesetParameters": 3,
+    "variableSet": 1,
+    "virtualMembers": 3
+   },
+   "decisionService": "ShopRules",
+   "locale": "en_US",
+   "notIndexed": {},
+   "projects": [
+    {
+     "decisionService": false,
+     "folder": "ShopBOM",
+     "name": "ShopBOM",
+     "references": []
+    },
+    {
+     "decisionService": false,
+     "folder": "ShopRules",
+     "name": "ShopRules",
+     "references": [
+      "ShopBOM"
+     ]
+    }
+   ],
+   "warnings": {
+    "errors": [],
+    "infoCount": 2
+   },
+   "workspace": "<fixtures>/classic-workspace"
+  },
+  "impact": {
+   "shop.Cart.items": {
+    "affected": [
+     {
+      "artifact": {
+       "id": "r-3",
+       "name": "cheap items",
+       "package": "offers",
+       "path": "ShopRules/rules/offers/cheap items.brl",
+       "project": "ShopRules",
+       "type": "actionRule"
+      },
+      "reason": "definitions uses \"items of 'the shopping cart'\"",
+      "resolved": true
+     }
+    ],
+    "derived": [],
+    "resolvedTo": [
+     "shop.Cart.items"
+    ],
+    "target": "shop.Cart.items",
+    "total": 1
+   },
+   "shop.Cart.total": {
+    "affected": [
+     {
+      "artifact": {
+       "id": "r-1",
+       "name": "upgrade",
+       "package": "tiers",
+       "path": "ShopRules/rules/tiers/upgrade.brl",
+       "project": "ShopRules",
+       "type": "actionRule"
+      },
+      "reason": "conditions uses \"total of 'the shopping cart'\"",
+      "resolved": true
+     }
+    ],
+    "derived": [],
+    "resolvedTo": [
+     "shop.Cart.total"
+    ],
+    "target": "shop.Cart.total",
+    "total": 1
+   },
+   "shop.Customer.Customer(string)": {
+    "affected": [],
+    "derived": [],
+    "resolvedTo": [
+     "shop.Customer.Customer(string)"
+    ],
+    "target": "shop.Customer.Customer(string)",
+    "total": 0
+   },
+   "shop.Customer.Tier.GOLD": {
+    "affected": [
+     {
+      "artifact": {
+       "id": "r-2",
+       "name": "seniors",
+       "package": "tiers",
+       "path": "ShopRules/rules/tiers/seniors.brl",
+       "project": "ShopRules",
+       "type": "actionRule"
+      },
+      "reason": "actions uses \"Gold\"",
+      "resolved": true
+     },
+     {
+      "artifact": {
+       "id": "r-1",
+       "name": "upgrade",
+       "package": "tiers",
+       "path": "ShopRules/rules/tiers/upgrade.brl",
+       "project": "ShopRules",
+       "type": "actionRule"
+      },
+      "reason": "actions uses \"Gold\"",
+      "resolved": true
+     }
+    ],
+    "derived": [],
+    "resolvedTo": [
+     "shop.Customer.Tier.GOLD"
+    ],
+    "target": "shop.Customer.Tier.GOLD",
+    "total": 2
+   },
+   "shop.Customer.Tier.SILVER": {
+    "affected": [
+     {
+      "artifact": {
+       "id": "r-3",
+       "name": "cheap items",
+       "package": "offers",
+       "path": "ShopRules/rules/offers/cheap items.brl",
+       "project": "ShopRules",
+       "type": "actionRule"
+      },
+      "reason": "actions uses \"Silver\"",
+      "resolved": true
+     },
+     {
+      "artifact": {
+       "id": "r-4",
+       "name": "nearby friend",
+       "package": "offers",
+       "path": "ShopRules/rules/offers/nearby friend.brl",
+       "project": "ShopRules",
+       "type": "actionRule"
+      },
+      "reason": "actions uses \"Silver\"",
+      "resolved": true
+     },
+     {
+      "artifact": {
+       "id": "r-1",
+       "name": "upgrade",
+       "package": "tiers",
+       "path": "ShopRules/rules/tiers/upgrade.brl",
+       "project": "ShopRules",
+       "type": "actionRule"
+      },
+      "reason": "conditions uses \"Silver\"",
+      "resolved": true
+     }
+    ],
+    "derived": [],
+    "resolvedTo": [
+     "shop.Customer.Tier.SILVER"
+    ],
+    "target": "shop.Customer.Tier.SILVER",
+    "total": 3
+   },
+   "shop.Customer.age": {
+    "affected": [
+     {
+      "artifact": {
+       "id": "r-2",
+       "name": "seniors",
+       "package": "tiers",
+       "path": "ShopRules/rules/tiers/seniors.brl",
+       "project": "ShopRules",
+       "type": "actionRule"
+      },
+      "reason": "conditions uses \"'the customer'.isOlderThan(65)\"; shop.Customer.isOlderThan(int) is computed from shop.Customer.age (B2X)",
+      "resolved": true
+     }
+    ],
+    "derived": [
+     "shop.Customer.isOlderThan(int) is computed from shop.Customer.age (B2X)"
+    ],
+    "resolvedTo": [
+     "shop.Customer.age"
+    ],
+    "target": "shop.Customer.age",
+    "total": 1
+   },
+   "shop.Customer.country": {
+    "affected": [],
+    "derived": [],
+    "resolvedTo": [
+     "shop.Customer.country"
+    ],
+    "target": "shop.Customer.country",
+    "total": 0
+   },
+   "shop.Customer.isOlderThan(int)": {
+    "affected": [
+     {
+      "artifact": {
+       "id": "r-2",
+       "name": "seniors",
+       "package": "tiers",
+       "path": "ShopRules/rules/tiers/seniors.brl",
+       "project": "ShopRules",
+       "type": "actionRule"
+      },
+      "reason": "conditions uses \"'the customer'.isOlderThan(65)\"",
+      "resolved": true
+     }
+    ],
+    "derived": [],
+    "resolvedTo": [
+     "shop.Customer.isOlderThan(int)"
+    ],
+    "target": "shop.Customer.isOlderThan(int)",
+    "total": 1
+   },
+   "shop.Customer.livesIn(string)": {
+    "affected": [
+     {
+      "artifact": {
+       "id": "r-2",
+       "name": "seniors",
+       "package": "tiers",
+       "path": "ShopRules/rules/tiers/seniors.brl",
+       "project": "ShopRules",
+       "type": "actionRule"
+      },
+      "reason": "conditions uses \"'the customer' lives in \"FR\"\"",
+      "resolved": true
+     }
+    ],
+    "derived": [],
+    "resolvedTo": [
+     "shop.Customer.livesIn(string)"
+    ],
+    "target": "shop.Customer.livesIn(string)",
+    "total": 1
+   },
+   "shop.Customer.lookup(string,java.util.List)": {
+    "affected": [],
+    "derived": [],
+    "resolvedTo": [
+     "shop.Customer.lookup(string,java.util.List)"
+    ],
+    "target": "shop.Customer.lookup(string,java.util.List)",
+    "total": 0
+   },
+   "shop.Customer.name": {
+    "affected": [],
+    "derived": [
+     "shop.Customer.Customer(string) is computed from shop.Customer.name (B2X)"
+    ],
+    "resolvedTo": [
+     "shop.Customer.name"
+    ],
+    "target": "shop.Customer.name",
+    "total": 0
+   },
+   "shop.Customer.operator java.util.Date(shop.Customer)": {
+    "affected": [],
+    "derived": [],
+    "resolvedTo": [
+     "shop.Customer.operator java.util.Date(shop.Customer)"
+    ],
+    "target": "shop.Customer.operator java.util.Date(shop.Customer)",
+    "total": 0
+   },
+   "shop.Customer.password": {
+    "affected": [],
+    "derived": [],
+    "resolvedTo": [
+     "shop.Customer.password"
+    ],
+    "target": "shop.Customer.password",
+    "total": 0
+   },
+   "shop.Customer.tier": {
+    "affected": [
+     {
+      "artifact": {
+       "id": "r-3",
+       "name": "cheap items",
+       "package": "offers",
+       "path": "ShopRules/rules/offers/cheap items.brl",
+       "project": "ShopRules",
+       "type": "actionRule"
+      },
+      "reason": "actions sets \"set the tier of this customer to Silver\"",
+      "resolved": true
+     },
+     {
+      "artifact": {
+       "id": "r-4",
+       "name": "nearby friend",
+       "package": "offers",
+       "path": "ShopRules/rules/offers/nearby friend.brl",
+       "project": "ShopRules",
+       "type": "actionRule"
+      },
+      "reason": "actions sets \"set the tier of 'the friend' to Silver\"",
+      "resolved": true
+     },
+     {
+      "artifact": {
+       "id": "r-2",
+       "name": "seniors",
+       "package": "tiers",
+       "path": "ShopRules/rules/tiers/seniors.brl",
+       "project": "ShopRules",
+       "type": "actionRule"
+      },
+      "reason": "actions sets \"set the tier of 'the customer' to Gold\"",
+      "resolved": true
+     },
+     {
+      "artifact": {
+       "id": "r-1",
+       "name": "upgrade",
+       "package": "tiers",
+       "path": "ShopRules/rules/tiers/upgrade.brl",
+       "project": "ShopRules",
+       "type": "actionRule"
+      },
+      "reason": "conditions uses \"tier of 'the customer'\"",
+      "resolved": true
+     },
+     {
+      "artifact": {
+       "id": "r-1",
+       "name": "upgrade",
+       "package": "tiers",
+       "path": "ShopRules/rules/tiers/upgrade.brl",
+       "project": "ShopRules",
+       "type": "actionRule"
+      },
+      "reason": "actions sets \"set the tier of 'the customer' to Gold\"",
+      "resolved": true
+     }
+    ],
+    "derived": [],
+    "resolvedTo": [
+     "shop.Customer.tier"
+    ],
+    "target": "shop.Customer.tier",
+    "total": 5
+   },
+   "shop.Geo.distanceKm(shop.Customer,shop.Customer)": {
+    "affected": [
+     {
+      "artifact": {
+       "id": "r-4",
+       "name": "nearby friend",
+       "package": "offers",
+       "path": "ShopRules/rules/offers/nearby friend.brl",
+       "project": "ShopRules",
+       "type": "actionRule"
+      },
+      "reason": "conditions uses \"distance in km from ('the customer') to ('the friend')\"",
+      "resolved": true
+     }
+    ],
+    "derived": [],
+    "resolvedTo": [
+     "shop.Geo.distanceKm(shop.Customer,shop.Customer)"
+    ],
+    "target": "shop.Geo.distanceKm(shop.Customer,shop.Customer)",
+    "total": 1
+   },
+   "shop.Item.kind": {
+    "affected": [
+     {
+      "artifact": {
+       "id": "r-3",
+       "name": "cheap items",
+       "package": "offers",
+       "path": "ShopRules/rules/offers/cheap items.brl",
+       "project": "ShopRules",
+       "type": "actionRule"
+      },
+      "reason": "conditions uses \"kind of item\"",
+      "resolved": true
+     }
+    ],
+    "derived": [],
+    "resolvedTo": [
+     "shop.Item.kind"
+    ],
+    "target": "shop.Item.kind",
+    "total": 1
+   },
+   "shop.Item.price": {
+    "affected": [
+     {
+      "artifact": {
+       "id": "r-3",
+       "name": "cheap items",
+       "package": "offers",
+       "path": "ShopRules/rules/offers/cheap items.brl",
+       "project": "ShopRules",
+       "type": "actionRule"
+      },
+      "reason": "conditions uses \"price of item\"",
+      "resolved": true
+     }
+    ],
+    "derived": [],
+    "resolvedTo": [
+     "shop.Item.price"
+    ],
+    "target": "shop.Item.price",
+    "total": 1
+   }
+  },
+  "operations": {},
+  "ruleflowPaths": {
+   "rfl-1": {
+    "legend": "order: steps from the start (tasks with the same order can run on different branches). reachedWhen: the conditions on every path from the start; 'otherwise' is the transition taken when none of its siblings' conditions hold.",
+    "ruleflows": [
+     {
+      "id": "rfl-1",
+      "name": "flow",
+      "package": "",
+      "path": "ShopRules/rules/flow.rfl",
+      "project": "ShopRules",
+      "runBy": [
+       "no decision operation runs this ruleflow"
+      ],
+      "start": [
+       "begin"
+      ],
+      "tasks": [
+       {
+        "after": [
+         "n1",
+         "Offers",
+         "Tiers",
+         "n4",
+         "finish"
+        ],
+        "before": [],
+        "kind": "start",
+        "next": [
+         "n1"
+        ],
+        "order": 0,
+        "reachedWhen": "always",
+        "task": "begin"
+       },
+       {
+        "after": [
+         "Offers",
+         "Tiers",
+         "n4",
+         "finish"
+        ],
+        "before": [
+         "begin"
+        ],
+        "kind": "fork",
+        "next": [
+         "Tiers",
+         "Offers"
+        ],
+        "order": 1,
+        "reachedWhen": "always",
+        "task": "n1"
+       },
+       {
+        "after": [
+         "n4",
+         "finish"
+        ],
+        "algorithm": "Fastpath",
+        "before": [
+         "begin",
+         "n1"
+        ],
+        "kind": "rule",
+        "next": [
+         "n4"
+        ],
+        "notes": [
+         "Fastpath: rules are matched once against the data; changes made by actions do not re-trigger rules in this task."
+        ],
+        "order": 2,
+        "reachedWhen": "always",
+        "ruleNames": [
+         "cheap items",
+         "nearby friend"
+        ],
+        "rules": 2,
+        "selectsPackages": [
+         "offers"
+        ],
+        "task": "Offers"
+       },
+       {
+        "after": [
+         "n4",
+         "finish"
+        ],
+        "algorithm": "RetePlus",
+        "before": [
+         "begin",
+         "n1"
+        ],
+        "kind": "rule",
+        "next": [
+         "n4"
+        ],
+        "notes": [
+         "RetePlus: inference. An action that changes data can make other rules in this task eligible again; rule priority decides the order."
+        ],
+        "order": 2,
+        "reachedWhen": "always",
+        "ruleNames": [
+         "seniors",
+         "upgrade"
+        ],
+        "rules": 2,
+        "selectsPackages": [
+         "tiers"
+        ],
+        "task": "Tiers"
+       },
+       {
+        "after": [
+         "finish"
+        ],
+        "before": [
+         "begin",
+         "n1",
+         "Offers",
+         "Tiers"
+        ],
+        "kind": "join",
+        "next": [
+         "finish"
+        ],
+        "order": 3,
+        "reachedWhen": "always",
+        "task": "n4"
+       },
+       {
+        "after": [],
+        "before": [
+         "begin",
+         "n1",
+         "Offers",
+         "Tiers",
+         "n4"
+        ],
+        "kind": "stop",
+        "next": [],
+        "order": 4,
+        "reachedWhen": "always",
+        "task": "finish"
+       }
+      ],
+      "type": "ruleflow"
+     }
+    ]
+   }
+  },
+  "runs": {
+   "r-1": {
+    "description": {
+     "lines": [
+      "ruleflow 'flow' task 'Tiers'"
+     ],
+     "runs": true
+    },
+    "path": {
+     "operations": [],
+     "selectedBy": [
+      {
+       "flow": "rfl-1",
+       "reason": "ruleflow 'flow' task 'Tiers'",
+       "task": "Tiers"
+      }
+     ]
+    }
+   },
+   "r-2": {
+    "description": {
+     "lines": [
+      "ruleflow 'flow' task 'Tiers'"
+     ],
+     "runs": true
+    },
+    "path": {
+     "operations": [],
+     "selectedBy": [
+      {
+       "flow": "rfl-1",
+       "reason": "ruleflow 'flow' task 'Tiers'",
+       "task": "Tiers"
+      }
+     ]
+    }
+   },
+   "r-3": {
+    "description": {
+     "lines": [
+      "ruleflow 'flow' task 'Offers'"
+     ],
+     "runs": true
+    },
+    "path": {
+     "operations": [],
+     "selectedBy": [
+      {
+       "flow": "rfl-1",
+       "reason": "ruleflow 'flow' task 'Offers'",
+       "task": "Offers"
+      }
+     ]
+    }
+   },
+   "r-4": {
+    "description": {
+     "lines": [
+      "ruleflow 'flow' task 'Offers'"
+     ],
+     "runs": true
+    },
+    "path": {
+     "operations": [],
+     "selectedBy": [
+      {
+       "flow": "rfl-1",
+       "reason": "ruleflow 'flow' task 'Offers'",
+       "task": "Offers"
+      }
+     ]
+    }
+   }
+  },
+  "warnings": [
+   {
+    "message": "no project is marked as a decision service; indexing the only top-level project",
+    "path": "ShopRules/.ruleproject",
+    "severity": "info"
+   },
+   {
+    "message": "source folder declared in .ruleproject does not exist",
+    "path": "ShopBOM/rules",
+    "severity": "info"
+   }
+  ]
+ },
+ "model": {
+  "artifacts": [
+   {
+    "id": "params:ShopRules",
+    "name": "ShopRules ruleset parameters",
+    "package": "",
+    "provenance": {
+     "path": "ShopRules/.ruleproject",
+     "project": "ShopRules"
+    },
+    "type": "variableSet",
+    "variables": [
+     {
+      "name": "customer",
+      "provenance": {
+       "path": "ShopRules/.ruleproject",
+       "project": "ShopRules"
+      },
+      "type": "shop.Customer",
+      "verbalization": "the customer"
+     },
+     {
+      "name": "friend",
+      "provenance": {
+       "path": "ShopRules/.ruleproject",
+       "project": "ShopRules"
+      },
+      "type": "shop.Customer",
+      "verbalization": "the friend"
+     },
+     {
+      "name": "cart",
+      "provenance": {
+       "path": "ShopRules/.ruleproject",
+       "project": "ShopRules"
+      },
+      "type": "shop.Cart",
+      "verbalization": "the shopping cart"
+     }
+    ]
+   },
+   {
+    "id": "pkg:offers",
+    "name": "offers",
+    "package": "offers",
+    "provenance": {
+     "path": "ShopRules/rules/offers",
+     "project": "ShopRules"
+    },
+    "type": "package"
+   },
+   {
+    "id": "pkg:tiers",
+    "name": "tiers",
+    "package": "tiers",
+    "provenance": {
+     "path": "ShopRules/rules/tiers",
+     "project": "ShopRules"
+    },
+    "type": "package"
+   },
+   {
+    "actions": "set the tier of 'the customer' to Gold ;",
+    "bal": "if\n    the tier of 'the customer' is Silver\n    and the total of 'the shopping cart' is more than 700\nthen\n    set the tier of 'the customer' to Gold ;",
+    "conditions": "the tier of 'the customer' is Silver\n    and the total of 'the shopping cart' is more than 700",
+    "id": "r-1",
+    "locale": "en_US",
+    "name": "upgrade",
+    "package": "tiers",
+    "provenance": {
+     "path": "ShopRules/rules/tiers/upgrade.brl",
+     "project": "ShopRules",
+     "uuid": "r-1"
+    },
+    "type": "actionRule"
+   },
+   {
+    "actions": "set the tier of 'the customer' to Gold ;",
+    "bal": "if\n    'the customer'.isOlderThan(65)\n    and 'the customer' lives in \"FR\"\nthen\n    set the tier of 'the customer' to Gold ;",
+    "conditions": "'the customer'.isOlderThan(65)\n    and 'the customer' lives in \"FR\"",
+    "id": "r-2",
+    "locale": "en_US",
+    "name": "seniors",
+    "package": "tiers",
+    "provenance": {
+     "path": "ShopRules/rules/tiers/seniors.brl",
+     "project": "ShopRules",
+     "uuid": "r-2"
+    },
+    "type": "actionRule"
+   },
+   {
+    "actions": "set the tier of this customer to Silver ;",
+    "bal": "definitions\n    set item to an item in the items of 'the shopping cart' ;\nif\n    the price of item is less than 5\n    and the kind of item is \"CD\"\nthen\n    set the tier of this customer to Silver ;",
+    "conditions": "the price of item is less than 5\n    and the kind of item is \"CD\"",
+    "definitions": "set item to an item in the items of 'the shopping cart' ;",
+    "id": "r-3",
+    "locale": "en_US",
+    "name": "cheap items",
+    "package": "offers",
+    "provenance": {
+     "path": "ShopRules/rules/offers/cheap items.brl",
+     "project": "ShopRules",
+     "uuid": "r-3"
+    },
+    "type": "actionRule"
+   },
+   {
+    "actions": "set the tier of 'the friend' to Silver ;",
+    "bal": "if\n    distance in km from ('the customer') to ('the friend') is less than 10\nthen\n    set the tier of 'the friend' to Silver ;",
+    "conditions": "distance in km from ('the customer') to ('the friend') is less than 10",
+    "id": "r-4",
+    "locale": "en_US",
+    "name": "nearby friend",
+    "package": "offers",
+    "provenance": {
+     "path": "ShopRules/rules/offers/nearby friend.brl",
+     "project": "ShopRules",
+     "uuid": "r-4"
+    },
+    "type": "actionRule"
+   },
+   {
+    "id": "rfl-1",
+    "locale": "en_US",
+    "name": "flow",
+    "package": "",
+    "provenance": {
+     "path": "ShopRules/rules/flow.rfl",
+     "project": "ShopRules",
+     "uuid": "rfl-1"
+    },
+    "tasks": [
+     {
+      "id": "begin",
+      "kind": "start",
+      "packages": [],
+      "rules": []
+     },
+     {
+      "algorithm": "RetePlus",
+      "id": "Tiers",
+      "kind": "rule",
+      "packages": [
+       "tiers"
+      ],
+      "rules": []
+     },
+     {
+      "algorithm": "Fastpath",
+      "id": "Offers",
+      "kind": "rule",
+      "packages": [
+       "offers"
+      ],
+      "rules": []
+     },
+     {
+      "id": "finish",
+      "kind": "stop",
+      "packages": [],
+      "rules": []
+     },
+     {
+      "id": "n1",
+      "kind": "fork",
+      "packages": [],
+      "rules": []
+     },
+     {
+      "id": "n4",
+      "kind": "join",
+      "packages": [],
+      "rules": []
+     }
+    ],
+    "transitions": [
+     {
+      "id": "t0",
+      "source": "begin",
+      "target": "n1"
+     },
+     {
+      "id": "t1",
+      "source": "n1",
+      "target": "Tiers"
+     },
+     {
+      "id": "t2",
+      "source": "n1",
+      "target": "Offers"
+     },
+     {
+      "id": "t3",
+      "source": "Tiers",
+      "target": "n4"
+     },
+     {
+      "id": "t4",
+      "source": "Offers",
+      "target": "n4"
+     },
+     {
+      "id": "t5",
+      "source": "n4",
+      "target": "finish"
+     }
+    ],
+    "type": "ruleflow"
+   }
+  ],
+  "classes": [
+   {
+    "bomEntry": "shop",
+    "fqn": "shop.Cart",
+    "kind": "class",
+    "label": "shopping cart",
+    "modifiers": [
+     "public"
+    ],
+    "name": "Cart",
+    "packageName": "shop",
+    "properties": {},
+    "provenance": {
+     "path": "ShopBOM/bom/shop.bom",
+     "project": "ShopBOM"
+    },
+    "superTypes": [],
+    "virtual": true
+   },
+   {
+    "bomEntry": "shop",
+    "executionName": "shop.xom.Customer",
+    "fqn": "shop.Customer",
+    "kind": "class",
+    "label": "customer",
+    "modifiers": [
+     "public"
+    ],
+    "name": "Customer",
+    "packageName": "shop",
+    "properties": {},
+    "provenance": {
+     "path": "ShopBOM/bom/shop.bom",
+     "project": "ShopBOM"
+    },
+    "superTypes": [
+     "java.io.Serializable"
+    ],
+    "virtual": true
+   },
+   {
+    "bomEntry": "shop",
+    "domain": [
+     "GOLD",
+     "SILVER"
+    ],
+    "fqn": "shop.Customer.Tier",
+    "kind": "class",
+    "label": "tier",
+    "modifiers": [
+     "static",
+     "public",
+     "final"
+    ],
+    "name": "Tier",
+    "packageName": "shop",
+    "properties": {},
+    "provenance": {
+     "path": "ShopBOM/bom/shop.bom",
+     "project": "ShopBOM"
+    },
+    "superTypes": [
+     "java.lang.Enum"
+    ],
+    "virtual": true
+   },
+   {
+    "bomEntry": "shop",
+    "fqn": "shop.Geo",
+    "kind": "class",
+    "label": "geo",
+    "modifiers": [
+     "public"
+    ],
+    "name": "Geo",
+    "packageName": "shop",
+    "properties": {},
+    "provenance": {
+     "path": "ShopBOM/bom/shop.bom",
+     "project": "ShopBOM"
+    },
+    "superTypes": [],
+    "virtual": true
+   },
+   {
+    "bomEntry": "shop",
+    "fqn": "shop.Item",
+    "kind": "class",
+    "label": "item",
+    "modifiers": [
+     "public"
+    ],
+    "name": "Item",
+    "packageName": "shop",
+    "properties": {},
+    "provenance": {
+     "path": "ShopBOM/bom/shop.bom",
+     "project": "ShopBOM"
+    },
+    "superTypes": [],
+    "virtual": true
+   }
+  ],
+  "edges": [
+   {
+    "from": "pkg:offers",
+    "to": "r-3",
+    "type": "CONTAINS"
+   },
+   {
+    "from": "pkg:offers",
+    "to": "r-4",
+    "type": "CONTAINS"
+   },
+   {
+    "from": "pkg:tiers",
+    "to": "r-1",
+    "type": "CONTAINS"
+   },
+   {
+    "from": "pkg:tiers",
+    "to": "r-2",
+    "type": "CONTAINS"
+   },
+   {
+    "detail": "B2X",
+    "from": "shop.Customer.Customer(string)",
+    "to": "shop.Customer.name",
+    "type": "DERIVES_FROM"
+   },
+   {
+    "detail": "B2X",
+    "from": "shop.Customer.isOlderThan(int)",
+    "to": "shop.Customer.age",
+    "type": "DERIVES_FROM"
+   },
+   {
+    "from": "shop.Customer",
+    "to": "java.io.Serializable",
+    "type": "EXTENDS"
+   },
+   {
+    "from": "shop.Customer.Tier",
+    "to": "java.lang.Enum",
+    "type": "EXTENDS"
+   },
+   {
+    "detail": "ruleflow 'flow' task 'Offers'",
+    "from": "rfl-1#Offers",
+    "to": "pkg:offers",
+    "type": "SELECTS"
+   },
+   {
+    "detail": "ruleflow 'flow' task 'Tiers'",
+    "from": "rfl-1#Tiers",
+    "to": "pkg:tiers",
+    "type": "SELECTS"
+   }
+  ],
+  "glossary": [],
+  "locale": "en_US",
+  "members": [
+   {
+    "derivedFrom": [],
+    "domain": "0,* class shop.Item",
+    "final": false,
+    "id": "shop.Cart.items",
+    "kind": "attribute",
+    "name": "items",
+    "owner": "shop.Cart",
+    "params": [],
+    "properties": {},
+    "provenance": {
+     "path": "ShopBOM/bom/shop.bom",
+     "project": "ShopBOM"
+    },
+    "readonly": false,
+    "static": false,
+    "type": "java.util.List",
+    "virtual": false
+   },
+   {
+    "derivedFrom": [],
+    "final": false,
+    "id": "shop.Cart.total",
+    "kind": "attribute",
+    "name": "total",
+    "owner": "shop.Cart",
+    "params": [],
+    "properties": {},
+    "provenance": {
+     "path": "ShopBOM/bom/shop.bom",
+     "project": "ShopBOM"
+    },
+    "readonly": false,
+    "static": false,
+    "type": "double",
+    "virtual": false
+   },
+   {
+    "b2x": "body: return new shop.xom.Customer(name);",
+    "derivedFrom": [
+     "shop.Customer.name"
+    ],
+    "final": false,
+    "id": "shop.Customer.Customer(string)",
+    "kind": "constructor",
+    "name": "Customer",
+    "owner": "shop.Customer",
+    "params": [
+     {
+      "name": "name",
+      "type": "string"
+     }
+    ],
+    "properties": {},
+    "provenance": {
+     "path": "ShopBOM/bom/shop.bom",
+     "project": "ShopBOM"
+    },
+    "readonly": false,
+    "static": false,
+    "type": "shop.Customer",
+    "virtual": true
+   },
+   {
+    "derivedFrom": [],
+    "final": true,
+    "id": "shop.Customer.Tier.GOLD",
+    "kind": "attribute",
+    "name": "GOLD",
+    "owner": "shop.Customer.Tier",
+    "params": [],
+    "properties": {},
+    "provenance": {
+     "path": "ShopBOM/bom/shop.bom",
+     "project": "ShopBOM"
+    },
+    "readonly": true,
+    "static": true,
+    "type": "shop.Customer.Tier",
+    "virtual": false
+   },
+   {
+    "derivedFrom": [],
+    "final": true,
+    "id": "shop.Customer.Tier.SILVER",
+    "kind": "attribute",
+    "name": "SILVER",
+    "owner": "shop.Customer.Tier",
+    "params": [],
+    "properties": {},
+    "provenance": {
+     "path": "ShopBOM/bom/shop.bom",
+     "project": "ShopBOM"
+    },
+    "readonly": true,
+    "static": true,
+    "type": "shop.Customer.Tier",
+    "virtual": false
+   },
+   {
+    "derivedFrom": [],
+    "final": false,
+    "id": "shop.Customer.age",
+    "kind": "attribute",
+    "name": "age",
+    "owner": "shop.Customer",
+    "params": [],
+    "properties": {},
+    "provenance": {
+     "path": "ShopBOM/bom/shop.bom",
+     "project": "ShopBOM"
+    },
+    "readonly": false,
+    "static": false,
+    "type": "int",
+    "virtual": false
+   },
+   {
+    "derivedFrom": [],
+    "final": false,
+    "id": "shop.Customer.country",
+    "kind": "attribute",
+    "name": "country",
+    "owner": "shop.Customer",
+    "params": [],
+    "properties": {},
+    "provenance": {
+     "path": "ShopBOM/bom/shop.bom",
+     "project": "ShopBOM"
+    },
+    "readonly": false,
+    "static": false,
+    "type": "string",
+    "virtual": false
+   },
+   {
+    "b2x": "body: return this.age > years;",
+    "derivedFrom": [
+     "shop.Customer.age"
+    ],
+    "final": false,
+    "id": "shop.Customer.isOlderThan(int)",
+    "kind": "method",
+    "name": "isOlderThan",
+    "owner": "shop.Customer",
+    "params": [
+     {
+      "name": "years",
+      "type": "int"
+     }
+    ],
+    "properties": {},
+    "provenance": {
+     "path": "ShopBOM/bom/shop.bom",
+     "project": "ShopBOM"
+    },
+    "readonly": false,
+    "static": false,
+    "type": "boolean",
+    "virtual": true
+   },
+   {
+    "derivedFrom": [],
+    "final": false,
+    "id": "shop.Customer.livesIn(string)",
+    "kind": "method",
+    "name": "livesIn",
+    "owner": "shop.Customer",
+    "params": [
+     {
+      "name": "country",
+      "type": "string"
+     }
+    ],
+    "properties": {},
+    "provenance": {
+     "path": "ShopBOM/bom/shop.bom",
+     "project": "ShopBOM"
+    },
+    "readonly": false,
+    "static": false,
+    "type": "boolean",
+    "virtual": false
+   },
+   {
+    "derivedFrom": [],
+    "domain": "0,* class shop.Customer",
+    "final": false,
+    "id": "shop.Customer.lookup(string,java.util.List)",
+    "kind": "method",
+    "name": "lookup",
+    "owner": "shop.Customer",
+    "params": [
+     {
+      "name": "key",
+      "type": "string"
+     },
+     {
+      "name": "all",
+      "type": "java.util.List"
+     }
+    ],
+    "properties": {},
+    "provenance": {
+     "path": "ShopBOM/bom/shop.bom",
+     "project": "ShopBOM"
+    },
+    "readonly": false,
+    "static": true,
+    "type": "java.util.List",
+    "virtual": false
+   },
+   {
+    "derivedFrom": [],
+    "final": false,
+    "id": "shop.Customer.name",
+    "kind": "attribute",
+    "name": "name",
+    "owner": "shop.Customer",
+    "params": [],
+    "properties": {},
+    "provenance": {
+     "path": "ShopBOM/bom/shop.bom",
+     "project": "ShopBOM"
+    },
+    "readonly": false,
+    "static": false,
+    "type": "string",
+    "virtual": false
+   },
+   {
+    "b2x": "body: return new java.util.Date();",
+    "derivedFrom": [],
+    "final": false,
+    "id": "shop.Customer.operator java.util.Date(shop.Customer)",
+    "kind": "method",
+    "name": "operator",
+    "owner": "shop.Customer",
+    "params": [
+     {
+      "name": "c",
+      "type": "shop.Customer"
+     }
+    ],
+    "properties": {},
+    "provenance": {
+     "path": "ShopBOM/bom/shop.bom",
+     "project": "ShopBOM"
+    },
+    "readonly": false,
+    "static": true,
+    "type": "java.util.Date",
+    "virtual": true
+   },
+   {
+    "derivedFrom": [],
+    "final": false,
+    "id": "shop.Customer.password",
+    "kind": "attribute",
+    "name": "password",
+    "owner": "shop.Customer",
+    "params": [],
+    "properties": {},
+    "provenance": {
+     "path": "ShopBOM/bom/shop.bom",
+     "project": "ShopBOM"
+    },
+    "readonly": false,
+    "static": false,
+    "type": "string",
+    "virtual": false
+   },
+   {
+    "derivedFrom": [],
+    "final": false,
+    "id": "shop.Customer.tier",
+    "kind": "attribute",
+    "name": "tier",
+    "owner": "shop.Customer",
+    "params": [],
+    "properties": {},
+    "provenance": {
+     "path": "ShopBOM/bom/shop.bom",
+     "project": "ShopBOM"
+    },
+    "readonly": false,
+    "static": false,
+    "type": "shop.Customer.Tier",
+    "virtual": false
+   },
+   {
+    "derivedFrom": [],
+    "final": false,
+    "id": "shop.Geo.distanceKm(shop.Customer,shop.Customer)",
+    "kind": "method",
+    "name": "distanceKm",
+    "owner": "shop.Geo",
+    "params": [
+     {
+      "name": "from",
+      "type": "shop.Customer"
+     },
+     {
+      "name": "to",
+      "type": "shop.Customer"
+     }
+    ],
+    "properties": {},
+    "provenance": {
+     "path": "ShopBOM/bom/shop.bom",
+     "project": "ShopBOM"
+    },
+    "readonly": false,
+    "static": true,
+    "type": "double",
+    "virtual": false
+   },
+   {
+    "derivedFrom": [],
+    "final": false,
+    "id": "shop.Item.kind",
+    "kind": "attribute",
+    "name": "kind",
+    "owner": "shop.Item",
+    "params": [],
+    "properties": {},
+    "provenance": {
+     "path": "ShopBOM/bom/shop.bom",
+     "project": "ShopBOM"
+    },
+    "readonly": false,
+    "static": false,
+    "type": "string",
+    "virtual": false
+   },
+   {
+    "derivedFrom": [],
+    "final": false,
+    "id": "shop.Item.price",
+    "kind": "attribute",
+    "name": "price",
+    "owner": "shop.Item",
+    "params": [],
+    "properties": {},
+    "provenance": {
+     "path": "ShopBOM/bom/shop.bom",
+     "project": "ShopBOM"
+    },
+    "readonly": false,
+    "static": false,
+    "type": "double",
+    "virtual": false
+   }
+  ],
+  "phrases": [
+   {
+    "id": "action:shop.Customer.tier",
+    "kind": "action",
+    "memberId": "shop.Customer.tier",
+    "owner": "shop.Customer",
+    "provenance": {
+     "path": "ShopBOM/bom/shop_en.voc",
+     "project": "ShopBOM"
+    },
+    "slots": [
+     {
+      "name": "this",
+      "type": "shop.Customer"
+     },
+     {
+      "name": "tier",
+      "type": "shop.Customer.Tier"
+     }
+    ],
+    "template": "set the tier of {this} to {tier}",
+    "text": "set the tier of <customer> to <tier>",
+    "virtual": false
+   },
+   {
+    "id": "concept:shop.Cart",
+    "kind": "concept",
+    "owner": "shop.Cart",
+    "provenance": {
+     "path": "ShopBOM/bom/shop.bom",
+     "project": "ShopBOM"
+    },
+    "slots": [],
+    "template": "shopping cart",
+    "text": "shopping cart",
+    "type": "shop.Cart",
+    "virtual": true
+   },
+   {
+    "id": "concept:shop.Customer",
+    "kind": "concept",
+    "owner": "shop.Customer",
+    "provenance": {
+     "path": "ShopBOM/bom/shop.bom",
+     "project": "ShopBOM"
+    },
+    "slots": [],
+    "template": "customer",
+    "text": "customer",
+    "type": "shop.Customer",
+    "virtual": true
+   },
+   {
+    "id": "concept:shop.Customer.Tier",
+    "kind": "concept",
+    "owner": "shop.Customer.Tier",
+    "provenance": {
+     "path": "ShopBOM/bom/shop.bom",
+     "project": "ShopBOM"
+    },
+    "slots": [],
+    "template": "tier",
+    "text": "tier",
+    "type": "shop.Customer.Tier",
+    "virtual": true
+   },
+   {
+    "id": "concept:shop.Geo",
+    "kind": "concept",
+    "owner": "shop.Geo",
+    "provenance": {
+     "path": "ShopBOM/bom/shop.bom",
+     "project": "ShopBOM"
+    },
+    "slots": [],
+    "template": "geo",
+    "text": "geo",
+    "type": "shop.Geo",
+    "virtual": true
+   },
+   {
+    "id": "concept:shop.Item",
+    "kind": "concept",
+    "owner": "shop.Item",
+    "provenance": {
+     "path": "ShopBOM/bom/shop.bom",
+     "project": "ShopBOM"
+    },
+    "slots": [],
+    "template": "item",
+    "text": "item",
+    "type": "shop.Item",
+    "virtual": true
+   },
+   {
+    "id": "navigation:shop.Cart.items",
+    "kind": "navigation",
+    "memberId": "shop.Cart.items",
+    "owner": "shop.Cart",
+    "provenance": {
+     "path": "ShopBOM/bom/shop_en.voc",
+     "project": "ShopBOM"
+    },
+    "slots": [
+     {
+      "name": "this",
+      "type": "shop.Cart"
+     }
+    ],
+    "template": "{items} of {this}",
+    "text": "items of <shopping cart>",
+    "type": "java.util.List",
+    "virtual": false
+   },
+   {
+    "id": "navigation:shop.Cart.total",
+    "kind": "navigation",
+    "memberId": "shop.Cart.total",
+    "owner": "shop.Cart",
+    "provenance": {
+     "path": "ShopBOM/bom/shop_en.voc",
+     "project": "ShopBOM"
+    },
+    "slots": [
+     {
+      "name": "this",
+      "type": "shop.Cart"
+     }
+    ],
+    "template": "{total} of {this}",
+    "text": "total of <shopping cart>",
+    "type": "double",
+    "virtual": false
+   },
+   {
+    "id": "navigation:shop.Customer.Tier.GOLD",
+    "kind": "navigation",
+    "memberId": "shop.Customer.Tier.GOLD",
+    "owner": "shop.Customer.Tier",
+    "provenance": {
+     "path": "ShopBOM/bom/shop_en.voc",
+     "project": "ShopBOM"
+    },
+    "slots": [],
+    "template": "Gold",
+    "text": "Gold",
+    "type": "shop.Customer.Tier",
+    "virtual": false
+   },
+   {
+    "id": "navigation:shop.Customer.Tier.SILVER",
+    "kind": "navigation",
+    "memberId": "shop.Customer.Tier.SILVER",
+    "owner": "shop.Customer.Tier",
+    "provenance": {
+     "path": "ShopBOM/bom/shop_en.voc",
+     "project": "ShopBOM"
+    },
+    "slots": [],
+    "template": "Silver",
+    "text": "Silver",
+    "type": "shop.Customer.Tier",
+    "virtual": false
+   },
+   {
+    "id": "navigation:shop.Customer.age",
+    "kind": "navigation",
+    "memberId": "shop.Customer.age",
+    "owner": "shop.Customer",
+    "provenance": {
+     "path": "ShopBOM/bom/shop_en.voc",
+     "project": "ShopBOM"
+    },
+    "slots": [
+     {
+      "name": "this",
+      "type": "shop.Customer"
+     }
+    ],
+    "template": "{age} of {this}",
+    "text": "age of <customer>",
+    "type": "int",
+    "virtual": false
+   },
+   {
+    "id": "navigation:shop.Customer.country",
+    "kind": "navigation",
+    "memberId": "shop.Customer.country",
+    "owner": "shop.Customer",
+    "provenance": {
+     "path": "ShopBOM/bom/shop_en.voc",
+     "project": "ShopBOM"
+    },
+    "slots": [
+     {
+      "name": "this",
+      "type": "shop.Customer"
+     }
+    ],
+    "template": "{country} of {this}",
+    "text": "country of <customer>",
+    "type": "string",
+    "virtual": false
+   },
+   {
+    "id": "navigation:shop.Customer.isOlderThan(int)",
+    "kind": "navigation",
+    "memberId": "shop.Customer.isOlderThan(int)",
+    "owner": "shop.Customer",
+    "provenance": {
+     "path": "ShopBOM/bom/shop_en.voc",
+     "project": "ShopBOM"
+    },
+    "slots": [
+     {
+      "name": "this",
+      "type": "shop.Customer"
+     },
+     {
+      "name": "0",
+      "type": "int"
+     }
+    ],
+    "template": "{this}.isOlderThan({0})",
+    "text": "<customer>.isOlderThan(<int>)",
+    "type": "boolean",
+    "virtual": true
+   },
+   {
+    "id": "navigation:shop.Customer.livesIn(string)",
+    "kind": "navigation",
+    "memberId": "shop.Customer.livesIn(string)",
+    "owner": "shop.Customer",
+    "provenance": {
+     "path": "ShopBOM/bom/shop_en.voc",
+     "project": "ShopBOM"
+    },
+    "slots": [
+     {
+      "name": "this",
+      "type": "shop.Customer"
+     },
+     {
+      "name": "0",
+      "type": "string"
+     }
+    ],
+    "template": "{this} lives in {0}",
+    "text": "<customer> lives in <string>",
+    "type": "boolean",
+    "virtual": false
+   },
+   {
+    "id": "navigation:shop.Customer.name",
+    "kind": "navigation",
+    "memberId": "shop.Customer.name",
+    "owner": "shop.Customer",
+    "provenance": {
+     "path": "ShopBOM/bom/shop_en.voc",
+     "project": "ShopBOM"
+    },
+    "slots": [
+     {
+      "name": "this",
+      "type": "shop.Customer"
+     }
+    ],
+    "template": "{name} of {this}",
+    "text": "name of <customer>",
+    "type": "string",
+    "virtual": false
+   },
+   {
+    "id": "navigation:shop.Customer.tier",
+    "kind": "navigation",
+    "memberId": "shop.Customer.tier",
+    "owner": "shop.Customer",
+    "provenance": {
+     "path": "ShopBOM/bom/shop_en.voc",
+     "project": "ShopBOM"
+    },
+    "slots": [
+     {
+      "name": "this",
+      "type": "shop.Customer"
+     }
+    ],
+    "template": "{tier} of {this}",
+    "text": "tier of <customer>",
+    "type": "shop.Customer.Tier",
+    "virtual": false
+   },
+   {
+    "id": "navigation:shop.Geo.distanceKm(shop.Customer,shop.Customer)",
+    "kind": "navigation",
+    "memberId": "shop.Geo.distanceKm(shop.Customer,shop.Customer)",
+    "owner": "shop.Geo",
+    "provenance": {
+     "path": "ShopBOM/bom/shop_en.voc",
+     "project": "ShopBOM"
+    },
+    "slots": [
+     {
+      "name": "0",
+      "type": "shop.Customer"
+     },
+     {
+      "name": "1",
+      "type": "shop.Customer"
+     }
+    ],
+    "template": "distance in km from {0} to {1}",
+    "text": "distance in km from <Customer> to <Customer>",
+    "type": "double",
+    "virtual": false
+   },
+   {
+    "id": "navigation:shop.Item.kind",
+    "kind": "navigation",
+    "memberId": "shop.Item.kind",
+    "owner": "shop.Item",
+    "provenance": {
+     "path": "ShopBOM/bom/shop_en.voc",
+     "project": "ShopBOM"
+    },
+    "slots": [
+     {
+      "name": "this",
+      "type": "shop.Item"
+     }
+    ],
+    "template": "{kind} of {this}",
+    "text": "kind of <item>",
+    "type": "string",
+    "virtual": false
+   },
+   {
+    "id": "navigation:shop.Item.price",
+    "kind": "navigation",
+    "memberId": "shop.Item.price",
+    "owner": "shop.Item",
+    "provenance": {
+     "path": "ShopBOM/bom/shop_en.voc",
+     "project": "ShopBOM"
+    },
+    "slots": [
+     {
+      "name": "this",
+      "type": "shop.Item"
+     }
+    ],
+    "template": "{price} of {this}",
+    "text": "price of <item>",
+    "type": "double",
+    "virtual": false
+   },
+   {
+    "id": "parameter:cart",
+    "kind": "parameter",
+    "owner": "shop.Cart",
+    "provenance": {
+     "path": "ShopRules/.ruleproject",
+     "project": "ShopRules"
+    },
+    "slots": [],
+    "template": "the shopping cart",
+    "text": "the shopping cart",
+    "type": "shop.Cart",
+    "virtual": false
+   },
+   {
+    "id": "parameter:customer",
+    "kind": "parameter",
+    "owner": "shop.Customer",
+    "provenance": {
+     "path": "ShopRules/.ruleproject",
+     "project": "ShopRules"
+    },
+    "slots": [],
+    "template": "the customer",
+    "text": "the customer",
+    "type": "shop.Customer",
+    "virtual": false
+   },
+   {
+    "id": "parameter:friend",
+    "kind": "parameter",
+    "owner": "shop.Customer",
+    "provenance": {
+     "path": "ShopRules/.ruleproject",
+     "project": "ShopRules"
+    },
+    "slots": [],
+    "template": "the friend",
+    "text": "the friend",
+    "type": "shop.Customer",
+    "virtual": false
+   }
+  ],
+  "uses": {
+   "params:ShopRules": [],
+   "r-1": [
+    {
+     "phraseId": "navigation:shop.Customer.tier",
+     "resolved": true,
+     "target": "shop.Customer.tier",
+     "text": "tier of 'the customer'",
+     "where": "conditions"
+    },
+    {
+     "phraseId": "navigation:shop.Customer.Tier.SILVER",
+     "resolved": true,
+     "target": "shop.Customer.Tier.SILVER",
+     "text": "Silver",
+     "where": "conditions"
+    },
+    {
+     "phraseId": "navigation:shop.Cart.total",
+     "resolved": true,
+     "target": "shop.Cart.total",
+     "text": "total of 'the shopping cart'",
+     "where": "conditions"
+    },
+    {
+     "resolved": true,
+     "target": "var:customer",
+     "text": "'the customer'",
+     "where": "conditions"
+    },
+    {
+     "resolved": true,
+     "target": "var:cart",
+     "text": "'the shopping cart'",
+     "where": "conditions"
+    },
+    {
+     "phraseId": "action:shop.Customer.tier",
+     "resolved": true,
+     "target": "shop.Customer.tier",
+     "text": "set the tier of 'the customer' to Gold",
+     "where": "actions",
+     "writes": true
+    },
+    {
+     "phraseId": "navigation:shop.Customer.Tier.GOLD",
+     "resolved": true,
+     "target": "shop.Customer.Tier.GOLD",
+     "text": "Gold",
+     "where": "actions"
+    },
+    {
+     "resolved": true,
+     "target": "var:customer",
+     "text": "'the customer'",
+     "where": "actions"
+    }
+   ],
+   "r-2": [
+    {
+     "phraseId": "navigation:shop.Customer.isOlderThan(int)",
+     "resolved": true,
+     "target": "shop.Customer.isOlderThan(int)",
+     "text": "'the customer'.isOlderThan(65)",
+     "where": "conditions"
+    },
+    {
+     "phraseId": "navigation:shop.Customer.livesIn(string)",
+     "resolved": true,
+     "target": "shop.Customer.livesIn(string)",
+     "text": "'the customer' lives in \"FR\"",
+     "where": "conditions"
+    },
+    {
+     "resolved": true,
+     "target": "var:customer",
+     "text": "'the customer'",
+     "where": "conditions"
+    },
+    {
+     "phraseId": "action:shop.Customer.tier",
+     "resolved": true,
+     "target": "shop.Customer.tier",
+     "text": "set the tier of 'the customer' to Gold",
+     "where": "actions",
+     "writes": true
+    },
+    {
+     "phraseId": "navigation:shop.Customer.Tier.GOLD",
+     "resolved": true,
+     "target": "shop.Customer.Tier.GOLD",
+     "text": "Gold",
+     "where": "actions"
+    },
+    {
+     "resolved": true,
+     "target": "var:customer",
+     "text": "'the customer'",
+     "where": "actions"
+    }
+   ],
+   "r-3": [
+    {
+     "phraseId": "concept:shop.Item",
+     "resolved": true,
+     "target": "shop.Item",
+     "text": "item",
+     "where": "definitions"
+    },
+    {
+     "phraseId": "navigation:shop.Cart.items",
+     "resolved": true,
+     "target": "shop.Cart.items",
+     "text": "items of 'the shopping cart'",
+     "where": "definitions"
+    },
+    {
+     "resolved": true,
+     "target": "var:cart",
+     "text": "'the shopping cart'",
+     "where": "definitions"
+    },
+    {
+     "phraseId": "navigation:shop.Item.price",
+     "resolved": true,
+     "target": "shop.Item.price",
+     "text": "price of item",
+     "where": "conditions"
+    },
+    {
+     "phraseId": "concept:shop.Item",
+     "resolved": true,
+     "target": "shop.Item",
+     "text": "item",
+     "where": "conditions"
+    },
+    {
+     "phraseId": "navigation:shop.Item.kind",
+     "resolved": true,
+     "target": "shop.Item.kind",
+     "text": "kind of item",
+     "where": "conditions"
+    },
+    {
+     "phraseId": "action:shop.Customer.tier",
+     "resolved": true,
+     "target": "shop.Customer.tier",
+     "text": "set the tier of this customer to Silver",
+     "where": "actions",
+     "writes": true
+    },
+    {
+     "phraseId": "concept:shop.Customer",
+     "resolved": true,
+     "target": "shop.Customer",
+     "text": "customer",
+     "where": "actions"
+    },
+    {
+     "phraseId": "navigation:shop.Customer.Tier.SILVER",
+     "resolved": true,
+     "target": "shop.Customer.Tier.SILVER",
+     "text": "Silver",
+     "where": "actions"
+    }
+   ],
+   "r-4": [
+    {
+     "phraseId": "navigation:shop.Geo.distanceKm(shop.Customer,shop.Customer)",
+     "resolved": true,
+     "target": "shop.Geo.distanceKm(shop.Customer,shop.Customer)",
+     "text": "distance in km from ('the customer') to ('the friend')",
+     "where": "conditions"
+    },
+    {
+     "resolved": true,
+     "target": "var:customer",
+     "text": "'the customer'",
+     "where": "conditions"
+    },
+    {
+     "resolved": true,
+     "target": "var:friend",
+     "text": "'the friend'",
+     "where": "conditions"
+    },
+    {
+     "phraseId": "action:shop.Customer.tier",
+     "resolved": true,
+     "target": "shop.Customer.tier",
+     "text": "set the tier of 'the friend' to Silver",
+     "where": "actions",
+     "writes": true
+    },
+    {
+     "phraseId": "navigation:shop.Customer.Tier.SILVER",
+     "resolved": true,
+     "target": "shop.Customer.Tier.SILVER",
+     "text": "Silver",
+     "where": "actions"
+    },
+    {
+     "resolved": true,
+     "target": "var:friend",
+     "text": "'the friend'",
+     "where": "actions"
+    }
+   ],
+   "rfl-1": []
+  },
+  "variables": [
+   {
+    "name": "cart",
+    "provenance": {
+     "path": "ShopRules/.ruleproject",
+     "project": "ShopRules"
+    },
+    "type": "shop.Cart",
+    "verbalization": "the shopping cart"
+   },
+   {
+    "name": "cart",
+    "provenance": {
+     "path": "ShopRules/.ruleproject",
+     "project": "ShopRules"
+    },
+    "type": "shop.Cart",
+    "verbalization": "the shopping cart"
+   },
+   {
+    "name": "customer",
+    "provenance": {
+     "path": "ShopRules/.ruleproject",
+     "project": "ShopRules"
+    },
+    "type": "shop.Customer",
+    "verbalization": "the customer"
+   },
+   {
+    "name": "friend",
+    "provenance": {
+     "path": "ShopRules/.ruleproject",
+     "project": "ShopRules"
+    },
+    "type": "shop.Customer",
+    "verbalization": "the friend"
+   }
+  ],
+  "warnings": [
+   {
+    "message": "source folder declared in .ruleproject does not exist",
+    "path": "ShopBOM/rules",
+    "severity": "info"
+   },
+   {
+    "message": "no project is marked as a decision service; indexing the only top-level project",
+    "path": "ShopRules/.ruleproject",
+    "severity": "info"
+   }
+  ]
+ },
+ "projects": [
+  {
+   "bomFolders": [
+    "bom"
+   ],
+   "folder": "ShopBOM",
+   "isDecisionService": false,
+   "name": "ShopBOM",
+   "references": [],
+   "sourceFolders": [
+    "rules"
+   ],
+   "uuid": "ShopBOM-uuid"
+  },
+  {
+   "bomFolders": [
+    "bom"
+   ],
+   "folder": "ShopRules",
+   "isDecisionService": false,
+   "name": "ShopRules",
+   "parameters": [
+    {
+     "name": "customer",
+     "type": "shop.Customer",
+     "verbalization": "the customer"
+    },
+    {
+     "name": "friend",
+     "type": "shop.Customer",
+     "verbalization": "the friend"
+    },
+    {
+     "direction": "IN_OUT",
+     "name": "cart",
+     "type": "shop.Cart",
+     "verbalization": "the shopping cart"
+    }
+   ],
+   "references": [
+    "ShopBOM"
+   ],
+   "sourceFolders": [
+    "rules"
+   ],
+   "uuid": "ShopRules-uuid"
+  }
+ ],
+ "skipped": {}
+}

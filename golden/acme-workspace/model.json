@@ -1,0 +1,2697 @@
+{
+ "decisionService": "LoanDS",
+ "derived": {
+  "decisionServices": {
+   "counts": {
+    "actionRule": 4,
+    "classes": 6,
+    "decisionOperation": 1,
+    "decisionTable": 1,
+    "glossaryEntries": 2,
+    "members": 22,
+    "package": 4,
+    "phrases": 29,
+    "ruleflow": 1,
+    "rulesetParameters": 2,
+    "technicalRule": 1,
+    "variableSet": 1,
+    "virtualMembers": 3
+   },
+   "decisionService": "LoanDS",
+   "locale": "en_US",
+   "notIndexed": {
+    "queries/": 1,
+    "templates/": 1
+   },
+   "projects": [
+    {
+     "decisionService": false,
+     "folder": "LoanBOM",
+     "name": "LoanBOM",
+     "references": [
+      "acme-xom"
+     ]
+    },
+    {
+     "decisionService": true,
+     "folder": "LoanDS",
+     "name": "LoanDS",
+     "references": [
+      "LoanBOM",
+      "LoanRules",
+      "acme-xom"
+     ]
+    },
+    {
+     "decisionService": false,
+     "folder": "LoanRules",
+     "name": "LoanRules",
+     "references": [
+      "LoanBOM"
+     ]
+    }
+   ],
+   "warnings": {
+    "errors": [],
+    "infoCount": 3
+   },
+   "workspace": "<fixtures>/acme-workspace"
+  },
+  "impact": {
+   "com.acme.loan.Borrower.Borrower(string,int)": {
+    "affected": [],
+    "derived": [],
+    "resolvedTo": [
+     "com.acme.loan.Borrower.Borrower(string,int)"
+    ],
+    "target": "com.acme.loan.Borrower.Borrower(string,int)",
+    "total": 0
+   },
+   "com.acme.loan.Borrower.MAX_SCORE": {
+    "affected": [],
+    "derived": [],
+    "resolvedTo": [
+     "com.acme.loan.Borrower.MAX_SCORE"
+    ],
+    "target": "com.acme.loan.Borrower.MAX_SCORE",
+    "total": 0
+   },
+   "com.acme.loan.Borrower.creditScore": {
+    "affected": [
+     {
+      "artifact": {
+       "id": "brl-0003",
+       "name": "minimum score",
+       "package": "eligibility.scoring",
+       "path": "LoanRules/rules/eligibility/scoring/minimum score.brl",
+       "project": "LoanRules",
+       "type": "actionRule"
+      },
+      "reason": "conditions uses \"credit score of 'the applicant'\"",
+      "resolved": true
+     },
+     {
+      "artifact": {
+       "id": "trl-0001",
+       "name": "score floor",
+       "package": "eligibility.scoring",
+       "path": "LoanRules/rules/eligibility/scoring/score floor.trl",
+       "project": "LoanRules",
+       "type": "technicalRule"
+      },
+      "reason": "irl uses \"com.acme.loan.Borrower(creditScore ...)\"",
+      "resolved": true
+     }
+    ],
+    "derived": [
+     "com.acme.loan.Borrower.hasScoreAbove(int) is computed from com.acme.loan.Borrower.creditScore (B2X)"
+    ],
+    "resolvedTo": [
+     "com.acme.loan.Borrower.creditScore"
+    ],
+    "target": "com.acme.loan.Borrower.creditScore",
+    "total": 2
+   },
+   "com.acme.loan.Borrower.debtRatio": {
+    "affected": [
+     {
+      "artifact": {
+       "id": "dta-0001",
+       "name": "dti bands",
+       "package": "eligibility.scoring",
+       "path": "LoanRules/rules/eligibility/scoring/dti bands.dta",
+       "project": "LoanRules",
+       "type": "decisionTable"
+      },
+      "reason": "column C0 (condition) uses \"debt ratio of 'the borrower'\"",
+      "resolved": true
+     }
+    ],
+    "derived": [],
+    "resolvedTo": [
+     "com.acme.loan.Borrower.debtRatio"
+    ],
+    "target": "com.acme.loan.Borrower.debtRatio",
+    "total": 1
+   },
+   "com.acme.loan.Borrower.frozen": {
+    "affected": [
+     {
+      "artifact": {
+       "id": "trl-0001",
+       "name": "score floor",
+       "package": "eligibility.scoring",
+       "path": "LoanRules/rules/eligibility/scoring/score floor.trl",
+       "project": "LoanRules",
+       "type": "technicalRule"
+      },
+      "reason": "irl sets \"?b.setFrozen\"",
+      "resolved": true
+     }
+    ],
+    "derived": [],
+    "resolvedTo": [
+     "com.acme.loan.Borrower.frozen"
+    ],
+    "target": "com.acme.loan.Borrower.frozen",
+    "total": 1
+   },
+   "com.acme.loan.Borrower.grade": {
+    "affected": [
+     {
+      "artifact": {
+       "id": "brl-0002",
+       "name": "grade check",
+       "package": "eligibility",
+       "path": "LoanRules/rules/eligibility/grade check.brl",
+       "project": "LoanRules",
+       "type": "actionRule"
+      },
+      "reason": "conditions uses \"grade of 'the borrower'\"",
+      "resolved": true
+     }
+    ],
+    "derived": [],
+    "resolvedTo": [
+     "com.acme.loan.Borrower.grade"
+    ],
+    "target": "com.acme.loan.Borrower.grade",
+    "total": 1
+   },
+   "com.acme.loan.Borrower.hasScoreAbove(int)": {
+    "affected": [],
+    "derived": [],
+    "resolvedTo": [
+     "com.acme.loan.Borrower.hasScoreAbove(int)"
+    ],
+    "target": "com.acme.loan.Borrower.hasScoreAbove(int)",
+    "total": 0
+   },
+   "com.acme.loan.Borrower.monthlyDebt": {
+    "affected": [
+     {
+      "artifact": {
+       "id": "dta-0001",
+       "name": "dti bands",
+       "package": "eligibility.scoring",
+       "path": "LoanRules/rules/eligibility/scoring/dti bands.dta",
+       "project": "LoanRules",
+       "type": "decisionTable"
+      },
+      "reason": "column C0 (condition) uses \"debt ratio of 'the borrower'\"; com.acme.loan.Borrower.debtRatio is computed from com.acme.loan.Borrower.monthlyDebt (B2X)",
+      "resolved": true
+     }
+    ],
+    "derived": [
+     "com.acme.loan.Borrower.debtRatio is computed from com.acme.loan.Borrower.monthlyDebt (B2X)"
+    ],
+    "resolvedTo": [
+     "com.acme.loan.Borrower.monthlyDebt"
+    ],
+    "target": "com.acme.loan.Borrower.monthlyDebt",
+    "total": 1
+   },
+   "com.acme.loan.Borrower.yearlyIncome": {
+    "affected": [
+     {
+      "artifact": {
+       "id": "brl-0004",
+       "name": "vérification héritée",
+       "package": "legacy",
+       "path": "LoanRules/rules/legacy/vérification héritée.brl",
+       "project": "LoanRules",
+       "type": "actionRule"
+      },
+      "reason": "conditions uses \"yearly income of 'the borrower'\"",
+      "resolved": true
+     },
+     {
+      "artifact": {
+       "id": "dta-0001",
+       "name": "dti bands",
+       "package": "eligibility.scoring",
+       "path": "LoanRules/rules/eligibility/scoring/dti bands.dta",
+       "project": "LoanRules",
+       "type": "decisionTable"
+      },
+      "reason": "column C0 (condition) uses \"debt ratio of 'the borrower'\"; com.acme.loan.Borrower.debtRatio is computed from com.acme.loan.Borrower.yearlyIncome (B2X)",
+      "resolved": true
+     }
+    ],
+    "derived": [
+     "com.acme.loan.Borrower.debtRatio is computed from com.acme.loan.Borrower.yearlyIncome (B2X)"
+    ],
+    "resolvedTo": [
+     "com.acme.loan.Borrower.yearlyIncome"
+    ],
+    "target": "com.acme.loan.Borrower.yearlyIncome",
+    "total": 2
+   },
+   "com.acme.loan.Grade.A": {
+    "affected": [],
+    "derived": [],
+    "resolvedTo": [
+     "com.acme.loan.Grade.A"
+    ],
+    "target": "com.acme.loan.Grade.A",
+    "total": 0
+   },
+   "com.acme.loan.Grade.B": {
+    "affected": [],
+    "derived": [],
+    "resolvedTo": [
+     "com.acme.loan.Grade.B"
+    ],
+    "target": "com.acme.loan.Grade.B",
+    "total": 0
+   },
+   "com.acme.loan.Grade.C": {
+    "affected": [
+     {
+      "artifact": {
+       "id": "brl-0002",
+       "name": "grade check",
+       "package": "eligibility",
+       "path": "LoanRules/rules/eligibility/grade check.brl",
+       "project": "LoanRules",
+       "type": "actionRule"
+      },
+      "reason": "conditions uses \"C\"",
+      "resolved": true
+     }
+    ],
+    "derived": [],
+    "resolvedTo": [
+     "com.acme.loan.Grade.C"
+    ],
+    "target": "com.acme.loan.Grade.C",
+    "total": 1
+   },
+   "com.acme.loan.Loan.addToMessages(string)": {
+    "affected": [
+     {
+      "artifact": {
+       "id": "brl-0003",
+       "name": "minimum score",
+       "package": "eligibility.scoring",
+       "path": "LoanRules/rules/eligibility/scoring/minimum score.brl",
+       "project": "LoanRules",
+       "type": "actionRule"
+      },
+      "reason": "actions uses \"add \"Credit score below 600\" to the messages of 'the loan'\"",
+      "resolved": true
+     },
+     {
+      "artifact": {
+       "id": "brl-0001",
+       "name": "check amount",
+       "package": "validation",
+       "path": "LoanRules/rules/validation/check amount.brl",
+       "project": "LoanRules",
+       "type": "actionRule"
+      },
+      "reason": "actions uses \"add \"Amount too large\" to the messages of 'the loan'\"",
+      "resolved": true
+     }
+    ],
+    "derived": [],
+    "resolvedTo": [
+     "com.acme.loan.Loan.addToMessages(string)"
+    ],
+    "target": "com.acme.loan.Loan.addToMessages(string)",
+    "total": 2
+   },
+   "com.acme.loan.Loan.amount": {
+    "affected": [
+     {
+      "artifact": {
+       "id": "brl-0001",
+       "name": "check amount",
+       "package": "validation",
+       "path": "LoanRules/rules/validation/check amount.brl",
+       "project": "LoanRules",
+       "type": "actionRule"
+      },
+      "reason": "conditions uses \"amount of 'the loan'\"",
+      "resolved": true
+     }
+    ],
+    "derived": [],
+    "resolvedTo": [
+     "com.acme.loan.Loan.amount"
+    ],
+    "target": "com.acme.loan.Loan.amount",
+    "total": 1
+   },
+   "com.acme.loan.Loan.approved": {
+    "affected": [
+     {
+      "artifact": {
+       "id": "rfl-0001",
+       "name": "main",
+       "package": "",
+       "path": "LoanDS/rules/main.rfl",
+       "project": "LoanDS",
+       "type": "ruleflow"
+      },
+      "reason": "transition t1 condition uses \"'the loan' is approved\"",
+      "resolved": true
+     }
+    ],
+    "derived": [],
+    "resolvedTo": [
+     "com.acme.loan.Loan.approved"
+    ],
+    "target": "com.acme.loan.Loan.approved",
+    "total": 1
+   },
+   "com.acme.loan.Loan.borrower": {
+    "affected": [
+     {
+      "artifact": {
+       "id": "brl-0003",
+       "name": "minimum score",
+       "package": "eligibility.scoring",
+       "path": "LoanRules/rules/eligibility/scoring/minimum score.brl",
+       "project": "LoanRules",
+       "type": "actionRule"
+      },
+      "reason": "definitions uses \"borrower of 'the loan'\"",
+      "resolved": true
+     }
+    ],
+    "derived": [],
+    "resolvedTo": [
+     "com.acme.loan.Loan.borrower"
+    ],
+    "target": "com.acme.loan.Loan.borrower",
+    "total": 1
+   },
+   "com.acme.loan.Loan.messages": {
+    "affected": [],
+    "derived": [],
+    "resolvedTo": [
+     "com.acme.loan.Loan.messages"
+    ],
+    "target": "com.acme.loan.Loan.messages",
+    "total": 0
+   },
+   "com.acme.loan.Loan.reject()": {
+    "affected": [
+     {
+      "artifact": {
+       "id": "brl-0002",
+       "name": "grade check",
+       "package": "eligibility",
+       "path": "LoanRules/rules/eligibility/grade check.brl",
+       "project": "LoanRules",
+       "type": "actionRule"
+      },
+      "reason": "actions uses \"reject 'the loan'\"",
+      "resolved": true
+     },
+     {
+      "artifact": {
+       "id": "brl-0003",
+       "name": "minimum score",
+       "package": "eligibility.scoring",
+       "path": "LoanRules/rules/eligibility/scoring/minimum score.brl",
+       "project": "LoanRules",
+       "type": "actionRule"
+      },
+      "reason": "actions uses \"reject 'the loan'\"",
+      "resolved": true
+     },
+     {
+      "artifact": {
+       "id": "brl-0004",
+       "name": "vérification héritée",
+       "package": "legacy",
+       "path": "LoanRules/rules/legacy/vérification héritée.brl",
+       "project": "LoanRules",
+       "type": "actionRule"
+      },
+      "reason": "actions uses \"reject 'the loan'\"",
+      "resolved": true
+     },
+     {
+      "artifact": {
+       "id": "brl-0001",
+       "name": "check amount",
+       "package": "validation",
+       "path": "LoanRules/rules/validation/check amount.brl",
+       "project": "LoanRules",
+       "type": "actionRule"
+      },
+      "reason": "actions uses \"reject 'the loan'\"",
+      "resolved": true
+     }
+    ],
+    "derived": [],
+    "resolvedTo": [
+     "com.acme.loan.Loan.reject()"
+    ],
+    "target": "com.acme.loan.Loan.reject()",
+    "total": 4
+   },
+   "com.acme.loan.Loan.scoreBand": {
+    "affected": [
+     {
+      "artifact": {
+       "id": "dta-0001",
+       "name": "dti bands",
+       "package": "eligibility.scoring",
+       "path": "LoanRules/rules/eligibility/scoring/dti bands.dta",
+       "project": "LoanRules",
+       "type": "decisionTable"
+      },
+      "reason": "column A0 (action) sets \"set the score band of 'the loan' to <a string>\"",
+      "resolved": true
+     },
+     {
+      "artifact": {
+       "id": "brl-0003",
+       "name": "minimum score",
+       "package": "eligibility.scoring",
+       "path": "LoanRules/rules/eligibility/scoring/minimum score.brl",
+       "project": "LoanRules",
+       "type": "actionRule"
+      },
+      "reason": "else sets \"set the score band of 'the loan' to \"standard\"\"",
+      "resolved": true
+     }
+    ],
+    "derived": [],
+    "resolvedTo": [
+     "com.acme.loan.Loan.scoreBand"
+    ],
+    "target": "com.acme.loan.Loan.scoreBand",
+    "total": 2
+   },
+   "com.acme.loan.Party.name": {
+    "affected": [
+     {
+      "artifact": {
+       "id": "brl-0003",
+       "name": "minimum score",
+       "package": "eligibility.scoring",
+       "path": "LoanRules/rules/eligibility/scoring/minimum score.brl",
+       "project": "LoanRules",
+       "type": "actionRule"
+      },
+      "reason": "conditions uses \"name of 'the applicant'\"",
+      "resolved": true
+     }
+    ],
+    "derived": [],
+    "resolvedTo": [
+     "com.acme.loan.Party.name"
+    ],
+    "target": "com.acme.loan.Party.name",
+    "total": 1
+   },
+   "com.acme.loan.Scored.creditScore": {
+    "affected": [],
+    "derived": [
+     "com.acme.loan.Borrower.hasScoreAbove(int) is computed from com.acme.loan.Scored.creditScore (B2X)"
+    ],
+    "resolvedTo": [
+     "com.acme.loan.Scored.creditScore"
+    ],
+    "target": "com.acme.loan.Scored.creditScore",
+    "total": 0
+   },
+   "com.acme.risk.RiskProfile.riskLevel": {
+    "affected": [],
+    "derived": [],
+    "resolvedTo": [
+     "com.acme.risk.RiskProfile.riskLevel"
+    ],
+    "target": "com.acme.risk.RiskProfile.riskLevel",
+    "total": 0
+   }
+  },
+  "operations": {
+   "op-0001": {
+    "operations": [
+     {
+      "id": "op-0001",
+      "name": "Loan Operation",
+      "package": "",
+      "path": "LoanDS/deployment/Loan Operation.dop",
+      "project": "LoanDS",
+      "ruleflow": "main",
+      "ruleset": "LoanRuleset",
+      "signature": [
+       {
+        "direction": "IN",
+        "name": "borrower",
+        "type": "com.acme.loan.Borrower",
+        "verbalization": "the borrower"
+       },
+       {
+        "direction": "IN_OUT",
+        "name": "loan",
+        "type": "com.acme.loan.Loan",
+        "verbalization": "the loan"
+       }
+      ],
+      "type": "decisionOperation"
+     }
+    ]
+   }
+  },
+  "ruleflowPaths": {
+   "rfl-0001": {
+    "legend": "order: steps from the start (tasks with the same order can run on different branches). reachedWhen: the conditions on every path from the start; 'otherwise' is the transition taken when none of its siblings' conditions hold.",
+    "ruleflows": [
+     {
+      "id": "rfl-0001",
+      "name": "main",
+      "package": "",
+      "path": "LoanDS/rules/main.rfl",
+      "project": "LoanDS",
+      "runBy": [
+       "operation 'Loan Operation'"
+      ],
+      "start": [
+       "start"
+      ],
+      "tasks": [
+       {
+        "after": [
+         "validate",
+         "score",
+         "end"
+        ],
+        "before": [],
+        "kind": "start",
+        "next": [
+         "validate"
+        ],
+        "order": 0,
+        "reachedWhen": "always",
+        "task": "start"
+       },
+       {
+        "after": [
+         "score",
+         "end"
+        ],
+        "algorithm": "Fastpath",
+        "before": [
+         "start"
+        ],
+        "kind": "rule",
+        "next": [
+         "score",
+         "end"
+        ],
+        "notes": [
+         "Fastpath: rules are matched once against the data; changes made by actions do not re-trigger rules in this task."
+        ],
+        "order": 1,
+        "reachedWhen": "always",
+        "ruleNames": [
+         "check amount"
+        ],
+        "rules": 1,
+        "selectsPackages": [
+         "validation"
+        ],
+        "task": "validate"
+       },
+       {
+        "after": [
+         "end"
+        ],
+        "algorithm": "RetePlus",
+        "before": [
+         "start",
+         "validate"
+        ],
+        "kind": "rule",
+        "next": [
+         "end"
+        ],
+        "notes": [
+         "RetePlus: inference. An action that changes data can make other rules in this task eligible again; rule priority decides the order."
+        ],
+        "order": 2,
+        "paths": [
+         [
+          "'the loan' is approved"
+         ]
+        ],
+        "reachedWhen": "'the loan' is approved",
+        "ruleNames": [
+         "dti bands",
+         "minimum score",
+         "score floor",
+         "grade check"
+        ],
+        "rules": 4,
+        "selectsPackages": [
+         "eligibility.scoring"
+        ],
+        "selectsRules": [
+         "eligibility.grade check"
+        ],
+        "task": "score"
+       },
+       {
+        "after": [],
+        "before": [
+         "start",
+         "validate",
+         "score"
+        ],
+        "kind": "stop",
+        "next": [],
+        "order": 3,
+        "reachedWhen": "always",
+        "task": "end"
+       }
+      ],
+      "type": "ruleflow"
+     }
+    ]
+   }
+  },
+  "runs": {
+   "brl-0001": {
+    "description": {
+     "lines": [
+      "ruleflow 'main' task 'validate'"
+     ],
+     "runs": true
+    },
+    "path": {
+     "operations": [
+      "op-0001"
+     ],
+     "selectedBy": [
+      {
+       "flow": "rfl-0001",
+       "reason": "ruleflow 'main' task 'validate'",
+       "task": "validate"
+      }
+     ]
+    }
+   },
+   "brl-0002": {
+    "description": {
+     "lines": [
+      "ruleflow 'main' task 'score'; reached when: 'the loan' is approved"
+     ],
+     "runs": true
+    },
+    "path": {
+     "operations": [
+      "op-0001"
+     ],
+     "selectedBy": [
+      {
+       "flow": "rfl-0001",
+       "reason": "ruleflow 'main' task 'score'; reached when: 'the loan' is approved",
+       "task": "score"
+      }
+     ]
+    }
+   },
+   "brl-0003": {
+    "description": {
+     "lines": [
+      "ruleflow 'main' task 'score'; reached when: 'the loan' is approved"
+     ],
+     "runs": true
+    },
+    "path": {
+     "operations": [
+      "op-0001"
+     ],
+     "selectedBy": [
+      {
+       "flow": "rfl-0001",
+       "reason": "ruleflow 'main' task 'score'; reached when: 'the loan' is approved",
+       "task": "score"
+      }
+     ]
+    }
+   },
+   "brl-0004": {
+    "description": {
+     "lines": [
+      "not selected by any ruleflow task, and no operation runs all rules: this rule does not run"
+     ],
+     "runs": false
+    },
+    "path": {
+     "operations": [],
+     "selectedBy": []
+    }
+   },
+   "dta-0001": {
+    "description": {
+     "lines": [
+      "ruleflow 'main' task 'score'; reached when: 'the loan' is approved"
+     ],
+     "runs": true
+    },
+    "path": {
+     "operations": [
+      "op-0001"
+     ],
+     "selectedBy": [
+      {
+       "flow": "rfl-0001",
+       "reason": "ruleflow 'main' task 'score'; reached when: 'the loan' is approved",
+       "task": "score"
+      }
+     ]
+    }
+   },
+   "trl-0001": {
+    "description": {
+     "lines": [
+      "ruleflow 'main' task 'score'; reached when: 'the loan' is approved"
+     ],
+     "runs": true
+    },
+    "path": {
+     "operations": [
+      "op-0001"
+     ],
+     "selectedBy": [
+      {
+       "flow": "rfl-0001",
+       "reason": "ruleflow 'main' task 'score'; reached when: 'the loan' is approved",
+       "task": "score"
+      }
+     ]
+    }
+   }
+  },
+  "warnings": [
+   {
+    "message": "rule project 'OldDS' is not referenced by 'LoanDS' and is not indexed",
+    "path": "OldDS/.ruleproject",
+    "severity": "info"
+   },
+   {
+    "message": "source folder declared in .ruleproject does not exist",
+    "path": "LoanBOM/rules",
+    "severity": "info"
+   },
+   {
+    "message": "vocabulary has locales en_US, fr_FR; using en_US, the locale most rules use",
+    "path": "rulebase.yaml",
+    "severity": "info"
+   }
+  ]
+ },
+ "model": {
+  "artifacts": [
+   {
+    "actions": "add \"Amount too large\" to the messages of 'the loan' ;\n    reject 'the loan' ;",
+    "bal": "if\n    the amount of 'the loan' is more than 1000000\nthen\n    add \"Amount too large\" to the messages of 'the loan' ;\n    reject 'the loan' ;",
+    "conditions": "the amount of 'the loan' is more than 1000000",
+    "id": "brl-0001",
+    "locale": "en_US",
+    "name": "check amount",
+    "package": "validation",
+    "provenance": {
+     "path": "LoanRules/rules/validation/check amount.brl",
+     "project": "LoanRules",
+     "uuid": "brl-0001"
+    },
+    "type": "actionRule"
+   },
+   {
+    "actions": "reject 'the loan' ;",
+    "bal": "if\n    the grade of 'the borrower' is C\nthen\n    reject 'the loan' ;",
+    "conditions": "the grade of 'the borrower' is C",
+    "id": "brl-0002",
+    "locale": "en_US",
+    "name": "grade check",
+    "package": "eligibility",
+    "properties": {
+     "effectiveDate": "2026-01-01"
+    },
+    "provenance": {
+     "path": "LoanRules/rules/eligibility/grade check.brl",
+     "project": "LoanRules",
+     "uuid": "brl-0002"
+    },
+    "status": "new",
+    "type": "actionRule"
+   },
+   {
+    "actions": "add \"Credit score below 600\" to the messages of 'the loan' ;\n    reject 'the loan' ;",
+    "bal": "definitions\n    set 'the applicant' to the borrower of 'the loan' ;\nif\n    the credit score of 'the applicant' is less than 600\n    and the name of 'the applicant' is not null\nthen\n    add \"Credit score below 600\" to the messages of 'the loan' ;\n    reject 'the loan' ;\nelse\n    set the score band of 'the loan' to \"standard\" ;",
+    "conditions": "the credit score of 'the applicant' is less than 600\n    and the name of 'the applicant' is not null",
+    "definitions": "set 'the applicant' to the borrower of 'the loan' ;",
+    "elseActions": "set the score band of 'the loan' to \"standard\" ;",
+    "id": "brl-0003",
+    "locale": "en_US",
+    "name": "minimum score",
+    "package": "eligibility.scoring",
+    "provenance": {
+     "path": "LoanRules/rules/eligibility/scoring/minimum score.brl",
+     "project": "LoanRules",
+     "uuid": "brl-0003"
+    },
+    "type": "actionRule"
+   },
+   {
+    "actions": "reject 'the loan' ;",
+    "bal": "if\n    the yearly income of 'the borrower' is less than 1000\nthen\n    reject 'the loan' ;",
+    "conditions": "the yearly income of 'the borrower' is less than 1000",
+    "id": "brl-0004",
+    "locale": "en_US",
+    "name": "vérification héritée",
+    "package": "legacy",
+    "provenance": {
+     "path": "LoanRules/rules/legacy/vérification héritée.brl",
+     "project": "LoanRules",
+     "uuid": "brl-0004"
+    },
+    "type": "actionRule"
+   },
+   {
+    "columns": [
+     {
+      "id": "C0",
+      "kind": "condition",
+      "template": "the debt ratio of 'the borrower' is at least <min> and less than <max>"
+     },
+     {
+      "id": "A0",
+      "kind": "action",
+      "template": "set the score band of 'the loan' to <a string>"
+     }
+    ],
+    "id": "dta-0001",
+    "locale": "en_US",
+    "name": "dti bands",
+    "package": "eligibility.scoring",
+    "provenance": {
+     "path": "LoanRules/rules/eligibility/scoring/dti bands.dta",
+     "project": "LoanRules",
+     "uuid": "dta-0001"
+    },
+    "rows": [
+     {
+      "actions": [
+       {
+        "columnId": "A0",
+        "enabled": true,
+        "params": [
+         "\"low\""
+        ]
+       }
+      ],
+      "conditions": [
+       {
+        "columnId": "C0",
+        "enabled": true,
+        "params": [
+         "0",
+         "0.3"
+        ]
+       }
+      ],
+      "index": 1
+     },
+     {
+      "actions": [
+       {
+        "columnId": "A0",
+        "enabled": true,
+        "params": [
+         "\"medium\""
+        ]
+       }
+      ],
+      "conditions": [
+       {
+        "columnId": "C0",
+        "enabled": true,
+        "params": [
+         "0.3",
+         "0.4"
+        ]
+       }
+      ],
+      "index": 2
+     },
+     {
+      "actions": [
+       {
+        "columnId": "A0",
+        "enabled": true,
+        "params": [
+         "\"high\""
+        ]
+       }
+      ],
+      "conditions": [
+       {
+        "columnId": "C0",
+        "enabled": true,
+        "params": [
+         "0.4",
+         "10"
+        ]
+       }
+      ],
+      "index": 3
+     }
+    ],
+    "type": "decisionTable"
+   },
+   {
+    "id": "op-0001",
+    "name": "Loan Operation",
+    "operation": {
+     "ruleflowName": "main",
+     "ruleflowUuid": "rfl-0001",
+     "rulesetName": "LoanRuleset",
+     "signature": [
+      {
+       "direction": "IN",
+       "name": "borrower",
+       "variableSet": "parameters.var"
+      },
+      {
+       "direction": "IN_OUT",
+       "name": "loan",
+       "variableSet": "parameters.var"
+      }
+     ],
+     "targetProject": "LoanDS"
+    },
+    "package": "",
+    "provenance": {
+     "path": "LoanDS/deployment/Loan Operation.dop",
+     "project": "LoanDS",
+     "uuid": "op-0001"
+    },
+    "type": "decisionOperation"
+   },
+   {
+    "id": "pkg:eligibility",
+    "name": "eligibility",
+    "package": "eligibility",
+    "provenance": {
+     "path": "LoanRules/rules/eligibility/.rulepackage",
+     "project": "LoanRules",
+     "uuid": "pkg-elig"
+    },
+    "type": "package"
+   },
+   {
+    "id": "pkg:eligibility.scoring",
+    "name": "eligibility.scoring",
+    "package": "eligibility.scoring",
+    "provenance": {
+     "path": "LoanRules/rules/eligibility/scoring/.rulepackage",
+     "project": "LoanRules",
+     "uuid": "pkg-score"
+    },
+    "type": "package"
+   },
+   {
+    "id": "pkg:legacy",
+    "name": "legacy",
+    "package": "legacy",
+    "provenance": {
+     "path": "LoanRules/rules/legacy/.rulepackage",
+     "project": "LoanRules",
+     "uuid": "pkg-legacy"
+    },
+    "type": "package"
+   },
+   {
+    "id": "pkg:validation",
+    "name": "validation",
+    "package": "validation",
+    "provenance": {
+     "path": "LoanRules/rules/validation/.rulepackage",
+     "project": "LoanRules",
+     "uuid": "pkg-val"
+    },
+    "type": "package"
+   },
+   {
+    "id": "rfl-0001",
+    "locale": "en_US",
+    "name": "main",
+    "package": "",
+    "provenance": {
+     "path": "LoanDS/rules/main.rfl",
+     "project": "LoanDS",
+     "uuid": "rfl-0001"
+    },
+    "tasks": [
+     {
+      "id": "start",
+      "kind": "start",
+      "packages": [],
+      "rules": []
+     },
+     {
+      "algorithm": "Fastpath",
+      "exitCriteria": "None",
+      "id": "validate",
+      "kind": "rule",
+      "ordering": "Default",
+      "packages": [
+       "validation"
+      ],
+      "rules": []
+     },
+     {
+      "algorithm": "RetePlus",
+      "exitCriteria": "None",
+      "id": "score",
+      "kind": "rule",
+      "ordering": "Default",
+      "packages": [
+       "eligibility.scoring"
+      ],
+      "rules": [
+       "eligibility.grade check"
+      ]
+     },
+     {
+      "id": "end",
+      "kind": "stop",
+      "packages": [],
+      "rules": []
+     }
+    ],
+    "transitions": [
+     {
+      "id": "t0",
+      "source": "start",
+      "target": "validate"
+     },
+     {
+      "condition": "'the loan' is approved",
+      "id": "t1",
+      "source": "validate",
+      "target": "score"
+     },
+     {
+      "id": "t2",
+      "source": "score",
+      "target": "end"
+     },
+     {
+      "id": "t3",
+      "source": "validate",
+      "target": "end"
+     }
+    ],
+    "type": "ruleflow"
+   },
+   {
+    "id": "trl-0001",
+    "irl": "when {\n  ?b: com.acme.loan.Borrower(creditScore < 300);\n} then {\n  ?b.setFrozen(true);\n}",
+    "name": "score floor",
+    "package": "eligibility.scoring",
+    "provenance": {
+     "path": "LoanRules/rules/eligibility/scoring/score floor.trl",
+     "project": "LoanRules",
+     "uuid": "trl-0001"
+    },
+    "type": "technicalRule"
+   },
+   {
+    "id": "var-0001",
+    "name": "parameters",
+    "package": "",
+    "provenance": {
+     "path": "LoanDS/rules/parameters.var",
+     "project": "LoanDS",
+     "uuid": "var-0001"
+    },
+    "type": "variableSet",
+    "variables": [
+     {
+      "name": "borrower",
+      "provenance": {
+       "path": "LoanDS/rules/parameters.var",
+       "project": "LoanDS",
+       "uuid": "var-0001"
+      },
+      "type": "com.acme.loan.Borrower",
+      "verbalization": "the borrower"
+     },
+     {
+      "name": "loan",
+      "provenance": {
+       "path": "LoanDS/rules/parameters.var",
+       "project": "LoanDS",
+       "uuid": "var-0001"
+      },
+      "type": "com.acme.loan.Loan",
+      "verbalization": "the loan"
+     }
+    ]
+   }
+  ],
+  "classes": [
+   {
+    "bomEntry": "model",
+    "documentation": "A person applying for a loan",
+    "fqn": "com.acme.loan.Borrower",
+    "kind": "class",
+    "label": "borrower",
+    "modifiers": [
+     "public"
+    ],
+    "name": "Borrower",
+    "packageName": "com.acme.loan",
+    "properties": {
+     "ilog.rules.business_documentation": "A person applying for a loan"
+    },
+    "provenance": {
+     "path": "LoanBOM/bom/model.bom",
+     "project": "LoanBOM"
+    },
+    "superTypes": [
+     "com.acme.loan.Party",
+     "com.acme.loan.Scored"
+    ],
+    "virtual": false
+   },
+   {
+    "bomEntry": "model",
+    "domain": [
+     "A",
+     "B",
+     "C"
+    ],
+    "fqn": "com.acme.loan.Grade",
+    "kind": "class",
+    "label": "grade",
+    "modifiers": [
+     "public",
+     "final"
+    ],
+    "name": "Grade",
+    "packageName": "com.acme.loan",
+    "properties": {},
+    "provenance": {
+     "path": "LoanBOM/bom/model.bom",
+     "project": "LoanBOM"
+    },
+    "superTypes": [],
+    "virtual": false
+   },
+   {
+    "bomEntry": "model",
+    "fqn": "com.acme.loan.Loan",
+    "kind": "class",
+    "label": "loan",
+    "modifiers": [
+     "public"
+    ],
+    "name": "Loan",
+    "packageName": "com.acme.loan",
+    "properties": {},
+    "provenance": {
+     "path": "LoanBOM/bom/model.bom",
+     "project": "LoanBOM"
+    },
+    "superTypes": [],
+    "virtual": false
+   },
+   {
+    "bomEntry": "model",
+    "fqn": "com.acme.loan.Party",
+    "kind": "class",
+    "label": "party",
+    "modifiers": [
+     "public",
+     "abstract"
+    ],
+    "name": "Party",
+    "packageName": "com.acme.loan",
+    "properties": {},
+    "provenance": {
+     "path": "LoanBOM/bom/model.bom",
+     "project": "LoanBOM"
+    },
+    "superTypes": [],
+    "virtual": false
+   },
+   {
+    "bomEntry": "model",
+    "fqn": "com.acme.loan.Scored",
+    "kind": "interface",
+    "modifiers": [
+     "public"
+    ],
+    "name": "Scored",
+    "packageName": "com.acme.loan",
+    "properties": {},
+    "provenance": {
+     "path": "LoanBOM/bom/model.bom",
+     "project": "LoanBOM"
+    },
+    "superTypes": [],
+    "virtual": false
+   },
+   {
+    "bomEntry": "risk",
+    "executionName": "java.lang.Object",
+    "fqn": "com.acme.risk.RiskProfile",
+    "kind": "class",
+    "label": "risk profile",
+    "modifiers": [
+     "public"
+    ],
+    "name": "RiskProfile",
+    "packageName": "com.acme.risk",
+    "properties": {},
+    "provenance": {
+     "path": "LoanBOM/bom/risk.bom",
+     "project": "LoanBOM"
+    },
+    "superTypes": [],
+    "virtual": true
+   }
+  ],
+  "edges": [
+   {
+    "detail": "IN",
+    "from": "op-0001",
+    "to": "var:borrower",
+    "type": "BINDS"
+   },
+   {
+    "detail": "IN_OUT",
+    "from": "op-0001",
+    "to": "var:loan",
+    "type": "BINDS"
+   },
+   {
+    "from": "pkg:eligibility",
+    "to": "brl-0002",
+    "type": "CONTAINS"
+   },
+   {
+    "from": "pkg:eligibility",
+    "to": "pkg:eligibility.scoring",
+    "type": "CONTAINS"
+   },
+   {
+    "from": "pkg:eligibility.scoring",
+    "to": "brl-0003",
+    "type": "CONTAINS"
+   },
+   {
+    "from": "pkg:eligibility.scoring",
+    "to": "dta-0001",
+    "type": "CONTAINS"
+   },
+   {
+    "from": "pkg:eligibility.scoring",
+    "to": "trl-0001",
+    "type": "CONTAINS"
+   },
+   {
+    "from": "pkg:legacy",
+    "to": "brl-0004",
+    "type": "CONTAINS"
+   },
+   {
+    "from": "pkg:validation",
+    "to": "brl-0001",
+    "type": "CONTAINS"
+   },
+   {
+    "detail": "B2X",
+    "from": "com.acme.loan.Borrower.debtRatio",
+    "to": "com.acme.loan.Borrower.monthlyDebt",
+    "type": "DERIVES_FROM"
+   },
+   {
+    "detail": "B2X",
+    "from": "com.acme.loan.Borrower.debtRatio",
+    "to": "com.acme.loan.Borrower.yearlyIncome",
+    "type": "DERIVES_FROM"
+   },
+   {
+    "detail": "B2X",
+    "from": "com.acme.loan.Borrower.hasScoreAbove(int)",
+    "to": "com.acme.loan.Borrower.creditScore",
+    "type": "DERIVES_FROM"
+   },
+   {
+    "detail": "B2X",
+    "from": "com.acme.loan.Borrower.hasScoreAbove(int)",
+    "to": "com.acme.loan.Scored.creditScore",
+    "type": "DERIVES_FROM"
+   },
+   {
+    "from": "com.acme.loan.Borrower",
+    "to": "com.acme.loan.Party",
+    "type": "EXTENDS"
+   },
+   {
+    "from": "com.acme.loan.Borrower",
+    "to": "com.acme.loan.Scored",
+    "type": "EXTENDS"
+   },
+   {
+    "detail": "LoanRuleset",
+    "from": "op-0001",
+    "resolved": true,
+    "to": "rfl-0001",
+    "type": "RUNS"
+   },
+   {
+    "detail": "ruleflow 'main' task 'score'; reached when: 'the loan' is approved",
+    "from": "rfl-0001#score",
+    "resolved": true,
+    "to": "brl-0002",
+    "type": "SELECTS"
+   },
+   {
+    "detail": "ruleflow 'main' task 'score'; reached when: 'the loan' is approved",
+    "from": "rfl-0001#score",
+    "to": "pkg:eligibility.scoring",
+    "type": "SELECTS"
+   },
+   {
+    "detail": "ruleflow 'main' task 'validate'",
+    "from": "rfl-0001#validate",
+    "to": "pkg:validation",
+    "type": "SELECTS"
+   }
+  ],
+  "glossary": [
+   {
+    "means": [
+     "the debt ratio of the borrower"
+    ],
+    "note": "DTI is computed in the BOM (B2X) from monthly debt and yearly income",
+    "phrase": "debt-to-income"
+   },
+   {
+    "means": [
+     "com.acme.loan.Borrower.yearlyIncome"
+    ],
+    "phrase": "salary"
+   }
+  ],
+  "locale": "en_US",
+  "members": [
+   {
+    "derivedFrom": [],
+    "final": false,
+    "id": "com.acme.loan.Borrower.Borrower(string,int)",
+    "kind": "constructor",
+    "name": "Borrower",
+    "owner": "com.acme.loan.Borrower",
+    "params": [
+     {
+      "name": "name",
+      "type": "string"
+     },
+     {
+      "name": "creditScore",
+      "type": "int"
+     }
+    ],
+    "properties": {},
+    "provenance": {
+     "path": "LoanBOM/bom/model.bom",
+     "project": "LoanBOM"
+    },
+    "readonly": false,
+    "static": false,
+    "type": "com.acme.loan.Borrower",
+    "virtual": false
+   },
+   {
+    "derivedFrom": [],
+    "final": false,
+    "id": "com.acme.loan.Borrower.MAX_SCORE",
+    "kind": "attribute",
+    "name": "MAX_SCORE",
+    "owner": "com.acme.loan.Borrower",
+    "params": [],
+    "properties": {},
+    "provenance": {
+     "path": "LoanBOM/bom/model.bom",
+     "project": "LoanBOM"
+    },
+    "readonly": false,
+    "static": true,
+    "type": "int",
+    "virtual": false
+   },
+   {
+    "derivedFrom": [],
+    "final": false,
+    "id": "com.acme.loan.Borrower.creditScore",
+    "kind": "attribute",
+    "name": "creditScore",
+    "owner": "com.acme.loan.Borrower",
+    "params": [],
+    "properties": {},
+    "provenance": {
+     "path": "LoanBOM/bom/model.bom",
+     "project": "LoanBOM"
+    },
+    "readonly": false,
+    "static": false,
+    "type": "int",
+    "virtual": false
+   },
+   {
+    "b2x": "getter: return (this.monthlyDebt * 12) / this.getYearlyIncome();",
+    "derivedFrom": [
+     "com.acme.loan.Borrower.monthlyDebt",
+     "com.acme.loan.Borrower.yearlyIncome"
+    ],
+    "final": false,
+    "id": "com.acme.loan.Borrower.debtRatio",
+    "kind": "attribute",
+    "name": "debtRatio",
+    "owner": "com.acme.loan.Borrower",
+    "params": [],
+    "properties": {},
+    "provenance": {
+     "path": "LoanBOM/bom/model.bom",
+     "project": "LoanBOM"
+    },
+    "readonly": true,
+    "static": false,
+    "type": "double",
+    "virtual": true
+   },
+   {
+    "derivedFrom": [],
+    "final": false,
+    "id": "com.acme.loan.Borrower.frozen",
+    "kind": "attribute",
+    "name": "frozen",
+    "owner": "com.acme.loan.Borrower",
+    "params": [],
+    "properties": {},
+    "provenance": {
+     "path": "LoanBOM/bom/model.bom",
+     "project": "LoanBOM"
+    },
+    "readonly": false,
+    "static": false,
+    "type": "boolean",
+    "virtual": false
+   },
+   {
+    "derivedFrom": [],
+    "final": false,
+    "id": "com.acme.loan.Borrower.grade",
+    "kind": "attribute",
+    "name": "grade",
+    "owner": "com.acme.loan.Borrower",
+    "params": [],
+    "properties": {},
+    "provenance": {
+     "path": "LoanBOM/bom/model.bom",
+     "project": "LoanBOM"
+    },
+    "readonly": false,
+    "static": false,
+    "type": "com.acme.loan.Grade",
+    "virtual": false
+   },
+   {
+    "b2x": "body: return creditScore > threshold;",
+    "derivedFrom": [
+     "com.acme.loan.Borrower.creditScore",
+     "com.acme.loan.Scored.creditScore"
+    ],
+    "final": false,
+    "id": "com.acme.loan.Borrower.hasScoreAbove(int)",
+    "kind": "method",
+    "name": "hasScoreAbove",
+    "owner": "com.acme.loan.Borrower",
+    "params": [
+     {
+      "name": "threshold",
+      "type": "int"
+     }
+    ],
+    "properties": {},
+    "provenance": {
+     "path": "LoanBOM/bom/model.bom",
+     "project": "LoanBOM"
+    },
+    "readonly": false,
+    "static": false,
+    "type": "boolean",
+    "virtual": true
+   },
+   {
+    "derivedFrom": [],
+    "final": false,
+    "id": "com.acme.loan.Borrower.monthlyDebt",
+    "kind": "attribute",
+    "name": "monthlyDebt",
+    "owner": "com.acme.loan.Borrower",
+    "params": [],
+    "properties": {},
+    "provenance": {
+     "path": "LoanBOM/bom/model.bom",
+     "project": "LoanBOM"
+    },
+    "readonly": false,
+    "static": false,
+    "type": "double",
+    "virtual": false
+   },
+   {
+    "derivedFrom": [],
+    "documentation": "Gross annual income before tax",
+    "final": false,
+    "id": "com.acme.loan.Borrower.yearlyIncome",
+    "kind": "attribute",
+    "name": "yearlyIncome",
+    "owner": "com.acme.loan.Borrower",
+    "params": [],
+    "properties": {
+     "ilog.rules.business_documentation": "Gross annual income before tax"
+    },
+    "provenance": {
+     "path": "LoanBOM/bom/model.bom",
+     "project": "LoanBOM"
+    },
+    "readonly": false,
+    "static": false,
+    "type": "int",
+    "virtual": false
+   },
+   {
+    "derivedFrom": [],
+    "final": true,
+    "id": "com.acme.loan.Grade.A",
+    "kind": "attribute",
+    "name": "A",
+    "owner": "com.acme.loan.Grade",
+    "params": [],
+    "properties": {},
+    "provenance": {
+     "path": "LoanBOM/bom/model.bom",
+     "project": "LoanBOM"
+    },
+    "readonly": true,
+    "static": true,
+    "type": "com.acme.loan.Grade",
+    "virtual": false
+   },
+   {
+    "derivedFrom": [],
+    "final": true,
+    "id": "com.acme.loan.Grade.B",
+    "kind": "attribute",
+    "name": "B",
+    "owner": "com.acme.loan.Grade",
+    "params": [],
+    "properties": {},
+    "provenance": {
+     "path": "LoanBOM/bom/model.bom",
+     "project": "LoanBOM"
+    },
+    "readonly": true,
+    "static": true,
+    "type": "com.acme.loan.Grade",
+    "virtual": false
+   },
+   {
+    "derivedFrom": [],
+    "final": true,
+    "id": "com.acme.loan.Grade.C",
+    "kind": "attribute",
+    "name": "C",
+    "owner": "com.acme.loan.Grade",
+    "params": [],
+    "properties": {},
+    "provenance": {
+     "path": "LoanBOM/bom/model.bom",
+     "project": "LoanBOM"
+    },
+    "readonly": true,
+    "static": true,
+    "type": "com.acme.loan.Grade",
+    "virtual": false
+   },
+   {
+    "derivedFrom": [],
+    "final": false,
+    "id": "com.acme.loan.Loan.addToMessages(string)",
+    "kind": "method",
+    "name": "addToMessages",
+    "owner": "com.acme.loan.Loan",
+    "params": [
+     {
+      "name": "arg",
+      "type": "string"
+     }
+    ],
+    "properties": {},
+    "provenance": {
+     "path": "LoanBOM/bom/model.bom",
+     "project": "LoanBOM"
+    },
+    "readonly": false,
+    "static": false,
+    "type": "void",
+    "virtual": false
+   },
+   {
+    "derivedFrom": [],
+    "final": false,
+    "id": "com.acme.loan.Loan.amount",
+    "kind": "attribute",
+    "name": "amount",
+    "owner": "com.acme.loan.Loan",
+    "params": [],
+    "properties": {},
+    "provenance": {
+     "path": "LoanBOM/bom/model.bom",
+     "project": "LoanBOM"
+    },
+    "readonly": true,
+    "static": false,
+    "type": "int",
+    "virtual": false
+   },
+   {
+    "derivedFrom": [],
+    "final": false,
+    "id": "com.acme.loan.Loan.approved",
+    "kind": "attribute",
+    "name": "approved",
+    "owner": "com.acme.loan.Loan",
+    "params": [],
+    "properties": {},
+    "provenance": {
+     "path": "LoanBOM/bom/model.bom",
+     "project": "LoanBOM"
+    },
+    "readonly": false,
+    "static": false,
+    "type": "boolean",
+    "virtual": false
+   },
+   {
+    "derivedFrom": [],
+    "final": false,
+    "id": "com.acme.loan.Loan.borrower",
+    "kind": "attribute",
+    "name": "borrower",
+    "owner": "com.acme.loan.Loan",
+    "params": [],
+    "properties": {},
+    "provenance": {
+     "path": "LoanBOM/bom/model.bom",
+     "project": "LoanBOM"
+    },
+    "readonly": false,
+    "static": false,
+    "type": "com.acme.loan.Borrower",
+    "virtual": false
+   },
+   {
+    "derivedFrom": [],
+    "domain": "0,* class string",
+    "final": false,
+    "id": "com.acme.loan.Loan.messages",
+    "kind": "attribute",
+    "name": "messages",
+    "owner": "com.acme.loan.Loan",
+    "params": [],
+    "properties": {},
+    "provenance": {
+     "path": "LoanBOM/bom/model.bom",
+     "project": "LoanBOM"
+    },
+    "readonly": true,
+    "static": false,
+    "type": "java.util.Collection",
+    "virtual": false
+   },
+   {
+    "derivedFrom": [],
+    "final": false,
+    "id": "com.acme.loan.Loan.reject()",
+    "kind": "method",
+    "name": "reject",
+    "owner": "com.acme.loan.Loan",
+    "params": [],
+    "properties": {},
+    "provenance": {
+     "path": "LoanBOM/bom/model.bom",
+     "project": "LoanBOM"
+    },
+    "readonly": false,
+    "static": false,
+    "type": "void",
+    "virtual": false
+   },
+   {
+    "derivedFrom": [],
+    "final": false,
+    "id": "com.acme.loan.Loan.scoreBand",
+    "kind": "attribute",
+    "name": "scoreBand",
+    "owner": "com.acme.loan.Loan",
+    "params": [],
+    "properties": {},
+    "provenance": {
+     "path": "LoanBOM/bom/model.bom",
+     "project": "LoanBOM"
+    },
+    "readonly": false,
+    "static": false,
+    "type": "string",
+    "virtual": false
+   },
+   {
+    "derivedFrom": [],
+    "final": false,
+    "id": "com.acme.loan.Party.name",
+    "kind": "attribute",
+    "name": "name",
+    "owner": "com.acme.loan.Party",
+    "params": [],
+    "properties": {},
+    "provenance": {
+     "path": "LoanBOM/bom/model.bom",
+     "project": "LoanBOM"
+    },
+    "readonly": true,
+    "static": false,
+    "type": "string",
+    "virtual": false
+   },
+   {
+    "derivedFrom": [],
+    "final": false,
+    "id": "com.acme.loan.Scored.creditScore",
+    "kind": "attribute",
+    "name": "creditScore",
+    "owner": "com.acme.loan.Scored",
+    "params": [],
+    "properties": {},
+    "provenance": {
+     "path": "LoanBOM/bom/model.bom",
+     "project": "LoanBOM"
+    },
+    "readonly": false,
+    "static": false,
+    "type": "int",
+    "virtual": false
+   },
+   {
+    "b2x": "getter: return 3;",
+    "derivedFrom": [],
+    "final": false,
+    "id": "com.acme.risk.RiskProfile.riskLevel",
+    "kind": "attribute",
+    "name": "riskLevel",
+    "owner": "com.acme.risk.RiskProfile",
+    "params": [],
+    "properties": {},
+    "provenance": {
+     "path": "LoanBOM/bom/risk.bom",
+     "project": "LoanBOM"
+    },
+    "readonly": true,
+    "static": false,
+    "type": "int",
+    "virtual": true
+   }
+  ],
+  "phrases": [
+   {
+    "id": "action:com.acme.loan.Borrower.creditScore",
+    "kind": "action",
+    "memberId": "com.acme.loan.Borrower.creditScore",
+    "owner": "com.acme.loan.Borrower",
+    "provenance": {
+     "path": "LoanBOM/bom/model_en_US.voc",
+     "project": "LoanBOM"
+    },
+    "slots": [
+     {
+      "name": "this",
+      "type": "com.acme.loan.Borrower"
+     },
+     {
+      "name": "credit score",
+      "type": "int"
+     }
+    ],
+    "template": "set the credit score of {this} to {credit score}",
+    "text": "set the credit score of <borrower> to <credit score>",
+    "virtual": false
+   },
+   {
+    "id": "action:com.acme.loan.Loan.addToMessages(string)",
+    "kind": "action",
+    "memberId": "com.acme.loan.Loan.addToMessages(string)",
+    "owner": "com.acme.loan.Loan",
+    "provenance": {
+     "path": "LoanBOM/bom/model_en_US.voc",
+     "project": "LoanBOM"
+    },
+    "slots": [
+     {
+      "name": "0",
+      "type": "string"
+     },
+     {
+      "name": "this",
+      "type": "com.acme.loan.Loan"
+     }
+    ],
+    "template": "add {0} to the messages of {this}",
+    "text": "add <string> to the messages of <loan>",
+    "virtual": false
+   },
+   {
+    "id": "action:com.acme.loan.Loan.reject()",
+    "kind": "action",
+    "memberId": "com.acme.loan.Loan.reject()",
+    "owner": "com.acme.loan.Loan",
+    "provenance": {
+     "path": "LoanBOM/bom/model_en_US.voc",
+     "project": "LoanBOM"
+    },
+    "slots": [
+     {
+      "name": "this",
+      "type": "com.acme.loan.Loan"
+     }
+    ],
+    "template": "reject {this}",
+    "text": "reject <loan>",
+    "virtual": false
+   },
+   {
+    "id": "action:com.acme.loan.Loan.scoreBand",
+    "kind": "action",
+    "memberId": "com.acme.loan.Loan.scoreBand",
+    "owner": "com.acme.loan.Loan",
+    "provenance": {
+     "path": "LoanBOM/bom/model_en_US.voc",
+     "project": "LoanBOM"
+    },
+    "slots": [
+     {
+      "name": "this",
+      "type": "com.acme.loan.Loan"
+     },
+     {
+      "name": "score band",
+      "type": "string"
+     }
+    ],
+    "template": "set the score band of {this} to {score band}",
+    "text": "set the score band of <loan> to <score band>",
+    "virtual": false
+   },
+   {
+    "id": "concept:com.acme.loan.Borrower",
+    "kind": "concept",
+    "owner": "com.acme.loan.Borrower",
+    "provenance": {
+     "path": "LoanBOM/bom/model.bom",
+     "project": "LoanBOM"
+    },
+    "slots": [],
+    "template": "borrower",
+    "text": "borrower",
+    "type": "com.acme.loan.Borrower",
+    "virtual": false
+   },
+   {
+    "id": "concept:com.acme.loan.Grade",
+    "kind": "concept",
+    "owner": "com.acme.loan.Grade",
+    "provenance": {
+     "path": "LoanBOM/bom/model.bom",
+     "project": "LoanBOM"
+    },
+    "slots": [],
+    "template": "grade",
+    "text": "grade",
+    "type": "com.acme.loan.Grade",
+    "virtual": false
+   },
+   {
+    "id": "concept:com.acme.loan.Loan",
+    "kind": "concept",
+    "owner": "com.acme.loan.Loan",
+    "provenance": {
+     "path": "LoanBOM/bom/model.bom",
+     "project": "LoanBOM"
+    },
+    "slots": [],
+    "template": "loan",
+    "text": "loan",
+    "type": "com.acme.loan.Loan",
+    "virtual": false
+   },
+   {
+    "id": "concept:com.acme.loan.Party",
+    "kind": "concept",
+    "owner": "com.acme.loan.Party",
+    "provenance": {
+     "path": "LoanBOM/bom/model.bom",
+     "project": "LoanBOM"
+    },
+    "slots": [],
+    "template": "party",
+    "text": "party",
+    "type": "com.acme.loan.Party",
+    "virtual": false
+   },
+   {
+    "id": "concept:com.acme.loan.Scored",
+    "kind": "concept",
+    "owner": "com.acme.loan.Scored",
+    "provenance": {
+     "path": "LoanBOM/bom/model.bom",
+     "project": "LoanBOM"
+    },
+    "slots": [],
+    "template": "scored",
+    "text": "scored",
+    "type": "com.acme.loan.Scored",
+    "virtual": false
+   },
+   {
+    "id": "concept:com.acme.risk.RiskProfile",
+    "kind": "concept",
+    "owner": "com.acme.risk.RiskProfile",
+    "provenance": {
+     "path": "LoanBOM/bom/risk.bom",
+     "project": "LoanBOM"
+    },
+    "slots": [],
+    "template": "risk profile",
+    "text": "risk profile",
+    "type": "com.acme.risk.RiskProfile",
+    "virtual": true
+   },
+   {
+    "id": "navigation:com.acme.loan.Borrower.creditScore",
+    "kind": "navigation",
+    "memberId": "com.acme.loan.Borrower.creditScore",
+    "owner": "com.acme.loan.Borrower",
+    "provenance": {
+     "path": "LoanBOM/bom/model_en_US.voc",
+     "project": "LoanBOM"
+    },
+    "slots": [
+     {
+      "name": "this",
+      "type": "com.acme.loan.Borrower"
+     }
+    ],
+    "template": "{credit score} of {this}",
+    "text": "credit score of <borrower>",
+    "type": "int",
+    "virtual": false
+   },
+   {
+    "id": "navigation:com.acme.loan.Borrower.debtRatio",
+    "kind": "navigation",
+    "memberId": "com.acme.loan.Borrower.debtRatio",
+    "owner": "com.acme.loan.Borrower",
+    "provenance": {
+     "path": "LoanBOM/bom/model_en_US.voc",
+     "project": "LoanBOM"
+    },
+    "slots": [
+     {
+      "name": "this",
+      "type": "com.acme.loan.Borrower"
+     }
+    ],
+    "template": "{debt ratio} of {this}",
+    "text": "debt ratio of <borrower>",
+    "type": "double",
+    "virtual": true
+   },
+   {
+    "id": "navigation:com.acme.loan.Borrower.frozen",
+    "kind": "navigation",
+    "memberId": "com.acme.loan.Borrower.frozen",
+    "owner": "com.acme.loan.Borrower",
+    "provenance": {
+     "path": "LoanBOM/bom/model_en_US.voc",
+     "project": "LoanBOM"
+    },
+    "slots": [
+     {
+      "name": "this",
+      "type": "com.acme.loan.Borrower"
+     }
+    ],
+    "template": "{this} is frozen",
+    "text": "<borrower> is frozen",
+    "type": "boolean",
+    "virtual": false
+   },
+   {
+    "id": "navigation:com.acme.loan.Borrower.grade",
+    "kind": "navigation",
+    "memberId": "com.acme.loan.Borrower.grade",
+    "owner": "com.acme.loan.Borrower",
+    "provenance": {
+     "path": "LoanBOM/bom/model_en_US.voc",
+     "project": "LoanBOM"
+    },
+    "slots": [
+     {
+      "name": "this",
+      "type": "com.acme.loan.Borrower"
+     }
+    ],
+    "template": "{grade} of {this}",
+    "text": "grade of <borrower>",
+    "type": "com.acme.loan.Grade",
+    "virtual": false
+   },
+   {
+    "id": "navigation:com.acme.loan.Borrower.hasScoreAbove(int)",
+    "kind": "navigation",
+    "memberId": "com.acme.loan.Borrower.hasScoreAbove(int)",
+    "owner": "com.acme.loan.Borrower",
+    "provenance": {
+     "path": "LoanBOM/bom/model_en_US.voc",
+     "project": "LoanBOM"
+    },
+    "slots": [
+     {
+      "name": "this",
+      "type": "com.acme.loan.Borrower"
+     },
+     {
+      "name": "0",
+      "type": "int"
+     }
+    ],
+    "template": "{this} has a score above {0}",
+    "text": "<borrower> has a score above <int>",
+    "type": "boolean",
+    "virtual": true
+   },
+   {
+    "id": "navigation:com.acme.loan.Borrower.monthlyDebt",
+    "kind": "navigation",
+    "memberId": "com.acme.loan.Borrower.monthlyDebt",
+    "owner": "com.acme.loan.Borrower",
+    "provenance": {
+     "path": "LoanBOM/bom/model_en_US.voc",
+     "project": "LoanBOM"
+    },
+    "slots": [
+     {
+      "name": "this",
+      "type": "com.acme.loan.Borrower"
+     }
+    ],
+    "template": "{monthly debt} of {this}",
+    "text": "monthly debt of <borrower>",
+    "type": "double",
+    "virtual": false
+   },
+   {
+    "id": "navigation:com.acme.loan.Borrower.yearlyIncome",
+    "kind": "navigation",
+    "memberId": "com.acme.loan.Borrower.yearlyIncome",
+    "owner": "com.acme.loan.Borrower",
+    "provenance": {
+     "path": "LoanBOM/bom/model_en_US.voc",
+     "project": "LoanBOM"
+    },
+    "slots": [
+     {
+      "name": "this",
+      "type": "com.acme.loan.Borrower"
+     }
+    ],
+    "template": "{yearly income} of {this}",
+    "text": "yearly income of <borrower>",
+    "type": "int",
+    "virtual": false
+   },
+   {
+    "id": "navigation:com.acme.loan.Grade.A",
+    "kind": "navigation",
+    "memberId": "com.acme.loan.Grade.A",
+    "owner": "com.acme.loan.Grade",
+    "provenance": {
+     "path": "LoanBOM/bom/model_en_US.voc",
+     "project": "LoanBOM"
+    },
+    "slots": [],
+    "template": "A",
+    "text": "A",
+    "type": "com.acme.loan.Grade",
+    "virtual": false
+   },
+   {
+    "id": "navigation:com.acme.loan.Grade.B",
+    "kind": "navigation",
+    "memberId": "com.acme.loan.Grade.B",
+    "owner": "com.acme.loan.Grade",
+    "provenance": {
+     "path": "LoanBOM/bom/model_en_US.voc",
+     "project": "LoanBOM"
+    },
+    "slots": [],
+    "template": "B",
+    "text": "B",
+    "type": "com.acme.loan.Grade",
+    "virtual": false
+   },
+   {
+    "id": "navigation:com.acme.loan.Grade.C",
+    "kind": "navigation",
+    "memberId": "com.acme.loan.Grade.C",
+    "owner": "com.acme.loan.Grade",
+    "provenance": {
+     "path": "LoanBOM/bom/model_en_US.voc",
+     "project": "LoanBOM"
+    },
+    "slots": [],
+    "template": "C",
+    "text": "C",
+    "type": "com.acme.loan.Grade",
+    "virtual": false
+   },
+   {
+    "id": "navigation:com.acme.loan.Loan.amount",
+    "kind": "navigation",
+    "memberId": "com.acme.loan.Loan.amount",
+    "owner": "com.acme.loan.Loan",
+    "provenance": {
+     "path": "LoanBOM/bom/model_en_US.voc",
+     "project": "LoanBOM"
+    },
+    "slots": [
+     {
+      "name": "this",
+      "type": "com.acme.loan.Loan"
+     }
+    ],
+    "template": "{amount} of {this}",
+    "text": "amount of <loan>",
+    "type": "int",
+    "virtual": false
+   },
+   {
+    "id": "navigation:com.acme.loan.Loan.approved",
+    "kind": "navigation",
+    "memberId": "com.acme.loan.Loan.approved",
+    "owner": "com.acme.loan.Loan",
+    "provenance": {
+     "path": "LoanBOM/bom/model_en_US.voc",
+     "project": "LoanBOM"
+    },
+    "slots": [
+     {
+      "name": "this",
+      "type": "com.acme.loan.Loan"
+     }
+    ],
+    "template": "{this} is approved",
+    "text": "<loan> is approved",
+    "type": "boolean",
+    "virtual": false
+   },
+   {
+    "id": "navigation:com.acme.loan.Loan.borrower",
+    "kind": "navigation",
+    "memberId": "com.acme.loan.Loan.borrower",
+    "owner": "com.acme.loan.Loan",
+    "provenance": {
+     "path": "LoanBOM/bom/model_en_US.voc",
+     "project": "LoanBOM"
+    },
+    "slots": [
+     {
+      "name": "this",
+      "type": "com.acme.loan.Loan"
+     }
+    ],
+    "template": "{borrower} of {this}",
+    "text": "borrower of <loan>",
+    "type": "com.acme.loan.Borrower",
+    "virtual": false
+   },
+   {
+    "id": "navigation:com.acme.loan.Loan.messages",
+    "kind": "navigation",
+    "memberId": "com.acme.loan.Loan.messages",
+    "owner": "com.acme.loan.Loan",
+    "provenance": {
+     "path": "LoanBOM/bom/model_en_US.voc",
+     "project": "LoanBOM"
+    },
+    "slots": [
+     {
+      "name": "this",
+      "type": "com.acme.loan.Loan"
+     }
+    ],
+    "template": "{messages} of {this}",
+    "text": "messages of <loan>",
+    "type": "java.util.Collection",
+    "virtual": false
+   },
+   {
+    "id": "navigation:com.acme.loan.Loan.scoreBand",
+    "kind": "navigation",
+    "memberId": "com.acme.loan.Loan.scoreBand",
+    "owner": "com.acme.loan.Loan",
+    "provenance": {
+     "path": "LoanBOM/bom/model_en_US.voc",
+     "project": "LoanBOM"
+    },
+    "slots": [
+     {
+      "name": "this",
+      "type": "com.acme.loan.Loan"
+     }
+    ],
+    "template": "{score band} of {this}",
+    "text": "score band of <loan>",
+    "type": "string",
+    "virtual": false
+   },
+   {
+    "id": "navigation:com.acme.loan.Party.name",
+    "kind": "navigation",
+    "memberId": "com.acme.loan.Party.name",
+    "owner": "com.acme.loan.Party",
+    "provenance": {
+     "path": "LoanBOM/bom/model_en_US.voc",
+     "project": "LoanBOM"
+    },
+    "slots": [
+     {
+      "name": "this",
+      "type": "com.acme.loan.Party"
+     }
+    ],
+    "template": "{name} of {this}",
+    "text": "name of <party>",
+    "type": "string",
+    "virtual": false
+   },
+   {
+    "id": "navigation:com.acme.risk.RiskProfile.riskLevel",
+    "kind": "navigation",
+    "memberId": "com.acme.risk.RiskProfile.riskLevel",
+    "owner": "com.acme.risk.RiskProfile",
+    "provenance": {
+     "path": "LoanBOM/bom/risk_en_US.voc",
+     "project": "LoanBOM"
+    },
+    "slots": [
+     {
+      "name": "this",
+      "type": "com.acme.risk.RiskProfile"
+     }
+    ],
+    "template": "{risk level} of {this}",
+    "text": "risk level of <risk profile>",
+    "type": "int",
+    "virtual": true
+   },
+   {
+    "id": "parameter:borrower",
+    "kind": "parameter",
+    "owner": "com.acme.loan.Borrower",
+    "provenance": {
+     "path": "LoanDS/rules/parameters.var",
+     "project": "LoanDS",
+     "uuid": "var-0001"
+    },
+    "slots": [],
+    "template": "the borrower",
+    "text": "the borrower",
+    "type": "com.acme.loan.Borrower",
+    "virtual": false
+   },
+   {
+    "id": "parameter:loan",
+    "kind": "parameter",
+    "owner": "com.acme.loan.Loan",
+    "provenance": {
+     "path": "LoanDS/rules/parameters.var",
+     "project": "LoanDS",
+     "uuid": "var-0001"
+    },
+    "slots": [],
+    "template": "the loan",
+    "text": "the loan",
+    "type": "com.acme.loan.Loan",
+    "virtual": false
+   }
+  ],
+  "uses": {
+   "brl-0001": [
+    {
+     "phraseId": "navigation:com.acme.loan.Loan.amount",
+     "resolved": true,
+     "target": "com.acme.loan.Loan.amount",
+     "text": "amount of 'the loan'",
+     "where": "conditions"
+    },
+    {
+     "resolved": true,
+     "target": "var:loan",
+     "text": "'the loan'",
+     "where": "conditions"
+    },
+    {
+     "phraseId": "action:com.acme.loan.Loan.addToMessages(string)",
+     "resolved": true,
+     "target": "com.acme.loan.Loan.addToMessages(string)",
+     "text": "add \"Amount too large\" to the messages of 'the loan'",
+     "where": "actions"
+    },
+    {
+     "phraseId": "action:com.acme.loan.Loan.reject()",
+     "resolved": true,
+     "target": "com.acme.loan.Loan.reject()",
+     "text": "reject 'the loan'",
+     "where": "actions"
+    },
+    {
+     "resolved": true,
+     "target": "var:loan",
+     "text": "'the loan'",
+     "where": "actions"
+    }
+   ],
+   "brl-0002": [
+    {
+     "phraseId": "navigation:com.acme.loan.Borrower.grade",
+     "resolved": true,
+     "target": "com.acme.loan.Borrower.grade",
+     "text": "grade of 'the borrower'",
+     "where": "conditions"
+    },
+    {
+     "phraseId": "navigation:com.acme.loan.Grade.C",
+     "resolved": true,
+     "target": "com.acme.loan.Grade.C",
+     "text": "C",
+     "where": "conditions"
+    },
+    {
+     "resolved": true,
+     "target": "var:borrower",
+     "text": "'the borrower'",
+     "where": "conditions"
+    },
+    {
+     "phraseId": "action:com.acme.loan.Loan.reject()",
+     "resolved": true,
+     "target": "com.acme.loan.Loan.reject()",
+     "text": "reject 'the loan'",
+     "where": "actions"
+    },
+    {
+     "resolved": true,
+     "target": "var:loan",
+     "text": "'the loan'",
+     "where": "actions"
+    }
+   ],
+   "brl-0003": [
+    {
+     "phraseId": "navigation:com.acme.loan.Loan.borrower",
+     "resolved": true,
+     "target": "com.acme.loan.Loan.borrower",
+     "text": "borrower of 'the loan'",
+     "where": "definitions"
+    },
+    {
+     "resolved": true,
+     "target": "var:loan",
+     "text": "'the loan'",
+     "where": "definitions"
+    },
+    {
+     "phraseId": "navigation:com.acme.loan.Borrower.creditScore",
+     "resolved": true,
+     "target": "com.acme.loan.Borrower.creditScore",
+     "text": "credit score of 'the applicant'",
+     "where": "conditions"
+    },
+    {
+     "phraseId": "navigation:com.acme.loan.Party.name",
+     "resolved": true,
+     "target": "com.acme.loan.Party.name",
+     "text": "name of 'the applicant'",
+     "where": "conditions"
+    },
+    {
+     "phraseId": "action:com.acme.loan.Loan.addToMessages(string)",
+     "resolved": true,
+     "target": "com.acme.loan.Loan.addToMessages(string)",
+     "text": "add \"Credit score below 600\" to the messages of 'the loan'",
+     "where": "actions"
+    },
+    {
+     "phraseId": "action:com.acme.loan.Loan.reject()",
+     "resolved": true,
+     "target": "com.acme.loan.Loan.reject()",
+     "text": "reject 'the loan'",
+     "where": "actions"
+    },
+    {
+     "resolved": true,
+     "target": "var:loan",
+     "text": "'the loan'",
+     "where": "actions"
+    },
+    {
+     "phraseId": "action:com.acme.loan.Loan.scoreBand",
+     "resolved": true,
+     "target": "com.acme.loan.Loan.scoreBand",
+     "text": "set the score band of 'the loan' to \"standard\"",
+     "where": "elseActions",
+     "writes": true
+    },
+    {
+     "resolved": true,
+     "target": "var:loan",
+     "text": "'the loan'",
+     "where": "elseActions"
+    }
+   ],
+   "brl-0004": [
+    {
+     "phraseId": "navigation:com.acme.loan.Borrower.yearlyIncome",
+     "resolved": true,
+     "target": "com.acme.loan.Borrower.yearlyIncome",
+     "text": "yearly income of 'the borrower'",
+     "where": "conditions"
+    },
+    {
+     "resolved": true,
+     "target": "var:borrower",
+     "text": "'the borrower'",
+     "where": "conditions"
+    },
+    {
+     "phraseId": "action:com.acme.loan.Loan.reject()",
+     "resolved": true,
+     "target": "com.acme.loan.Loan.reject()",
+     "text": "reject 'the loan'",
+     "where": "actions"
+    },
+    {
+     "resolved": true,
+     "target": "var:loan",
+     "text": "'the loan'",
+     "where": "actions"
+    }
+   ],
+   "dta-0001": [
+    {
+     "phraseId": "navigation:com.acme.loan.Borrower.debtRatio",
+     "resolved": true,
+     "target": "com.acme.loan.Borrower.debtRatio",
+     "text": "debt ratio of 'the borrower'",
+     "where": "column:C0"
+    },
+    {
+     "resolved": true,
+     "target": "var:borrower",
+     "text": "'the borrower'",
+     "where": "column:C0"
+    },
+    {
+     "phraseId": "action:com.acme.loan.Loan.scoreBand",
+     "resolved": true,
+     "target": "com.acme.loan.Loan.scoreBand",
+     "text": "set the score band of 'the loan' to <a string>",
+     "where": "column:A0",
+     "writes": true
+    },
+    {
+     "resolved": true,
+     "target": "var:loan",
+     "text": "'the loan'",
+     "where": "column:A0"
+    }
+   ],
+   "op-0001": [],
+   "pkg:eligibility": [],
+   "pkg:eligibility.scoring": [],
+   "pkg:legacy": [],
+   "pkg:validation": [],
+   "rfl-0001": [
+    {
+     "phraseId": "navigation:com.acme.loan.Loan.approved",
+     "resolved": true,
+     "target": "com.acme.loan.Loan.approved",
+     "text": "'the loan' is approved",
+     "where": "transition:t1"
+    },
+    {
+     "resolved": true,
+     "target": "var:loan",
+     "text": "'the loan'",
+     "where": "transition:t1"
+    }
+   ],
+   "trl-0001": [
+    {
+     "resolved": true,
+     "target": "com.acme.loan.Borrower.creditScore",
+     "text": "com.acme.loan.Borrower(creditScore ...)",
+     "where": "irl"
+    },
+    {
+     "resolved": true,
+     "target": "com.acme.loan.Borrower.frozen",
+     "text": "?b.setFrozen",
+     "where": "irl",
+     "writes": true
+    }
+   ],
+   "var-0001": []
+  },
+  "variables": [
+   {
+    "name": "borrower",
+    "provenance": {
+     "path": "LoanDS/rules/parameters.var",
+     "project": "LoanDS",
+     "uuid": "var-0001"
+    },
+    "type": "com.acme.loan.Borrower",
+    "verbalization": "the borrower"
+   },
+   {
+    "name": "loan",
+    "provenance": {
+     "path": "LoanDS/rules/parameters.var",
+     "project": "LoanDS",
+     "uuid": "var-0001"
+    },
+    "type": "com.acme.loan.Loan",
+    "verbalization": "the loan"
+   }
+  ],
+  "warnings": [
+   {
+    "message": "source folder declared in .ruleproject does not exist",
+    "path": "LoanBOM/rules",
+    "severity": "info"
+   },
+   {
+    "message": "rule project 'OldDS' is not referenced by 'LoanDS' and is not indexed",
+    "path": "OldDS/.ruleproject",
+    "severity": "info"
+   },
+   {
+    "message": "vocabulary has locales en_US, fr_FR; using en_US, the locale most rules use",
+    "path": "rulebase.yaml",
+    "severity": "info"
+   }
+  ]
+ },
+ "projects": [
+  {
+   "bomFolders": [
+    "bom"
+   ],
+   "folder": "LoanBOM",
+   "isDecisionService": false,
+   "name": "LoanBOM",
+   "references": [
+    "acme-xom"
+   ],
+   "sourceFolders": [
+    "rules"
+   ],
+   "uuid": "rp-0003"
+  },
+  {
+   "bomFolders": [
+    "bom"
+   ],
+   "folder": "LoanDS",
+   "isDecisionService": true,
+   "name": "LoanDS",
+   "references": [
+    "LoanBOM",
+    "LoanRules",
+    "acme-xom"
+   ],
+   "sourceFolders": [
+    "rules"
+   ],
+   "uuid": "ds-0001"
+  },
+  {
+   "bomFolders": [
+    "bom"
+   ],
+   "folder": "LoanRules",
+   "isDecisionService": false,
+   "name": "LoanRules",
+   "references": [
+    "LoanBOM"
+   ],
+   "sourceFolders": [
+    "rules"
+   ],
+   "uuid": "rp-0002"
+  }
+ ],
+ "skipped": {
+  "queries/": 1,
+  "templates/": 1
+ }
+}

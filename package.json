@@ -20,9 +20,11 @@
     "test": "node --experimental-strip-types --no-warnings=ExperimentalWarning --test \"test/**/*.test.ts\"",
     "bench": "node --expose-gc --experimental-strip-types --no-warnings=ExperimentalWarning bench/bench.ts",
     "rulebase": "node --experimental-strip-types --no-warnings=ExperimentalWarning src/cli.ts",
-    "format": "prettier --write .",
-    "format:check": "prettier --check .",
-    "check:dist": "npm run build && git diff --exit-code -- dist"
+    "format": "prettier --write . --ignore-path .gitignore --ignore-path .prettierignore --ignore-path .git/info/exclude",
+    "format:check": "prettier --check . --ignore-path .gitignore --ignore-path .prettierignore --ignore-path .git/info/exclude",
+    "check:dist": "npm run build && git diff --exit-code -- dist",
+    "golden": "node --experimental-strip-types --no-warnings=ExperimentalWarning scripts/export-golden.ts",
+    "golden:check": "node --experimental-strip-types --no-warnings=ExperimentalWarning scripts/export-golden.ts --check"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",

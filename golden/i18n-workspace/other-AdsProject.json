@@ -1,0 +1,100 @@
+{
+ "decisionService": "AdsProject",
+ "derived": {
+  "decisionServices": {
+   "counts": {
+    "classes": 0,
+    "glossaryEntries": 0,
+    "members": 0,
+    "phrases": 0,
+    "rulesetParameters": 0,
+    "virtualMembers": 0
+   },
+   "decisionService": "AdsProject",
+   "notIndexed": {
+    ".dmo": 1
+   },
+   "projects": [
+    {
+     "decisionService": true,
+     "folder": "AdsProject",
+     "name": "AdsProject",
+     "references": []
+    }
+   ],
+   "warnings": {
+    "errors": [
+     "AdsProject/.ruleproject: this is an Automation Decision Services (ADS) project, not an ODM rule project: its decision models are not read",
+     "AgentProject/.ruleproject: this is a Decision Server Insights rule agent, not an ODM rule project: its event rules are not read"
+    ],
+    "infoCount": 1
+   },
+   "workspace": "<fixtures>/i18n-workspace/other"
+  },
+  "impact": {},
+  "operations": {},
+  "ruleflowPaths": {},
+  "runs": {},
+  "warnings": [
+   {
+    "message": "this is an Automation Decision Services (ADS) project, not an ODM rule project: its decision models are not read",
+    "path": "AdsProject/.ruleproject",
+    "severity": "error"
+   },
+   {
+    "message": "this is a Decision Server Insights rule agent, not an ODM rule project: its event rules are not read",
+    "path": "AgentProject/.ruleproject",
+    "severity": "error"
+   },
+   {
+    "message": "file type '.dmo' is not indexed",
+    "path": "AdsProject/rules/node_1/model.dmo",
+    "severity": "info"
+   }
+  ]
+ },
+ "model": {
+  "artifacts": [],
+  "classes": [],
+  "edges": [],
+  "glossary": [],
+  "members": [],
+  "phrases": [],
+  "uses": {},
+  "variables": [],
+  "warnings": [
+   {
+    "message": "this is an Automation Decision Services (ADS) project, not an ODM rule project: its decision models are not read",
+    "path": "AdsProject/.ruleproject",
+    "severity": "error"
+   },
+   {
+    "message": "file type '.dmo' is not indexed",
+    "path": "AdsProject/rules/node_1/model.dmo",
+    "severity": "info"
+   },
+   {
+    "message": "this is a Decision Server Insights rule agent, not an ODM rule project: its event rules are not read",
+    "path": "AgentProject/.ruleproject",
+    "severity": "error"
+   }
+  ]
+ },
+ "projects": [
+  {
+   "bomFolders": [
+    "bom"
+   ],
+   "folder": "AdsProject",
+   "isDecisionService": true,
+   "name": "AdsProject",
+   "references": [],
+   "sourceFolders": [
+    "rules"
+   ]
+  }
+ ],
+ "skipped": {
+  ".dmo": 1
+ }
+}
