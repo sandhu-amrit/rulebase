@@ -140,4 +140,4 @@ public final class ApplyCoordinator {
 | author          | Each writer on hand-written fixtures: the exact output bytes against `golden/`, and IBM's build at home (`-Podm`)                                                                    |
 | odm, odm-runner | Protocol tests with a fake runner; real runs at home (`-Podm`)                                                                                                                       |
 | changes         | Stage transitions; apply, recovery and undo with fake build and run services; journal crash tests (killed at every step); lock contention between two processes; `TreeCompare` cases |
-| app             | Each tool's schema and error codes; a test that stdout carries only protocol messages; setup and doctor against fake assistant installs on all three OSes                            |
+| app             | Each tool's schema and error codes; a test that stdout carries only protocol messages; setup and doctor against fake assistant installs, with Windows-style paths                            |
