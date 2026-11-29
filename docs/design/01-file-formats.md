@@ -207,7 +207,7 @@ C12/
 ├── diff.patch           the same edits as a unified diff, for reading
 ├── preview.md           what you review (1.7.3)
 ├── scenarios/           test scenarios: S1.json plus S1.input.* and S1.expected.* (1.7.4)
-├── backups/<sha256>     the original of every touched file, stored by content hash
+├── backups/<sha256>     the before and after bytes of every touched file, stored by content hash
 ├── apply.journal        present only while an apply or undo is in progress (1.7.5)
 ├── job.yaml             the running or last job (1.7.6)
 ├── build.log
