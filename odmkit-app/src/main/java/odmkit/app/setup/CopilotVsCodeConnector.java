@@ -54,13 +54,13 @@ final class CopilotVsCodeConnector implements Connector {
 
   @Override
   public String plan(List<String> command) {
-    return Exec.available("code") ? "code --add-mcp '" + entryJson(command) + "'" : "add an 'odmkit' server to " + mcpFile();
+    return useCommand() ? "code --add-mcp '" + entryJson(command) + "'" : "add an 'odmkit' server to " + mcpFile();
   }
 
   @Override
   public String connect(List<String> command) {
     disconnectFile();
-    if (Exec.available("code") && Exec.run(List.of("code", "--add-mcp", entryJson(command))).ok()) return "command";
+    if (useCommand() && Exec.run(List.of("code", "--add-mcp", entryJson(command))).ok()) return "command";
     ObjectNode root = JsonFiles.read(mcpFile());
     ObjectNode servers = root.has("servers") && root.get("servers").isObject() ? (ObjectNode) root.get("servers") : root.putObject("servers");
     ObjectNode entry = servers.putObject("odmkit");
@@ -69,6 +69,11 @@ final class CopilotVsCodeConnector implements Connector {
     entry.set("args", JsonFiles.JSON.valueToTree(command.subList(1, command.size())));
     JsonFiles.write(mcpFile(), root);
     return "config-file";
+  }
+
+  /** On Windows, JSON passed through cmd.exe to code.cmd loses its quotes; the file is edited there instead. */
+  private static boolean useCommand() {
+    return !Paths.windows() && Exec.available("code");
   }
 
   @Override
