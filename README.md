@@ -18,6 +18,7 @@ Every answer cites the files it came from and says what could not be read. The a
 | Install odmkit and use it with my assistant on my workspaces | [docs/GETTING-STARTED.md](docs/GETTING-STARTED.md)                 |
 | Look up a command, a tool, a setting or what an answer means | [docs/REFERENCE.md](docs/REFERENCE.md)                             |
 | Understand why it works the way it does                      | [docs/DESIGN.md](docs/DESIGN.md), then [docs/design/](docs/design) |
+| See what's planned and in which release                       | [docs/PLAN.md](docs/PLAN.md)                                       |
 | Change or improve odmkit (people and coding agents)          | [.github/copilot-instructions.md](.github/copilot-instructions.md) |
 
 odmkit needs a JDK 17 or later. It makes no network calls.
