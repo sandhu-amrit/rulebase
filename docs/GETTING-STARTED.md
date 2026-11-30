@@ -78,14 +78,24 @@ Save or close the files odmkit names in Rule Designer before applying. If a file
 
 If the Word document still has tracked changes, accept or reject them first. Requirements are kept in `%USERPROFILE%\odmkit\requirements\`.
 
-## 6. Day to day
+## 6. IBM's ODM AI toolkit as a reference (optional)
+
+odmkit can read the knowledge in IBM's ODM AI toolkit (BAL constructs that break builds, what compiler errors mean) without depending on it. Clone it anywhere, then:
+
+```text
+odmkit reference add ibm-odm-toolkit C:\tools\odm-ai-toolkit
+```
+
+Restart your assistant. It can now search that text, and a failed build comes with the toolkit's advice on its errors. To update it, `git pull` in that folder; odmkit reads it as it is each time. Don't install the toolkit's own skill in your assistant: it edits rule files without odmkit's approval (`odmkit doctor` warns if it finds it).
+
+## 7. Day to day
 
 - **After a Decision Center sync or a branch switch:** nothing to do. odmkit re-indexes what changed before the next answer. Ask *what changed?* to see the drift.
 - **A new workspace:** `odmkit add <folder>`. Stop serving one: `odmkit remove <folder>`. See them all: `odmkit list`.
 - **A new release:** `odmkit upgrade odmkit-<version>.zip`, then `odmkit setup` to refresh the skills. Upgrade refuses while a change is applied and could still be undone: undo it, or ask the assistant to close it (keep it for good).
 - **Remove odmkit:** `odmkit uninstall` (it asks before deleting your history), then the `uninstall` script it names.
 
-## 7. Troubleshooting
+## 8. Troubleshooting
 
 Start with `odmkit doctor`. Each check says what's wrong and how to fix it.
 
@@ -99,7 +109,7 @@ Start with `odmkit doctor`. Each check says what's wrong and how to fix it.
 | `build-failed` after applying | IBM's build rejected the new rules; nothing was written | The assistant shows the errors and proposes a fix |
 | Rule Designer doesn't show a file changed outside it | Its refresh setting is off | Window > Preferences > General > Workspace > Refresh using native hooks or polling |
 
-## 8. Reporting a problem
+## 9. Reporting a problem
 
 Rule content should never leave your machine. To share a problem, make an anonymized copy:
 

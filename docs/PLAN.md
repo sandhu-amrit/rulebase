@@ -66,7 +66,7 @@ Out of scope for now: creating new decision services from scratch, deploying to 
 | Decision engine API | Running a case and test scenarios locally |
 | Rule Designer, Decision Center | Not called. The workspace they produce is odmkit's input, and Decision Center receives the hand-off |
 
-odmkit never ships or copies IBM files. IBM's ODM AI toolkit isn't used; the reasons are in [DESIGN.md](DESIGN.md) (D16).
+odmkit never ships or copies IBM files. IBM's ODM AI toolkit is read only as a reference pack: from the person's own clone, at run time, as advice (`reference_search`, and advice on build errors); its tool and skill are not used. The reasons are in [DESIGN.md](DESIGN.md) (D16).
 
 ## Releases
 

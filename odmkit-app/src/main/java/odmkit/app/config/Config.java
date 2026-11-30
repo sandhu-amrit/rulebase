@@ -23,6 +23,25 @@ public final class Config {
   public Odm odm = new Odm();
   public List<Assistant> assistants = new ArrayList<>();
   public Defaults defaults = new Defaults();
+  /** Reference packs: folders of Markdown read at run time (a clone of IBM's ODM AI toolkit, say), never copied or run. */
+  public List<Reference> references = new ArrayList<>();
+
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  public static final class Reference {
+    public String name;
+    /** The folder: keep it up to date yourself (git pull); odmkit only reads it. */
+    public String path;
+    /** Globs, relative to the folder, of the files to read; every Markdown file when empty. */
+    public List<String> include = new ArrayList<>();
+    public List<String> exclude = new ArrayList<>();
+  }
+
+  /** The reference packs as odmkit reads them. */
+  public odmkit.references.ReferencePacks referencePacks() {
+    List<odmkit.references.ReferencePacks.Pack> packs = new ArrayList<>();
+    for (Reference r : references) packs.add(new odmkit.references.ReferencePacks.Pack(r.name, Path.of(r.path), r.include, r.exclude));
+    return new odmkit.references.ReferencePacks(packs);
+  }
 
   @JsonInclude(JsonInclude.Include.NON_NULL)
   public static final class Workspace {

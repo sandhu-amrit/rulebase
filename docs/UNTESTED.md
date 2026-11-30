@@ -29,6 +29,8 @@ What has been built but not yet checked against a real IBM ODM install, Rule Des
 | 23 | 0.5 | A new decision table's XML (structure, resources, header texts) opens in Rule Designer's table editor | Create a table through odmkit; open it in Rule Designer; build |
 | 24 | 0.5 | A new condition column added as the deepest partition, and a new action column, open and build | Add both through odmkit; open the table; build |
 | 25 | 0.5 | Decision trees: assumed to use the decision-table form (partitions, action sets). No tree from Rule Designer is among the fixtures; a tree in another form is read as text and its edits are refused | Look at a real `.dtr`; if it differs, write its parser and writers from it |
+| 26 | 0.5 | Reference packs on IBM's real ODM AI toolkit: whether every `.md` file is the right set, and whether search finds the right section for real compiler errors | `odmkit reference add` on a clone of the toolkit; fail a build on purpose; read the `advice` |
+| 27 | 0.5 | `doctor`'s warning for the toolkit's skill installed as an active skill (matched by name: `odm-builder`, `odm`, `odm-ai`) | Install the skill, run `doctor` |
 
 ## Known gaps (built later)
 
@@ -38,3 +40,4 @@ What has been built but not yet checked against a real IBM ODM install, Rule Des
 - Renaming or moving a package (its folder and every rule in it) isn't supported; rules, tables, trees and ruleflows are.
 - A new condition column can't split rows (one value per existing row only).
 - Decision trees: only the edits a table row has; no tree-specific edits (add a branch at a node) and no outline view.
+- Reference packs: Markdown only, word search only (no synonyms or meaning); a toolkit file in another format is not read.

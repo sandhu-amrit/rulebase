@@ -37,6 +37,7 @@ public final class Doctor {
     if (Paths.windows()) longPaths(out, config);
     odm(out, config);
     build(out, config);
+    references(out, config);
     for (Config.Workspace w : config.workspaces) workspace(out, w);
     if (config.workspaces.isEmpty()) out.add(new Check(Status.WARN, "Workspaces", "none registered", "odmkit add <workspace folder>"));
     assistants(out, config);
@@ -152,6 +153,37 @@ public final class Doctor {
       else out.add(new Check(Status.PASS, "IBM build", tool.label(), null));
     } catch (odmkit.odm.Build.Unavailable e) {
       out.add(new Check(Status.WARN, "IBM build", e.getMessage() + " Without it, changes can be proposed and approved but not applied", "Set odm.buildCommand (rules-compiler.jar) or odm.ruleDesigner and odm.ruleDesignerArgs in config.yaml"));
+    }
+  }
+
+  /**
+   * Reference packs, and a guard: IBM's toolkit skill installed as an active assistant skill would have
+   * the assistant edit rule files and run its own build without odmkit's approval.
+   */
+  static void references(List<Check> out, Config config) {
+    for (odmkit.references.ReferencePacks.Info i : config.referencePacks().info()) {
+      if (!i.problems().isEmpty() && i.files() == 0)
+        out.add(new Check(Status.WARN, "Reference " + i.name(), String.join("; ", i.problems()), "odmkit reference add " + i.name() + " <folder>, or odmkit reference remove " + i.name()));
+      else out.add(new Check(Status.PASS, "Reference " + i.name(), i.version() + ", " + i.files() + " file(s), " + i.sections() + " section(s)" + (i.problems().isEmpty() ? "" : "; " + String.join("; ", i.problems())), null));
+    }
+    Path home = Path.of(System.getProperty("user.home"));
+    for (Path skills : List.of(home.resolve(".claude/skills"), home.resolve(".copilot/skills"), home.resolve(".agents/skills"))) {
+      if (!Files.isDirectory(skills)) continue;
+      try (var list = Files.list(skills)) {
+        for (Path s : list.toList()) {
+          String n = s.getFileName().toString().toLowerCase(Locale.ROOT);
+          if (n.startsWith("odmkit-")) continue;
+          if (n.contains("odm-builder") || n.equals("odm") || n.contains("odm-ai"))
+            out.add(
+                new Check(
+                    Status.WARN,
+                    "Active ODM skill",
+                    s + " looks like IBM's ODM toolkit skill installed as an active skill: the assistant may follow it and edit rule files or run its own build without odmkit's approval",
+                    "Remove it from " + skills + " and add the toolkit as a reference pack instead: odmkit reference add ibm-odm-toolkit <its folder>"));
+        }
+      } catch (IOException e) {
+        // not readable
+      }
     }
   }
 

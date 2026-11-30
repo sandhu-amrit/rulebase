@@ -220,10 +220,15 @@ public final class Tools {
     } catch (RuntimeException e) {
       config = new odmkit.app.config.Config();
     }
-    return specs(registry, odmkit.app.config.Paths.home(), odmkit.app.config.Paths.cache(), config.odm.settings(), config.defaults.jobWaitSeconds);
+    return specs(registry, odmkit.app.config.Paths.home(), odmkit.app.config.Paths.cache(), config.odm.settings(), config.defaults.jobWaitSeconds, config.referencePacks());
   }
 
   public static List<SyncToolSpecification> specs(Registry registry, java.nio.file.Path home, java.nio.file.Path cache, odmkit.odm.OdmSettings odm, int waitSeconds) {
+    return specs(registry, home, cache, odm, waitSeconds, new odmkit.references.ReferencePacks(List.of()));
+  }
+
+  public static List<SyncToolSpecification> specs(
+      Registry registry, java.nio.file.Path home, java.nio.file.Path cache, odmkit.odm.OdmSettings odm, int waitSeconds, odmkit.references.ReferencePacks packs) {
     List<SyncToolSpecification> out = new ArrayList<>();
     out.add(
         spec(
@@ -266,7 +271,9 @@ public final class Tools {
     out.addAll(RequirementTools.specs(requirements));
     odmkit.changes.ChangeStore changes = new odmkit.changes.ChangeStore(home.resolve("changes"));
     odmkit.changes.apply.ApplyCoordinator coordinator = new odmkit.changes.apply.ApplyCoordinator(changes, home, cache, new odmkit.odm.Build(odm, cache));
+    if (!packs.isEmpty()) coordinator.advisor(error -> ReferenceTools.advice(packs, error));
     ChangeTools.recoverAll(registry, changes, coordinator);
+    out.addAll(ReferenceTools.specs(packs));
     out.addAll(ChangeTools.specs(registry, requirements, changes, coordinator, new odmkit.changes.jobs.Jobs(home.resolve("jobs")), waitSeconds));
     for (Def def : defs()) {
       out.add(
@@ -425,6 +432,8 @@ public final class Tools {
       case "change_discard", "change_close" -> a.path("change").asString() + " is " + a.path("status").asString();
       case "build" -> a.has("state") ? "job " + a.path("job").asString() + " is running" : "IBM build " + a.path("status").asString();
       case "job_wait" -> "job " + a.path("job").asString() + " is " + a.path("state").asString();
+      case "reference_search" -> a.path("results").size() + " reference section(s), advice only";
+      case "reference_list" -> a.path("packs").size() + " reference pack(s)";
       case "requirement_start" -> "requirement " + a.path("id").asString() + " created; convert it to the standard format";
       case "requirement_save" -> a.path("id").asString() + " saved, version " + a.path("version").asString() + ", " + a.path("clauses").size() + " clause(s)";
       case "requirement_confirm" -> a.path("confirmed").asBoolean() ? a.path("id").asString() + " confirmed" : a.path("id").asString() + " needs changes";

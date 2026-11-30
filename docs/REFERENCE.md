@@ -12,6 +12,8 @@ Rule work happens through the assistant. The command line starts the server and 
 | `odmkit remove <folder>` | Stops serving a workspace; its files are untouched |
 | `odmkit list` | Registered decision services and their workspaces |
 | `odmkit doctor [--json]` | Every check, with the fix for anything that doesn't pass; `--json` holds no rule content |
+| `odmkit reference add <name> <folder> [--include <glob>]… [--exclude <glob>]…` | Adds a reference pack: a folder of Markdown (such as your clone of IBM's ODM AI toolkit) that odmkit reads as advice. Update it by updating the folder |
+| `odmkit reference remove <name>`, `odmkit reference list` | Stop reading a pack; list the packs with their versions |
 | `odmkit anonymize <workspace> <empty folder>` | A shareable copy with business content replaced, checked to index like the original |
 | `odmkit upgrade <zip>` | Installs another release from its zip; makes no network calls. Refuses while a change is applied (undo or close it first) or an apply is in progress |
 | `odmkit uninstall [--keep-history\|--delete-history]` | Disconnects assistants and removes skills, the cache and workspace ids; asks before deleting your history |
@@ -86,6 +88,23 @@ Edits this version makes (one edit can write several files: a rename moves a fil
 Rename, move and delete also list other files that mention the artifact's qualified name or UUID and aren't changed, to check by hand. A decision tree whose definition has the decision-table form (partitions and action sets) reads as rows, one per leaf, and takes `table-row` edits.
 
 Row numbers are the table's as it is before the proposal. Every writer changes only the characters its edit covers and keeps the file's encoding, line endings and UUIDs; a file it can't write back byte for byte is refused.
+
+### Reference tools
+
+| Tool | Inputs | Returns |
+| --- | --- | --- |
+| `reference_search` | `query`, `pack`, `limit` | The reference-pack sections that best match the words: pack, file, heading, line and text, with a note that it is advice not checked by odmkit |
+| `reference_list` | — | Each pack: name, folder, version (git branch and commit, or when its files last changed), files and sections read, problems |
+
+A failed build's record also carries `advice`: the best sections for each of its first errors. Packs are set in `config.yaml`:
+
+```yaml
+references:
+  - name: ibm-odm-toolkit
+    path: C:\tools\odm-ai-toolkit     # your clone; git pull to update it
+    include: []                         # globs of files to read; every .md file when empty
+    exclude: []
+```
 
 ### IBM's build
 
@@ -168,6 +187,7 @@ An error sets `isError` and returns `{ "error": { "code", "message", … } }`, k
 | `<workspace>\.odmkit/config.yaml` | Optional: `decisionService`, `include`, `exclude` (project names), `locale`, `glossary` |
 | `<workspace>\.odmkit/glossary.yaml` | Optional: team words and what they mean in the vocabulary (`phrase`, `means`, `note`) |
 | Assistant skills: `~/.claude/skills/odmkit-*` or `~/.copilot/skills/odmkit-*` | The procedure; installed in one of the two only, since Copilot reads both |
+| Reference pack folders | Yours: odmkit only reads them |
 
 ## Environment variables
 

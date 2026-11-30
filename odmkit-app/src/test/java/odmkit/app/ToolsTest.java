@@ -31,7 +31,7 @@ class ToolsTest {
   void everyKnowledgeToolTakesADecisionService() {
     for (SyncToolSpecification spec : Tools.specs(REGISTRY)) {
       String name = spec.tool().name();
-      if (name.equals("odmkit_version") || name.equals("list_decision_services") || name.startsWith("requirement_") || (name.startsWith("change_") && !name.equals("change_propose")) || name.equals("job_wait")) continue;
+      if (name.equals("odmkit_version") || name.equals("list_decision_services") || name.startsWith("requirement_") || (name.startsWith("change_") && !name.equals("change_propose")) || name.equals("job_wait") || name.startsWith("reference_")) continue;
       assertTrue(String.valueOf(spec.tool().inputSchema()).contains("decision_service"), name);
     }
   }

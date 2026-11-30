@@ -53,6 +53,13 @@ public final class ApplyCoordinator {
     return build;
   }
 
+  /** Looks up advice for a build error (from reference packs); null when there is none. */
+  private java.util.function.Function<String, List<ObjectNode>> advisor;
+
+  public void advisor(java.util.function.Function<String, List<ObjectNode>> advisor) {
+    this.advisor = advisor;
+  }
+
   /** The decision service as the coordinator needs it: its workspace and projects, from the index. */
   public record Target(String decisionService, Path workspace, List<ProjectInfo> projects) {}
 
@@ -270,6 +277,16 @@ public final class ApplyCoordinator {
     b.put("projectSetSha256", setHash);
     b.put("at", now());
     b.set("errors", ModelExporter.JSON.valueToTree(r.errors()));
+    if (!r.passed() && advisor != null) {
+      ArrayNode advice = ModelExporter.JSON.createArrayNode();
+      for (String err : r.errors().subList(0, Math.min(5, r.errors().size())))
+        try {
+          for (ObjectNode a : advisor.apply(err)) advice.add(a.put("error", err));
+        } catch (RuntimeException e) {
+          // advice is optional: a pack that can't be read changes no build result
+        }
+      if (!advice.isEmpty()) b.set("advice", advice);
+    }
     return b;
   }
 

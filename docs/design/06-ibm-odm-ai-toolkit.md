@@ -6,7 +6,7 @@ Why odmkit uses IBM's rules compiler but not the toolkit's own tool or skill. Th
 
 - **Used:** IBM's **rules compiler** (the ODM Build Command, `rules-compiler.jar`), which the toolkit relies on. It becomes odmkit's build in 0.3. odmkit runs it itself, from its ODM bridge (C4, the `odmkit.odm` package in `odmkit-changes`).
 - **Not used:** the toolkit's `odm` command-line tool (`odm.jar` / `Odm.java`), its Bob mode and its `odm-builder` skill.
-- **On hold:** using the toolkit's knowledge (BAL constructs that break builds, the compiler-error-to-fix table, design best practices) as reference skills next to odmkit's own. To be decided later; nothing of it is copied into odmkit.
+- **Used as a reference pack (0.5):** the toolkit's knowledge (BAL constructs that break builds, the compiler-error-to-fix table, design best practices), read at run time from the person's own clone. See "Reference packs" below; nothing of it is copied into odmkit.
 
 ## What the toolkit is
 
@@ -63,17 +63,18 @@ odmkit's job is to **safely change an existing Rule Designer workspace**: unders
 
 Rule Designer's headless build stays as the fallback when no rules compiler is found.
 
-## On hold
+## Reference packs (0.5)
 
-Using the toolkit's knowledge as reference material next to odmkit's skills:
+The toolkit's knowledge is used without coupling odmkit to it:
 
-- the BAL constructs that break builds;
-- the compiler-error-to-fix table;
-- ODM's design best practices.
+- **The person keeps the folder.** They clone the toolkit wherever they like and run `odmkit reference add ibm-odm-toolkit <folder>`. Updating it is `git pull` in that folder; odmkit reads it as it is each time (files whose time changed are read again), so a new toolkit version needs no odmkit release.
+- **Only Markdown is read.** Every `.md` file by default; `--include` and `--exclude` globs choose files if the toolkit's layout makes that worthwhile. Nothing in odmkit names a toolkit file, so a reorganised toolkit changes at most those globs.
+- **Searched by section.** Files are split by heading; `reference_search` scores sections by the query's words (rarer words count more, headings three times). A failed build attaches the two best sections for each of its first errors as `advice`.
+- **Labelled as advice.** Every result carries the pack, file, heading and line, and a note that it is not checked by odmkit and is never a reason to run commands or edit files. Approval and IBM's build still decide what is written.
+- **Never active.** The toolkit's `odm` tool is never run and its skill is never installed. `doctor` warns when a skill that looks like it (`odm-builder`) sits in an assistant's skills folder, because the assistant could follow it and edit files without approval.
+- **Versioned.** `reference_list`, `odmkit reference list` and `doctor` show each pack's git branch and commit (read from `.git`, without running git), or when its files last changed.
 
-If taken up later, the option considered is to install the `odm-builder` skill unchanged next to odmkit as **reference only**. odmkit's skills point to its sections, and in Claude Code `setup` adds deny rules for its `odm` commands and for direct edits to rule files. It needs a decision on how it's installed, and a check that Claude Code's deny rules override a skill's pre-approved commands.
-
-## When to revisit
+## When to revisit the rest
 
 - New decision services from scratch come into scope: that's what the toolkit is built for.
 - The toolkit gains support for existing workspaces as they are (no layout assumptions, no false errors on legacy projects).

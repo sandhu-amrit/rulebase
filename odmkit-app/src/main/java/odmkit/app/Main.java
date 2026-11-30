@@ -22,7 +22,8 @@ import picocli.CommandLine.Option;
       Commands.DoctorCommand.class,
       Commands.Upgrade.class,
       Commands.Uninstall.class,
-      Commands.Anonymize.class
+      Commands.Anonymize.class,
+      Commands.Reference.class
     })
 public final class Main implements Callable<Integer> {
 

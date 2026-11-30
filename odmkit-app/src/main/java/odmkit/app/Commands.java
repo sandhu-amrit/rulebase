@@ -164,6 +164,95 @@ final class Commands {
     }
   }
 
+  /**
+   * Reference packs: Markdown folders odmkit reads at run time and serves as advice (reference_search).
+   * odmkit never copies, runs or installs them; update one by updating its folder (git pull).
+   */
+  @Command(
+      name = "reference",
+      description = "Reference packs: folders of Markdown (such as a clone of IBM's ODM AI toolkit) that odmkit reads as advice. Update a pack by updating its folder.",
+      subcommands = {Reference.AddRef.class, Reference.RemoveRef.class, Reference.ListRef.class})
+  static final class Reference implements Callable<Integer> {
+    @Override
+    public Integer call() {
+      new picocli.CommandLine(this).usage(out());
+      return 0;
+    }
+
+    @Command(name = "add", description = "Add a folder as a reference pack (or change one).")
+    static final class AddRef implements Callable<Integer> {
+      @Parameters(index = "0", paramLabel = "NAME")
+      String name;
+
+      @Parameters(index = "1", paramLabel = "FOLDER")
+      Path folder;
+
+      @Option(names = "--include", description = "Glob of files to read, relative to the folder (repeatable); every Markdown file by default.")
+      List<String> include = new ArrayList<>();
+
+      @Option(names = "--exclude", description = "Glob of files to leave out (repeatable).")
+      List<String> exclude = new ArrayList<>();
+
+      @Override
+      public Integer call() {
+        PrintWriter o = out();
+        if (!name.matches("[A-Za-z0-9._-]{1,64}")) {
+          o.println("A pack name is letters, digits, '.', '_' and '-'.");
+          return 1;
+        }
+        Path abs = folder.toAbsolutePath().normalize();
+        if (!Files.isDirectory(abs)) {
+          o.println(abs + " is not a folder.");
+          return 1;
+        }
+        Config config = config();
+        config.references.removeIf(r -> r.name.equals(name));
+        Config.Reference r = new Config.Reference();
+        r.name = name;
+        r.path = abs.toString();
+        r.include = include;
+        r.exclude = exclude;
+        config.references.add(r);
+        odmkit.references.ReferencePacks.Info info = config.referencePacks().info().stream().filter(i -> i.name().equals(name)).findFirst().orElseThrow();
+        config.save(Paths.config());
+        o.println("Reference pack '" + name + "': " + abs + " (" + info.version() + "), " + info.files() + " file(s), " + info.sections() + " section(s).");
+        for (String p : info.problems()) o.println("  " + p);
+        o.println("odmkit reads it as it is each time; update it by updating the folder. Restart your assistant to pick up a new pack.");
+        return 0;
+      }
+    }
+
+    @Command(name = "remove", description = "Stop reading a reference pack (its folder is untouched).")
+    static final class RemoveRef implements Callable<Integer> {
+      @Parameters(paramLabel = "NAME")
+      String name;
+
+      @Override
+      public Integer call() {
+        Config config = config();
+        boolean removed = config.references.removeIf(r -> r.name.equals(name));
+        if (removed) config.save(Paths.config());
+        out().println(removed ? "Removed reference pack '" + name + "'." : "No reference pack '" + name + "'.");
+        return removed ? 0 : 1;
+      }
+    }
+
+    @Command(name = "list", description = "The reference packs, with their versions.")
+    static final class ListRef implements Callable<Integer> {
+      @Override
+      public Integer call() {
+        PrintWriter o = out();
+        List<odmkit.references.ReferencePacks.Info> infos = config().referencePacks().info();
+        if (infos.isEmpty()) o.println("No reference packs. Add one with: odmkit reference add <name> <folder>");
+        for (odmkit.references.ReferencePacks.Info i : infos) {
+          o.println(i.name() + "  " + i.path() + "  " + i.version() + "  " + i.files() + " file(s), " + i.sections() + " section(s)");
+          for (String p : i.problems()) o.println("  " + p);
+        }
+        return 0;
+      }
+    }
+  }
+
   /** Changes still on an undo stack (applied) or with an apply or undo in progress (a journal). */
   static List<String> openChanges(Path changes) {
     List<String> out = new java.util.ArrayList<>();

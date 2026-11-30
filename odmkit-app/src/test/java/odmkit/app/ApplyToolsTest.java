@@ -55,7 +55,11 @@ class ApplyToolsTest {
     Files.write(jar, new byte[0]);
     OdmSettings standIn =
         new OdmSettings(jar, null, Path.of(System.getProperty("java.home")), List.of("-cp", System.getProperty("java.class.path"), "odmkit.app.StandInCompiler", "{properties}"), null, null, Duration.ofMinutes(2));
-    ChangeToolsTest.specs = Tools.specs(new Registry(List.of(ws), Map.of()), dir.resolve("home"), dir.resolve("cache"), standIn, 60);
+    Path pack = dir.resolve("toolkit");
+    Files.createDirectories(pack);
+    Files.writeString(pack.resolve("errors.md"), "# Compiler errors\n\n## the rule does not compile\nCheck the action's literal: a message must be a quoted string.\n");
+    odmkit.references.ReferencePacks packs = new odmkit.references.ReferencePacks(List.of(new odmkit.references.ReferencePacks.Pack("ibm", pack, List.of(), List.of())));
+    ChangeToolsTest.specs = Tools.specs(new Registry(List.of(ws), Map.of()), dir.resolve("home"), dir.resolve("cache"), standIn, 60, packs);
     byte[] original = Files.readAllBytes(ws.resolve(RULE));
 
     String c1 = proposeAndApprove(edit("if", "less than 200", "less than 300"));
@@ -77,6 +81,10 @@ class ApplyToolsTest {
     Map<String, Object> failed = content(call("change_apply", Map.of("change", bad)));
     assertEquals("build-failed", failed.get("status"), String.valueOf(failed));
     assertFalse(new String(Files.readAllBytes(ws.resolve(RULE))).contains("BUILD_FAIL"));
+    assertTrue(String.valueOf(failed.get("build")).contains("a message must be a quoted string"), "a failed build carries advice from the reference pack: " + failed);
+    Map<String, Object> found = content(call("reference_search", Map.of("query", "does not compile")));
+    assertTrue(String.valueOf(found.get("results")).contains("Compiler errors › the rule does not compile"), String.valueOf(found));
+    assertTrue(String.valueOf(found.get("note")).contains("never run commands or edit files"));
 
     // Undo, proven by the build too; then nothing is left to undo.
     assertEquals("reverted", content(call("change_undo", Map.of("change", c1))).get("status"));

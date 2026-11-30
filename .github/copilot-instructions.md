@@ -37,6 +37,7 @@ The pipeline is: scan → parse (pure, one file at a time) → link (one model) 
 | How an edit is written into a file (byte-exact splicing, reading it back) | `odmkit-changes/.../author/` (`Writers`, `Authoring`, `Xml`, `TextFile`) |
 | Applying, undoing, recovering an interrupted apply; locks and jobs | `odmkit-changes/.../changes/apply/` (`ApplyCoordinator`, `LockFiles`), `.../changes/jobs/Jobs` |
 | Finding and running IBM's build, the JDK it needs, the project set and XOM | `odmkit-changes/.../odm/` (`Build`, `Jdks`, `ProjectSet`, `OdmSettings`) |
+| Reference packs (IBM's ODM AI toolkit and others, read at run time) | `odmkit-changes/.../references/ReferencePacks`, `odmkit-app/.../mcp/ReferenceTools`. Never name a toolkit file in code or copy its content into the repo |
 | The requirement and change tools, odmkit's questions to the person | `odmkit-app/.../mcp/RequirementTools.java`, `ChangeTools.java` |
 | Which decision services are served | `odmkit-app/.../Registry.java` |
 | Setup, doctor, connectors, skills install | `odmkit-app/.../setup/` |
