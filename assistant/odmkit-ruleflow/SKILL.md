@@ -50,4 +50,11 @@ The risk is a change that looks local but changes **which rules run, when, or in
    - Different condition or order: <rule>: <before> → <after>
    ```
 
-   The ruleflow is edited in Rule Designer's ruleflow editor, so describe the edit in its terms: add task, set the transition condition, change the task's rule selection.
+6. **Propose the exact edits** with `change_propose`, one edit per step, in the order they apply (kind `edit`, artifact `ruleflow`, the ruleflow's id):
+   - add a task after another: `"op": "add-task", "task": "<new id>", "after": "<task id>", "select": ["<package or rule id>"], "algorithm": "Fastpath"`. What followed `after` then follows the new task.
+   - remove a task: `"op": "remove-task", "task": "<id>"`; its neighbours are connected when it has one transition in and one out (`"reconnect": false` to leave them unconnected).
+   - add or remove a transition: `"op": "add-transition", "from": "<task>", "to": "<task>", "condition": "<validated condition>"`; `"op": "remove-transition", "transition": "<transition id>"`.
+   - change a condition: `"op": "edit-condition", "transition": "<id>", "before": "<current text or a piece of it>", "after": "<replacement>"`.
+   - change what a task runs: `"task": "<id>", "add": [...], "remove": [...]` (no `op`).
+
+   odmkit warns when an edit leaves a task with no path from the start; say so under open points. New tasks are placed under the task they follow in the diagram; the person can tidy the layout in Rule Designer. Then get approval and apply as in the `odmkit-requirement` skill (steps 7 and 8).

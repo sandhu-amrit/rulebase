@@ -80,7 +80,8 @@ public final class ChangeStore {
       x.put("path", f.path());
       if (f.before() == null) x.putNull("before");
       else x.put("before", f.beforeHash());
-      x.put("after", f.afterHash());
+      if (f.after() == null) x.putNull("after");
+      else x.put("after", f.afterHash());
     }
     return out;
   }

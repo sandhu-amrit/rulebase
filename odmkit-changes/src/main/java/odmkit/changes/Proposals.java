@@ -42,7 +42,21 @@ public final class Proposals {
     Checked c = check(kb, edits);
     if (!c.problems().isEmpty()) return new Prepared(c.edits(), List.of(), c.problems(), c.warnings());
     odmkit.author.Authoring.Plan plan = odmkit.author.Authoring.plan(Path.of(kb.meta.workspace()), c.edits());
-    return new Prepared(c.edits(), plan.files(), plan.problems(), c.warnings());
+    List<String> warnings = new ArrayList<>(c.warnings());
+    for (odmkit.author.Authoring.FileChange f : plan.files()) {
+      if (!f.path().endsWith(".rfl") || f.after() == null) continue;
+      Set<String> before = new LinkedHashSet<>();
+      if (f.before() != null) before = unreachable(f.before(), f.path());
+      Set<String> after = unreachable(f.after(), f.path());
+      after.removeAll(before);
+      if (!after.isEmpty()) warnings.add(f.path() + ": after these edits no path from the start reaches task(s) " + String.join(", ", after) + ", so what they select never runs");
+    }
+    return new Prepared(c.edits(), plan.files(), plan.problems(), warnings);
+  }
+
+  static Set<String> unreachable(byte[] bytes, String path) {
+    ArtifactParser.Result r = ArtifactParser.parse(Decoded.of(bytes).text(), new Provenance("", path, null), "");
+    return r.artifacts().isEmpty() ? new LinkedHashSet<>() : new LinkedHashSet<>(odmkit.author.Flows.unreachable(r.artifacts().get(0)));
   }
 
   static ObjectNode obj() {
@@ -74,19 +88,25 @@ public final class Proposals {
       if (norm.path("why").asString().isBlank()) p.add("say why in 'why'");
       if (artifact.equals("rule") && kind.equals("edit")) ruleEdit(kb, e, norm, p);
       else if (artifact.equals("rule") && kind.equals("add")) ruleAdd(kb, e, norm, p, warnings, label);
+      else if (artifact.equals("ruleflow") && kind.equals("edit") && e.has("op")) FlowEdits.check(kb, e, norm, p);
       else if (artifact.equals("ruleflow") && kind.equals("edit")) selection(kb, e, norm, p);
+      else if (artifact.equals("rename") && kind.equals("edit")) Refactors.rename(kb, e, norm, p, warnings, label);
+      else if (artifact.equals("move") && kind.equals("edit")) Refactors.move(kb, e, norm, p, warnings, label);
+      else if (artifact.equals("delete") && kind.equals("remove")) Refactors.delete(kb, e, norm, p, warnings, label);
+      else if (artifact.equals("table") && kind.equals("add")) NewArtifacts.table(kb, e, norm, p, warnings, label);
+      else if (artifact.equals("table-column") && kind.equals("add")) NewArtifacts.column(kb, e, norm, p);
       else if (artifact.equals("status") && kind.equals("edit")) status(kb, e, norm, p);
       else if (artifact.equals("table-row") && Set.of("edit", "add", "remove").contains(kind)) tableRow(kb, e, norm, p, kind);
       else
         p.add(
-            "'" + kind + " " + artifact + "' is not an edit this version can make (rule edit, rule add, status edit, table-row edit/add/remove, ruleflow edit of a task's selection)");
+            "'" + kind + " " + artifact + "' is not an edit this version can make (rule edit, rule add, status edit, table-row edit/add/remove, table add, table-column add, ruleflow edit of a task's selection or structure, rename edit, move edit, delete remove)");
       for (String x : p) problems.add(label + ": " + x);
       out.add(norm);
     }
     return new Checked(out, problems, warnings);
   }
 
-  private static Artifact resolve(KnowledgeBase kb, String ref, List<String> p, String what) {
+  static Artifact resolve(KnowledgeBase kb, String ref, List<String> p, String what) {
     if (ref == null || ref.isBlank()) {
       p.add("name the " + what + " in 'ref'");
       return null;
@@ -280,8 +300,8 @@ public final class Proposals {
   private static void tableRow(KnowledgeBase kb, JsonNode e, ObjectNode norm, List<String> p, String kind) {
     Artifact t = resolve(kb, e.path("ref").asString(null), p, "decision table");
     if (t == null) return;
-    if (!t.type.equals("decisionTable")) {
-      p.add("'" + t.name + "' is a " + t.type + ", not a decision table");
+    if (!t.type.equals("decisionTable") && !(t.type.equals("decisionTree") && t.rows != null)) {
+      p.add("'" + t.name + "' is a " + t.type + (t.type.equals("decisionTree") ? " whose structure odmkit doesn't understand" : ", not a decision table"));
       return;
     }
     norm.put("ref", t.id);
@@ -413,7 +433,7 @@ public final class Proposals {
   }
 
   /** Every statement validates against the vocabulary; variables the rule defines count as known. */
-  private static void validate(KnowledgeBase kb, String text, String what, Set<String> defined, List<String> p) {
+  static void validate(KnowledgeBase kb, String text, String what, Set<String> defined, List<String> p) {
     List<String> statements = new ArrayList<>();
     if (what.equals("action")) {
       for (String s : text.split(";")) if (!s.isBlank()) statements.add(s.strip());
@@ -430,7 +450,7 @@ public final class Proposals {
     }
   }
 
-  private static Set<String> definedIn(String definitions) {
+  static Set<String> definedIn(String definitions) {
     Set<String> out = new LinkedHashSet<>();
     if (definitions == null) return out;
     Matcher m = DEFINED.matcher(definitions);

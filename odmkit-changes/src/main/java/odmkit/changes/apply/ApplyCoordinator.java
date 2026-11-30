@@ -153,9 +153,9 @@ public final class ApplyCoordinator {
     if (!plan.problems().isEmpty()) throw refused("STALE", "The edits no longer apply to the files as they are; propose again.", "problems", plan.problems());
     Map<String, byte[]> out = new LinkedHashMap<>();
     Map<String, String> approved = new LinkedHashMap<>();
-    for (JsonNode f : c.path("files")) approved.put(f.path("path").asString(), f.path("after").asString());
+    for (JsonNode f : c.path("files")) approved.put(f.path("path").asString(), f.path("after").isNull() ? null : f.path("after").asString());
     for (Authoring.FileChange f : plan.files()) {
-      if (!f.afterHash().equals(approved.get(f.path())))
+      if (!approved.containsKey(f.path()) || !java.util.Objects.equals(f.afterHash(), approved.get(f.path())))
         throw new Refused("STALE", "odmkit now computes different bytes for " + f.path() + " than were approved; propose again.", obj());
       out.put(f.path(), f.after());
     }
@@ -189,11 +189,19 @@ public final class ApplyCoordinator {
       set.copyTo(scratch.resolve("ws"));
       for (Map.Entry<String, byte[]> f : after.entrySet()) {
         Path target = set.inScratch(scratch.resolve("ws"), file(t, f.getKey()));
+        if (f.getValue() == null) {
+          Files.deleteIfExists(target);
+          continue;
+        }
         Files.createDirectories(target.getParent());
         Files.write(target, f.getValue());
       }
       TreeMap<String, String> expected = new TreeMap<>(before);
-      for (Map.Entry<String, byte[]> f : after.entrySet()) expected.put(set.key(file(t, f.getKey())), odmkit.core.workspace.WorkspaceScanner.sha(f.getValue()));
+      for (Map.Entry<String, byte[]> f : after.entrySet()) {
+        String key = set.key(file(t, f.getKey()));
+        if (f.getValue() == null) expected.remove(key);
+        else expected.put(key, odmkit.core.workspace.WorkspaceScanner.sha(f.getValue()));
+      }
       final Build.Result first = build.run(set, scratch.resolve("ws"), scratch.resolve("work"), changes.folder(id).resolve("build.log"), progress);
       if (!first.passed()) {
         return changes.transition(id, ChangeStore.BUILD_FAILED, "IBM's build failed; nothing was written", r -> r.set("build", buildRecord(first, ProjectSet.hash(expected))));
@@ -331,16 +339,19 @@ public final class ApplyCoordinator {
         backup(folder, bytes);
         append(journal, obj().put("step", "backup").put("path", path).put("backup", Authoring.hash(bytes)));
       }
-      backup(folder, after.get(path));
+      if (after.get(path) != null) backup(folder, after.get(path));
     }
     progress(progress, "writing " + after.size() + " file(s)");
     try {
       for (Map.Entry<String, byte[]> e : after.entrySet()) {
-        ObjectNode w = obj().put("step", "write").put("path", e.getKey()).put("after", Authoring.hash(e.getValue()));
+        ObjectNode w = obj().put("step", "write").put("path", e.getKey());
+        if (e.getValue() == null) w.putNull("after");
+        else w.put("after", Authoring.hash(e.getValue()));
         if (before.get(e.getKey()) == null) w.putNull("before");
         else w.put("before", before.get(e.getKey()));
         append(journal, w);
-        Authoring.put(file(t, e.getKey()), e.getValue());
+        if (e.getValue() == null) Files.deleteIfExists(file(t, e.getKey()));
+        else Authoring.put(file(t, e.getKey()), e.getValue());
       }
       append(journal, obj().put("step", "written"));
     } catch (RuntimeException ex) {
@@ -385,9 +396,9 @@ public final class ApplyCoordinator {
       Path f = file(t, w.path("path").asString());
       String now = current(f);
       String was = w.path("before").isNull() ? null : w.path("before").asString();
-      String wrote = w.path("after").asString();
+      String wrote = w.path("after").isNull() ? null : w.path("after").asString();
       if (java.util.Objects.equals(now, was)) continue;
-      if (wrote.equals(now)) {
+      if (java.util.Objects.equals(wrote, now)) {
         if (was == null) Files.deleteIfExists(f);
         else Authoring.put(f, backedUp(folder, was));
       } else overwritten.add(w.path("path").asString());

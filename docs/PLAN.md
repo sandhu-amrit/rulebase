@@ -76,10 +76,10 @@ Each release installs from its own zip and adds a complete capability.
 |---|---|---|
 | 0.1 Ask | Install, setup, connecting Claude Code or Copilot, and asking anything about the rules across every decision service: terms, rules, whether a rule runs, ruleflow paths, impact | Available |
 | 0.2 Requirements | A requirement in any shape becomes confirmed clauses with their source quotes and answered questions; then one checked proposal with the exact edits, covering every clause, which the person approves. Nothing is written to the workspace yet | Available |
-| 0.3 Apply changes | An approved proposal is built by IBM's rules compiler on a scratch copy and written only if the build passes; undo, proven the same way; recovery of an interrupted write. Finding the rules compiler and its JDK; preparing the XOM (a Java project's classes packaged into a jar, a XOM jar, or a dynamic XSD XOM). Edits: rule text, new rules, table rows, enable or disable, ruleflow task selection | Available; the build's command line is confirmed at the work check |
-| 0.4 Structural edits | Ruleflow structure; rename, move and delete, with every reference updated | Next |
-| 0.5 New artifacts | New decision tables and columns, decision trees | Planned |
-| 0.6 BOM and XOM | New BOM members, vocabulary in every locale, virtual members, and the Java behind them, in one change | Planned |
+| 0.3 Apply changes | An approved proposal is built by IBM's rules compiler on a scratch copy and written only if the build passes; undo, proven the same way; recovery of an interrupted write. Finding the rules compiler and its JDK; preparing the XOM (a Java project's classes packaged into a jar, a XOM jar, or a dynamic XSD XOM). Edits: rule text, new rules, table rows, enable or disable, ruleflow task selection | Built; not yet tested on real ODM (docs/UNTESTED.md) |
+| 0.4 Structural edits | Ruleflow structure; rename, move and delete, with every reference updated | Built; not yet tested on real ODM (docs/UNTESTED.md) |
+| 0.5 New artifacts | New decision tables and columns, decision trees | Built; not yet tested on real ODM (docs/UNTESTED.md) |
+| 0.6 BOM and XOM | New BOM members, vocabulary in every locale, virtual members, and the Java behind them, in one change | Next |
 | 0.7 Test, try a case and hand-off | What the rules decide for an input; test scenarios in the proposal, run after approval; the hand-off package | Planned |
 | 1.0 Stable | Everything above, proven on real workspaces; breaking changes stop | Planned |
 

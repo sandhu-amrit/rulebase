@@ -203,6 +203,19 @@ public final class ArtifactParser {
   private static Artifact decisionTree(Ctx ctx) {
     Artifact a = base(ctx, "decisionTree");
     XNode definition = XNode.child(ctx.node, "definition");
+    XNode dt = XNode.child(definition, "DT");
+    XNode body = XNode.child(dt, "Body");
+    if (XNode.child(body, "Contents") != null && XNode.child(body, "Structure") != null) {
+      // A tree held in the decision-table form: branches are partitions, leaves are action sets, so each
+      // leaf reads as a row. Assumed from the shared DT schema; see docs/UNTESTED.md.
+      tableModel(ctx, a, definition);
+      List<String> texts = new ArrayList<>();
+      collectText(definition, texts);
+      List<String> parts = new ArrayList<>();
+      for (String t : texts) if (!t.strip().isEmpty()) parts.add(t.strip());
+      a.bal = String.join("\n", parts);
+      return a;
+    }
     List<String> texts = new ArrayList<>();
     if (definition != null) collectText(definition, texts);
     List<String> parts = new ArrayList<>();
@@ -286,7 +299,13 @@ public final class ArtifactParser {
 
   private static Artifact decisionTable(Ctx ctx) {
     Artifact a = base(ctx, "decisionTable");
-    XNode definition = XNode.child(ctx.node, "definition");
+    tableModel(ctx, a, XNode.child(ctx.node, "definition"));
+    return a;
+  }
+
+  /** Columns, rows and preconditions from a DT definition (decision tables, and trees in the same form). */
+  private static void tableModel(Ctx ctx, Artifact a, XNode definition) {
+    String what = a.type.equals("decisionTree") ? "decision tree" : "decision table";
     XNode dt = XNode.child(definition, "DT");
     if (dt == null) dt = definition;
     XNode body = XNode.child(dt, "Body");
@@ -316,18 +335,17 @@ public final class ArtifactParser {
       rows.add(row);
     }
     String pre = XNode.textOf(XNode.child(XNode.child(body, "Preconditions"), "Text")).strip();
-    if (columns.isEmpty()) ctx.warnings.add(Warning.error(ctx.provenance.path, "decision table has no column definitions"));
-    if (rows.isEmpty()) ctx.warnings.add(Warning.error(ctx.provenance.path, "decision table has no rows"));
+    if (columns.isEmpty()) ctx.warnings.add(Warning.error(ctx.provenance.path, what + " has no column definitions"));
+    if (rows.isEmpty()) ctx.warnings.add(Warning.error(ctx.provenance.path, what + " has no rows"));
     int expected = countActionSets(contents);
     if (expected != rows.size())
       ctx.warnings.add(
           Warning.error(
               ctx.provenance.path,
-              "decision table row count mismatch: " + rows.size() + " rows read, " + expected + " action sets in the file"));
+              what + " row count mismatch: " + rows.size() + " rows read, " + expected + " action sets in the file"));
     a.columns = columns;
     a.rows = rows;
     a.preconditions = pre.isEmpty() ? null : pre;
-    return a;
   }
 
   private static List<TableCell> actions(XNode actionSet) {

@@ -17,7 +17,44 @@ public final class Preview {
       sb.append("\n## ").append(e.path("n").asInt()).append(". ").append(title(e)).append("\n\n");
       sb.append("For ").append(join(e.path("clauses"))).append(". ").append(e.path("why").asString()).append("\n\n");
       if (e.has("path")) sb.append("File: `").append(e.path("path").asString()).append("`\n\n");
-      switch (e.path("artifact").asString() + " " + e.path("kind").asString()) {
+      switch (e.path("artifact").asString() + " " + e.path("kind").asString() + (e.has("op") ? " op" : "")) {
+        case "ruleflow edit op" -> sb.append(structure(e)).append('\n');
+        case "rename edit" -> {
+          sb.append("Renamed to **").append(e.path("newName").asString()).append("**; the file becomes `").append(e.path("newPath").asString()).append("`. Its UUID stays, so Decision Center can follow it.\n");
+          references(sb, e, "updated");
+        }
+        case "move edit" -> {
+          sb.append("Moves to package **").append(e.path("newPackage").asString()).append("**: `").append(e.path("newPath").asString()).append("`.\n");
+          sb.append("\nRuns now because: ").append(e.path("selectedBefore").isEmpty() ? "no task selects its package" : join(e.path("selectedBefore"))).append('\n');
+          sb.append("\nWill run because: ").append(e.path("selectedAfter").isEmpty() ? "no task selects the new package" : join(e.path("selectedAfter"))).append('\n');
+          references(sb, e, "updated");
+        }
+        case "delete remove" -> {
+          sb.append("**Deletes** `").append(e.path("path").asString()).append("`.\n");
+          references(sb, e, "removed");
+        }
+        case "table add" -> {
+          sb.append("| Row |");
+          for (JsonNode col : e.path("columns")) sb.append(' ').append(col.path("id").asString()).append(": ").append(col.has("title") ? col.path("title").asString() : col.path("text").asString()).append(" |");
+          sb.append("\n|---|");
+          for (int i = 0; i < e.path("columns").size(); i++) sb.append("---|");
+          sb.append('\n');
+          int n = 0;
+          for (JsonNode r : e.path("rows")) {
+            sb.append("| ").append(++n).append(" |");
+            for (JsonNode col : e.path("columns")) sb.append(' ').append(cell(r.path("cells").has(col.path("id").asString()) ? r.path("cells").get(col.path("id").asString()) : null)).append(" |");
+            sb.append('\n');
+          }
+          if (e.has("preconditions")) sb.append("\nPreconditions: ").append(e.path("preconditions").asString()).append('\n');
+          if (!e.path("selectedBy").isEmpty()) sb.append("\nRuns because: ").append(join(e.path("selectedBy"))).append('\n');
+        }
+        case "table-column add" -> {
+          JsonNode col = e.path("column");
+          sb.append("New ").append(col.path("kind").asString()).append(" column ").append(col.path("id").asString()).append(": `").append(col.path("text").asString()).append("`")
+              .append(col.path("kind").asString().equals("condition") ? " (the deepest level: each row gets its own cell)" : "").append("\n\n| Row | Value |\n|---|---|\n");
+          int n = 0;
+          for (JsonNode v : e.path("values")) sb.append("| ").append(++n).append(" | ").append(cell(v)).append(" |\n");
+        }
         case "rule edit" -> {
           sb.append("In the **").append(e.path("part").asString()).append("** part:\n\n");
           sb.append("```diff\n");
@@ -54,7 +91,7 @@ public final class Preview {
     }
     if (!c.path("files").isEmpty()) {
       sb.append("\n## Files written when applied\n\n");
-      for (JsonNode f : c.path("files")) sb.append("- `").append(f.path("path").asString()).append("`").append(f.path("before").isNull() ? " (new)" : "").append('\n');
+      for (JsonNode f : c.path("files")) sb.append("- `").append(f.path("path").asString()).append("`").append(f.path("before").isNull() ? " (new)" : f.path("after").isNull() ? " (deleted)" : "").append('\n');
       sb.append("\nSave or close these in Rule Designer before applying. The exact change is in `diff.patch`.\n");
     }
     if (c.has("build")) {
@@ -79,13 +116,44 @@ public final class Preview {
     return switch (e.path("artifact").asString() + " " + e.path("kind").asString()) {
       case "rule edit" -> "Change rule " + e.path("name").asString();
       case "rule add" -> "New rule " + e.path("package").asString() + "." + e.path("name").asString();
-      case "ruleflow edit" -> "Change what task " + e.path("task").asString() + " of " + e.path("name").asString() + " runs";
+      case "ruleflow edit" -> e.has("op") ? "Change the structure of ruleflow " + e.path("name").asString() : "Change what task " + e.path("task").asString() + " of " + e.path("name").asString() + " runs";
       case "status edit" -> (e.path("enabled").asBoolean() ? "Enable " : "Disable ") + e.path("name").asString();
       case "table-row edit" -> "Change row " + e.path("row").asInt() + " of table " + e.path("name").asString();
       case "table-row remove" -> "Remove row " + e.path("row").asInt() + " of table " + e.path("name").asString();
       case "table-row add" -> "New row in table " + e.path("name").asString();
+      case "rename edit" -> "Rename " + e.path("name").asString();
+      case "move edit" -> "Move " + e.path("name").asString();
+      case "delete remove" -> "Delete " + e.path("name").asString();
+      case "table add" -> "New table " + e.path("package").asString() + "." + e.path("name").asString();
+      case "table-column add" -> "New column in table " + e.path("name").asString();
       default -> e.path("kind").asString() + " " + e.path("artifact").asString();
     };
+  }
+
+  static String structure(JsonNode e) {
+    return switch (e.path("op").asString()) {
+      case "add-task" -> "Add task **" + e.path("task").asString() + "** (" + e.path("algorithm").asString() + ") after `" + e.path("after").asString() + "`, running "
+          + String.join(", ", strings(e.path("select").path("packages"), "package ")) + (e.path("select").path("rules").isEmpty() ? "" : (e.path("select").path("packages").isEmpty() ? "" : ", ") + String.join(", ", strings(e.path("select").path("rules"), "rule ")))
+          + ". What followed `" + e.path("after").asString() + "` now follows the new task.";
+      case "remove-task" -> "Remove task **" + e.path("task").asString() + "**" + (e.path("reconnect").asBoolean(true) ? "; the task before it is connected to the task after it." : "; its transitions go too.");
+      case "add-transition" -> "Add a transition from `" + e.path("from").asString() + "` to `" + e.path("to").asString() + "`" + (e.has("condition") ? " when " + e.path("condition").asString() : "") + ".";
+      case "remove-transition" -> "Remove transition `" + e.path("transition").asString() + "`.";
+      case "edit-condition" -> "Transition `" + e.path("transition").asString() + "` runs when: " + (e.path("result").asString().isEmpty() ? "always (no condition)" : e.path("result").asString());
+      default -> e.path("op").asString();
+    };
+  }
+
+  static java.util.List<String> strings(JsonNode arr, String prefix) {
+    java.util.List<String> out = new java.util.ArrayList<>();
+    for (JsonNode x : arr) out.add(prefix + "`" + x.asString() + "`");
+    return out;
+  }
+
+  static void references(StringBuilder sb, JsonNode e, String verb) {
+    if (e.path("references").isEmpty()) return;
+    sb.append("\nReferences ").append(verb).append(":\n");
+    for (JsonNode r : e.path("references"))
+      sb.append("- `").append(r.path("path").asString()).append("`: ").append(r.path("kind").asString()).append(" `").append(r.path("old").asString()).append("`").append(r.has("new") ? " → `" + r.path("new").asString() + "`" : "").append('\n');
   }
 
   static String cell(JsonNode v) {

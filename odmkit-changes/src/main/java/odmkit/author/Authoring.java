@@ -32,14 +32,14 @@ import tools.jackson.databind.JsonNode;
 public final class Authoring {
   private Authoring() {}
 
-  /** One file an apply writes: its bytes before ({@code null} for a new file) and after. */
+  /** One file an apply writes: its bytes before ({@code null} for a new file) and after ({@code null} when it is deleted). */
   public record FileChange(String path, byte[] before, byte[] after) {
     public String beforeHash() {
       return before == null ? null : hash(before);
     }
 
     public String afterHash() {
-      return hash(after);
+      return after == null ? null : hash(after);
     }
   }
 
@@ -50,47 +50,105 @@ public final class Authoring {
   /** The file changes of a proposal, from the files as they are now. Problems are listed as "edit n: ...". */
   public record Plan(List<FileChange> files, List<String> problems) {}
 
+  /**
+   * The workspace as the edits leave it, in memory: files are read from disk the first time an edit
+   * needs them, and every write, creation, move or deletion happens here first.
+   */
+  static final class Mem {
+    final Path root;
+    final Map<String, byte[]> original = new LinkedHashMap<>();
+    final Map<String, byte[]> current = new LinkedHashMap<>();
+
+    Mem(Path root) {
+      this.root = root;
+    }
+
+    private void load(String path) {
+      if (original.containsKey(path)) return;
+      Path f = root.resolve(path);
+      try {
+        original.put(path, Files.isRegularFile(f) ? Files.readAllBytes(f) : null);
+      } catch (IOException e) {
+        throw new EditError(path + " cannot be read: " + e.getMessage());
+      }
+      current.put(path, original.get(path));
+    }
+
+    boolean exists(String path) {
+      load(path);
+      return current.get(path) != null;
+    }
+
+    byte[] read(String path) {
+      load(path);
+      byte[] b = current.get(path);
+      if (b == null) throw new EditError(path + " does not exist");
+      return b;
+    }
+
+    void put(String path, byte[] bytes) {
+      load(path);
+      current.put(path, bytes);
+    }
+
+    void create(String path, byte[] bytes) {
+      if (exists(path)) throw new EditError(path + " already exists");
+      put(path, bytes);
+    }
+
+    void delete(String path) {
+      read(path);
+      current.put(path, null);
+    }
+
+    void move(String from, String to, byte[] bytes) {
+      if (from.equals(to)) {
+        put(to, bytes);
+        return;
+      }
+      delete(from);
+      create(to, bytes);
+    }
+
+    List<FileChange> changes() {
+      List<FileChange> out = new ArrayList<>();
+      for (String path : current.keySet()) {
+        byte[] before = original.get(path);
+        byte[] after = current.get(path);
+        if (before == null && after == null) continue;
+        if (before != null && after != null && java.util.Arrays.equals(before, after)) continue;
+        out.add(new FileChange(path, before, after));
+      }
+      return out;
+    }
+  }
+
   public static Plan plan(Path workspace, JsonNode edits) {
     List<String> problems = new ArrayList<>();
+    Mem mem = new Mem(workspace);
     Map<String, List<JsonNode>> byFile = new LinkedHashMap<>();
-    for (JsonNode e : edits) {
-      String path = e.path("path").asString(null);
-      if (path == null) {
-        problems.add("edit " + e.path("n").asInt() + ": no file to write");
-        continue;
-      }
-      byFile.computeIfAbsent(path, k -> new ArrayList<>()).add(e);
-    }
-    List<FileChange> files = new ArrayList<>();
-    for (Map.Entry<String, List<JsonNode>> f : byFile.entrySet()) {
-      String path = f.getKey();
-      Path file = workspace.resolve(path);
-      List<JsonNode> list = order(f.getValue());
-      byte[] before = null;
-      boolean creates = list.stream().anyMatch(e -> e.path("artifact").asString().equals("rule") && e.path("kind").asString().equals("add"));
+    List<JsonNode> list = new ArrayList<>();
+    for (JsonNode e : edits) list.add(e);
+    for (JsonNode e : order(list)) {
+      String label = "edit " + e.path("n").asInt() + ": ";
       try {
-        if (creates) {
-          if (Files.exists(file)) {
-            problems.add("edit " + list.get(0).path("n").asInt() + ": " + path + " already exists");
-            continue;
-          }
-          if (list.size() > 1) {
-            problems.add("edit " + list.get(0).path("n").asInt() + ": a new rule's file can't take other edits in the same proposal; put everything in its text");
-            continue;
-          }
-        } else before = Files.readAllBytes(file);
-      } catch (IOException ex) {
-        problems.add("edit " + list.get(0).path("n").asInt() + ": " + path + " cannot be read: " + ex.getMessage());
-        continue;
-      }
-      try {
-        byte[] after = write(path, before, list);
-        verify(path, before, after, list);
-        files.add(new FileChange(path, before, after));
+        apply(mem, e);
+        String path = e.path("path").asString(null);
+        if (path != null) byFile.computeIfAbsent(path, k -> new ArrayList<>()).add(e);
       } catch (EditError | TextFile.EncodingError ex) {
-        problems.add(ex.getMessage());
+        problems.add(ex.getMessage().startsWith("edit ") ? ex.getMessage() : label + ex.getMessage());
       }
     }
+    List<FileChange> files = mem.changes();
+    if (problems.isEmpty())
+      for (FileChange f : files) {
+        try {
+          List<JsonNode> mine = byFile.getOrDefault(f.path(), List.of());
+          if (f.after() != null) verify(f.path(), f.before(), f.after(), mine.isEmpty() ? List.of(odmkit.core.export.ModelExporter.JSON.createObjectNode().put("n", 0)) : mine);
+        } catch (EditError ex) {
+          problems.add(ex.getMessage());
+        }
+      }
     return new Plan(files, problems);
   }
 
@@ -114,33 +172,39 @@ public final class Authoring {
     return out;
   }
 
-  static byte[] write(String path, byte[] before, List<JsonNode> edits) {
-    if (before == null) {
-      JsonNode e = edits.get(0);
-      String eol = "crlf".equals(e.path("lineEnding").asString()) ? "\r\n" : "\n";
-      String text = Writers.newRule(e.path("name").asString(), e.path("uuid").asString(), e.path("locale").asString("en_US"), e.path("text").asString(), e.path("enabled").asBoolean(true), eol);
-      return text.getBytes(java.nio.charset.StandardCharsets.UTF_8);
-    }
-    TextFile file = TextFile.read(before, path);
-    String text = file.text();
-    for (JsonNode e : edits) {
-      String label = "edit " + e.path("n").asInt() + ": ";
-      try {
-        text =
-            switch (e.path("artifact").asString() + " " + e.path("kind").asString()) {
-              case "rule edit" -> Writers.rulePart(text, e.path("part").asString(), e.path("before").asString(), e.path("after").asString(), file.eol());
-              case "status edit" -> Writers.setEnabled(text, e.path("enabled").asBoolean(), file.eol());
-              case "table-row edit" -> Writers.tableEdit(text, e.path("row").asInt(), values(e.path("before")), cells(e.path("cells")), file.eol());
-              case "table-row remove" -> Writers.tableRemove(text, e.path("row").asInt(), values(e.path("before")));
-              case "table-row add" -> Writers.tableAdd(text, cells(e.path("cells")), strings(e.path("actionColumns")), file.eol());
-              case "ruleflow edit" -> Writers.selection(text, e.path("task").asString(), selected(e.path("add")), selected(e.path("remove")), file.eol());
-              default -> throw new EditError("odmkit has no writer for '" + e.path("kind").asString() + " " + e.path("artifact").asString() + "'");
-            };
-      } catch (EditError ex) {
-        throw new EditError(label + ex.getMessage());
+  static String eol(JsonNode e) {
+    return "crlf".equals(e.path("lineEnding").asString()) ? "\r\n" : "\n";
+  }
+
+  /** Runs one edit's writers on the in-memory workspace. */
+  static void apply(Mem mem, JsonNode e) {
+    String kind = e.path("artifact").asString() + " " + e.path("kind").asString();
+    switch (kind) {
+      case "rule add" -> mem.create(e.path("path").asString(), Writers.newRule(e.path("name").asString(), e.path("uuid").asString(), e.path("locale").asString("en_US"), e.path("text").asString(), e.path("enabled").asBoolean(true), eol(e)).getBytes(java.nio.charset.StandardCharsets.UTF_8));
+      case "table add" -> mem.create(e.path("path").asString(), Tables.newTable(e, eol(e)).getBytes(java.nio.charset.StandardCharsets.UTF_8));
+      case "rename edit", "move edit", "delete remove" -> Refactor.apply(mem, e);
+      default -> {
+        String path = e.path("path").asString(null);
+        if (path == null) throw new EditError("no file to write");
+        TextFile file = TextFile.read(mem.read(path), path);
+        mem.put(path, file.encode(edit(file, e)));
       }
     }
-    return file.encode(text);
+  }
+
+  /** One edit of one existing file. */
+  static String edit(TextFile file, JsonNode e) {
+    String text = file.text();
+    return switch (e.path("artifact").asString() + " " + e.path("kind").asString()) {
+      case "rule edit" -> Writers.rulePart(text, e.path("part").asString(), e.path("before").asString(), e.path("after").asString(), file.eol());
+      case "status edit" -> Writers.setEnabled(text, e.path("enabled").asBoolean(), file.eol());
+      case "table-row edit" -> Writers.tableEdit(text, e.path("row").asInt(), values(e.path("before")), cells(e.path("cells")), file.eol());
+      case "table-row remove" -> Writers.tableRemove(text, e.path("row").asInt(), values(e.path("before")));
+      case "table-row add" -> Writers.tableAdd(text, cells(e.path("cells")), strings(e.path("actionColumns")), file.eol());
+      case "table-column add" -> Tables.addColumn(text, e, file.eol());
+      case "ruleflow edit" -> e.has("op") ? Flows.structure(text, e, file.eol()) : Writers.selection(text, e.path("task").asString(), selected(e.path("add")), selected(e.path("remove")), file.eol());
+      default -> throw new EditError("odmkit has no writer for '" + e.path("kind").asString() + " " + e.path("artifact").asString() + "'");
+    };
   }
 
   static List<String> strings(JsonNode arr) {
@@ -228,6 +292,7 @@ public final class Authoring {
         }
         case "table-row remove" -> rowDelta--;
         case "ruleflow edit" -> {
+          if (e.has("op")) break;
           FlowTask t = null;
           if (a.tasks != null) for (FlowTask x : a.tasks) if (x.id.equals(e.path("task").asString())) t = x;
           if (t == null) throw new EditError(label + "task '" + e.path("task").asString() + "' is gone");

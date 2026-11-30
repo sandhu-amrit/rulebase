@@ -20,9 +20,21 @@ What has been built but not yet checked against a real IBM ODM install, Rule Des
 | 14 | 0.3 | `doctor`'s IBM build check and `setup` finding `rules-compiler.jar` under an ODM install | Run both on a work laptop |
 | 15 | 0.2 | odmkit's approval question in an interactive Claude Code session (headless `claude -p` cancels it) and in Copilot in VS Code | Approve a proposal in each |
 | 16 | 0.2 | Whether Rule Designer rewrites rule files on open or refresh (the conflict guard compares bytes) | Open and refresh files in Rule Designer; compare hashes |
+| 17 | 0.4 | Ruleflow structure: the XML of an added task, node, transition and layout entries, and the identifiers chosen (`node_N`, `transition_N`) | Add and remove a task through odmkit; open the ruleflow in Rule Designer's editor; build |
+| 18 | 0.4 | A new task's diagram position (below the task it follows) | Look at the diagram in Rule Designer |
+| 19 | 0.4 | Rename and move keep Decision Center's history (same UUID, new name or file) | Rename and move a rule; synchronize with a Decision Center branch; check the history |
+| 20 | 0.4 | A renamed ruleflow's operation link (`<ruleflow href="../rules/<new>.rfl#uuid">`, URL-encoded) | Rename a ruleflow run by an operation; open the operation in Rule Designer; build |
+| 21 | 0.4 | Subflow tasks that name a ruleflow: which attribute holds the name (`Ruleflow`, `FlowName` or `Flow` are all read) | Rename a ruleflow used as a subflow |
+| 22 | 0.4 | Other places that name a rule or ruleflow (queries, templates, extractors) are only listed as mentions, not updated | Rename a rule used in a query or created from a template |
+| 23 | 0.5 | A new decision table's XML (structure, resources, header texts) opens in Rule Designer's table editor | Create a table through odmkit; open it in Rule Designer; build |
+| 24 | 0.5 | A new condition column added as the deepest partition, and a new action column, open and build | Add both through odmkit; open the table; build |
+| 25 | 0.5 | Decision trees: assumed to use the decision-table form (partitions, action sets). No tree from Rule Designer is among the fixtures; a tree in another form is read as text and its edits are refused | Look at a real `.dtr`; if it differs, write its parser and writers from it |
 
 ## Known gaps (built later)
 
 - Decision tables: no overlap or gap analysis when rows are added or changed.
 - No MCP progress notifications during a long build; `job_wait` reports progress instead.
 - A merged condition cell (shared by several rows) can't be edited.
+- Renaming or moving a package (its folder and every rule in it) isn't supported; rules, tables, trees and ruleflows are.
+- A new condition column can't split rows (one value per existing row only).
+- Decision trees: only the edits a table row has; no tree-specific edits (add a branch at a node) and no outline view.

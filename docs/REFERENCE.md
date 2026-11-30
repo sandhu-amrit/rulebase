@@ -65,7 +65,7 @@ A proposal holds the exact edits and the exact bytes of every file they write. o
 | `build` | `decision_service`, `wait_seconds` | IBM's build on a scratch copy of the decision service as it is; writes nothing. Use it to check the build is set up |
 | `job_wait` | `job`, `seconds` | Waits up to `seconds` (at most 110) for an apply, undo or build; returns `running` with its progress, `done` or `failed` with the result, or `interrupted` if the session that ran it ended |
 
-Edits this version makes:
+Edits this version makes (one edit can write several files: a rename moves a file and updates the files that name it):
 
 | Edit | Fields | Notes |
 | --- | --- | --- |
@@ -76,6 +76,14 @@ Edits this version makes:
 | Remove a row: `kind: remove`, `artifact: table-row` | `ref`, `row`, `before` | Conditions left without rows go with it |
 | Add a row: `kind: add`, `artifact: table-row` | `ref`, `cells` | A value for every condition column; joins existing conditions with the same values; an action not given is disabled |
 | What a task runs: `kind: edit`, `artifact: ruleflow` | `ruleflow`, `task`, `add`, `remove` | Packages by name, rules by id |
+| Ruleflow structure: `kind: edit`, `artifact: ruleflow` with `op` | `add-task` (`task`, `after`, `select`, `algorithm`), `remove-task` (`task`, `reconnect`), `add-transition` (`from`, `to`, `condition`), `remove-transition` (`transition`), `edit-condition` (`transition`, `before`, `after`) | A new task follows `after` and takes over its outgoing transitions; its node is placed below. A task left with no path from the start is warned about |
+| Rename: `kind: edit`, `artifact: rename` | `ref`, `newName` | Rules, tables, trees, ruleflows. The file is renamed; rule tasks, subflow tasks and decision operations (name and file link) that name it are updated; the UUID stays |
+| Move: `kind: edit`, `artifact: move` | `ref`, `newPackage` | Rules, tables, trees: the file moves to the package's folder; the proposal shows which tasks select it before and after |
+| Delete: `kind: remove`, `artifact: delete` | `ref`, `confirmDelete: true` | Rule tasks lose it; a ruleflow still run by an operation or subflow is refused. Undo brings the file back |
+| New table: `kind: add`, `artifact: table` | `package`, `name`, `columns` (`id` C<n>/A<n>, `kind`, `text`, `title`), `rows` (`cells` by column id), `preconditions` | One partition per condition column, a condition per distinct value |
+| New column: `kind: add`, `artifact: table-column` | `ref`, `column` (`kind`, `text`, `title`), `values` (one per row) | A condition column becomes the deepest level, so no row is split |
+
+Rename, move and delete also list other files that mention the artifact's qualified name or UUID and aren't changed, to check by hand. A decision tree whose definition has the decision-table form (partitions and action sets) reads as rows, one per leaf, and takes `table-row` edits.
 
 Row numbers are the table's as it is before the proposal. Every writer changes only the characters its edit covers and keeps the file's encoding, line endings and UUIDs; a file it can't write back byte for byte is refused.
 
