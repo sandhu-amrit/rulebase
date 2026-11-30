@@ -56,6 +56,8 @@ passes (with a JDK 17 or 21, and a UTF-8 locale such as `LC_ALL=C.UTF-8`: the fi
 ./mvnw -pl odmkit-core test -Dtest=BenchmarkTest -Dodmkit.bench=5000
 ```
 
+Anything built that can't be checked here (a real ODM install, Rule Designer, Windows, a live assistant) gets a row in `docs/UNTESTED.md`; remove the row once it has been checked.
+
 ### Golden answers
 
 `golden/` records, for every fixture, the knowledge model, the derived answers (run paths, ruleflow paths, impact, operation signatures) and about 600 tool answers. `GoldenTest` requires the code to reproduce them exactly. When a change is meant to change answers, re-record and review the diff in the commit:
