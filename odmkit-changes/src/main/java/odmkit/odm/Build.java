@@ -140,9 +140,22 @@ public final class Build {
    * output folder are all in {@code work}; the log is kept as {@code log}.
    */
   public Result run(ProjectSet set, Path scratch, Path work, Path log, Consumer<String> progress) {
+    return run(set, scratch, work, log, progress, java.util.Set.of());
+  }
+
+  /**
+   * As {@link #run(ProjectSet, Path, Path, Path, Consumer)}, first building each XOM Java project named in
+   * {@code changedXom} in the scratch copy (Maven by default), so IBM's build sees the new classes.
+   */
+  public Result run(ProjectSet set, Path scratch, Path work, Path log, Consumer<String> progress, java.util.Set<String> changedXom) {
     Tool tool = tool();
     long start = System.nanoTime();
     try {
+      for (ProjectSet.Member m : set.members) {
+        if (!m.java() || !changedXom.contains(m.name())) continue;
+        Result xom = buildXom(set, m, scratch, work, log, progress, start);
+        if (xom != null) return xom;
+      }
       Path output = work.resolve("output");
       deleteTree(output);
       Files.createDirectories(output);
@@ -202,6 +215,38 @@ public final class Build {
     } catch (IllegalStateException e) {
       return new Result(false, tool.label(), List.of(e.getMessage()), null, log, (System.nanoTime() - start) / 1_000_000);
     }
+  }
+
+  /** Builds one XOM project in the scratch copy; null when it built, else the failed result. */
+  Result buildXom(ProjectSet set, ProjectSet.Member m, Path scratch, Path work, Path log, Consumer<String> progress, long start) throws IOException, InterruptedException {
+    Path folder = set.scratchFolder(scratch, m);
+    String label = "XOM build of " + m.name();
+    if ((settings.xomBuildArgs() == null || settings.xomBuildArgs().isEmpty()) && !Files.isRegularFile(folder.resolve("pom.xml")))
+      return new Result(false, label, List.of("the XOM project '" + m.name() + "' has no pom.xml, so odmkit can't build its Java; set odm.xomBuildArgs in config.yaml (and odm.maven) to the command that builds it"), null, log, (System.nanoTime() - start) / 1_000_000);
+    List<String> command = new ArrayList<>();
+    command.add(settings.mavenOrDefault());
+    Map<String, String> vars = Map.of("{project}", folder.toString(), "{maven}", settings.mavenOrDefault());
+    for (String a : settings.xomBuildArgsOrDefault()) command.add(fill(a, vars));
+    if (progress != null) progress.accept(label);
+    Files.createDirectories(log.getParent());
+    Path xomLog = log.resolveSibling(log.getFileName().toString().replace(".log", "") + "-xom.log");
+    Process p;
+    try {
+      p = new ProcessBuilder(command).directory(folder.toFile()).redirectErrorStream(true).redirectOutput(xomLog.toFile()).start();
+    } catch (IOException e) {
+      return new Result(false, label, List.of("the XOM build could not start (" + e.getMessage() + "); set odm.maven in config.yaml"), null, xomLog, (System.nanoTime() - start) / 1_000_000);
+    }
+    p.getOutputStream().close();
+    if (!p.waitFor(settings.timeout().toMillis(), TimeUnit.MILLISECONDS)) {
+      p.descendants().forEach(ProcessHandle::destroyForcibly);
+      p.destroyForcibly();
+      return new Result(false, label, List.of("the XOM build did not finish within " + settings.timeout().toMinutes() + " minutes"), null, xomLog, (System.nanoTime() - start) / 1_000_000);
+    }
+    if (p.exitValue() == 0) return null;
+    List<String> errors = new ArrayList<>();
+    for (String line : Files.readAllLines(xomLog, StandardCharsets.UTF_8)) if (ERROR_LINE.matcher(line).find() && errors.size() < 40) errors.add(line.strip());
+    if (errors.isEmpty()) errors.add("the XOM build exited with code " + p.exitValue() + "; see " + xomLog);
+    return new Result(false, label, errors, null, xomLog, (System.nanoTime() - start) / 1_000_000);
   }
 
   static String fill(String template, Map<String, String> vars) {

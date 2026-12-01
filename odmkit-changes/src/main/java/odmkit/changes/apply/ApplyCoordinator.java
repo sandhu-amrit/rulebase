@@ -209,7 +209,12 @@ public final class ApplyCoordinator {
         if (f.getValue() == null) expected.remove(key);
         else expected.put(key, odmkit.core.workspace.WorkspaceScanner.sha(f.getValue()));
       }
-      final Build.Result first = build.run(set, scratch.resolve("ws"), scratch.resolve("work"), changes.folder(id).resolve("build.log"), progress);
+      java.util.Set<String> changedXom = new java.util.LinkedHashSet<>();
+      for (String path : after.keySet()) {
+        ProjectSet.Member owner = set.memberOf(file(t, path).toAbsolutePath().normalize());
+        if (owner != null && owner.java()) changedXom.add(owner.name());
+      }
+      final Build.Result first = build.run(set, scratch.resolve("ws"), scratch.resolve("work"), changes.folder(id).resolve("build.log"), progress, changedXom);
       if (!first.passed()) {
         return changes.transition(id, ChangeStore.BUILD_FAILED, "IBM's build failed; nothing was written", r -> r.set("build", buildRecord(first, ProjectSet.hash(expected))));
       }
@@ -478,7 +483,12 @@ public final class ApplyCoordinator {
         if (f.path("before").isNull()) Files.deleteIfExists(target);
         else Files.write(target, backedUp(folder, f.path("before").asString()));
       }
-      Build.Result result = build.run(set, scratch.resolve("ws"), scratch.resolve("work"), folder.resolve("undo-build.log"), progress);
+      java.util.Set<String> changedXom = new java.util.LinkedHashSet<>();
+      for (JsonNode f : c.path("files")) {
+        ProjectSet.Member owner = set.memberOf(file(t, f.path("path").asString()).toAbsolutePath().normalize());
+        if (owner != null && owner.java()) changedXom.add(owner.name());
+      }
+      Build.Result result = build.run(set, scratch.resolve("ws"), scratch.resolve("work"), folder.resolve("undo-build.log"), progress, changedXom);
       if (!result.passed()) {
         changes.note(id, "undo-refused", "IBM's build fails without this change, so undoing it would leave a broken workspace; nothing was changed", r -> r.set("undoBuild", buildRecord(result, null)));
         ObjectNode d = obj();

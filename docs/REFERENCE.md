@@ -84,6 +84,10 @@ Edits this version makes (one edit can write several files: a rename moves a fil
 | Delete: `kind: remove`, `artifact: delete` | `ref`, `confirmDelete: true` | Rule tasks lose it; a ruleflow still run by an operation or subflow is refused. Undo brings the file back |
 | New table: `kind: add`, `artifact: table` | `package`, `name`, `columns` (`id` C<n>/A<n>, `kind`, `text`, `title`), `rows` (`cells` by column id), `preconditions` | One partition per condition column, a condition per distinct value |
 | New column: `kind: add`, `artifact: table-column` | `ref`, `column` (`kind`, `text`, `title`), `values` (one per row) | A condition column becomes the deepest level, so no row is split |
+| BOM member: `artifact: bom-member` | `add`: `class`, `name`, `member` (attribute/method), `type`, `params`, `static`, `readonly`, `virtual`; `edit`: `class`, `name`, `type`, `readonly`; `remove`: `member` | A member that isn't virtual must exist in the XOM (compiled classes or source) or come with a `java` edit; a virtual one needs its `b2x` edit; a member still used is not removed. Decision services sharing the BOM are named |
+| Wording: `artifact: vocabulary` | `add`/`edit`/`remove`: `member` (or the class for a label), `phrase` (navigation, action, label), `locale`, `text` | Into `<bom>_<locale>.voc`; locales left without the new wording are listed; the file's own escaping (`\uXXXX` or raw) is kept |
+| B2X code: `kind: edit`, `artifact: b2x` | `member`, `body` | An attribute's getter or a method's body, in the BOM's `.b2x` (created if missing) |
+| XOM Java: `kind: edit`, `artifact: java` | `class`, `op` (`add-field`: `name`, `type`, `accessors`, `annotations`; `add-method`: `signature`, `body`) | Added at the end of the class. The XOM is built on the scratch copy (Maven: `odm.maven`, `odm.xomBuildArgs`) before IBM's build; odmkit never commits it |
 
 Rename, move and delete also list other files that mention the artifact's qualified name or UUID and aren't changed, to check by hand. A decision tree whose definition has the decision-table form (partitions and action sets) reads as rows, one per leaf, and takes `table-row` edits.
 
@@ -123,6 +127,8 @@ odm:
     output.dir: "{output}"
   ruleDesignerArgs: null                            # after Rule Designer's launcher
   buildTimeoutMinutes: 15
+  maven: null                                       # builds a changed XOM; mvn on the PATH when null
+  xomBuildArgs: ["-q", "-DskipTests", "compile"]   # run in the XOM project's scratch copy; {project}, {maven}
 ```
 
 Placeholders: `{java}`, `{jar}`, `{properties}`, `{eclipse}`, `{workspace}` (the scratch copy), `{project}` (the decision service's project in it), `{projects}` (every rule project, comma-separated), `{xom}` (the XOM jars; a Java project's classes are packaged into a jar in the cache), `{output}`. The values shown are odmkit's defaults for the rules compiler. They are odmkit's reading of IBM's Build Command and are **not yet confirmed** against a real install; `odmkit doctor` says so until they are set, and the `build` tool shows whether they work. Rule Designer's headless build has no default command line.

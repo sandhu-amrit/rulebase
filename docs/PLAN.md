@@ -79,8 +79,8 @@ Each release installs from its own zip and adds a complete capability.
 | 0.3 Apply changes | An approved proposal is built by IBM's rules compiler on a scratch copy and written only if the build passes; undo, proven the same way; recovery of an interrupted write. Finding the rules compiler and its JDK; preparing the XOM (a Java project's classes packaged into a jar, a XOM jar, or a dynamic XSD XOM). Edits: rule text, new rules, table rows, enable or disable, ruleflow task selection | Built; not yet tested on real ODM (docs/UNTESTED.md) |
 | 0.4 Structural edits | Ruleflow structure; rename, move and delete, with every reference updated | Built; not yet tested on real ODM (docs/UNTESTED.md) |
 | 0.5 New artifacts | New decision tables and columns, decision trees | Built; not yet tested on real ODM (docs/UNTESTED.md) |
-| 0.6 BOM and XOM | New BOM members, vocabulary in every locale, virtual members, and the Java behind them, in one change | Next |
-| 0.7 Test, try a case and hand-off | What the rules decide for an input; test scenarios in the proposal, run after approval; the hand-off package | Planned |
+| 0.6 BOM and XOM | New BOM members, vocabulary in every locale, virtual members, and the Java behind them, in one change | Built; not yet tested on real ODM (docs/UNTESTED.md) |
+| 0.7 Test, try a case and hand-off | What the rules decide for an input; test scenarios in the proposal, run after approval; the hand-off package | Next |
 | 1.0 Stable | Everything above, proven on real workspaces; breaking changes stop | Planned |
 
 Each release is checked on the fixtures and on real workspaces before the next one starts. Bugs from real workspaces are reproduced with `odmkit anonymize`, never with their content.

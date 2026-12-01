@@ -183,6 +183,12 @@ public final class Authoring {
       case "rule add" -> mem.create(e.path("path").asString(), Writers.newRule(e.path("name").asString(), e.path("uuid").asString(), e.path("locale").asString("en_US"), e.path("text").asString(), e.path("enabled").asBoolean(true), eol(e)).getBytes(java.nio.charset.StandardCharsets.UTF_8));
       case "table add" -> mem.create(e.path("path").asString(), Tables.newTable(e, eol(e)).getBytes(java.nio.charset.StandardCharsets.UTF_8));
       case "rename edit", "move edit", "delete remove" -> Refactor.apply(mem, e);
+      case "b2x edit" -> {
+        String path = e.path("path").asString();
+        if (!mem.exists(path)) mem.create(path, Boms.newB2x(eol(e)).getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        TextFile file = TextFile.read(mem.read(path), path);
+        mem.put(path, file.encode(edit(file, e)));
+      }
       default -> {
         String path = e.path("path").asString(null);
         if (path == null) throw new EditError("no file to write");
@@ -202,6 +208,13 @@ public final class Authoring {
       case "table-row remove" -> Writers.tableRemove(text, e.path("row").asInt(), values(e.path("before")));
       case "table-row add" -> Writers.tableAdd(text, cells(e.path("cells")), strings(e.path("actionColumns")), file.eol());
       case "table-column add" -> Tables.addColumn(text, e, file.eol());
+      case "bom-member add" -> Boms.addMember(text, e.path("class").asString(), e, file.eol());
+      case "bom-member edit" -> Boms.editAttribute(text, e.path("class").asString(), e.path("name").asString(), e.has("type") ? e.path("type").asString() : null, e.has("readonly") ? e.path("readonly").asBoolean() : null, file.eol());
+      case "bom-member remove" -> Boms.removeMember(text, e.path("class").asString(), e.path("name").asString(), e.path("params").isArray() ? strings(e.path("params")) : null, file.eol());
+      case "vocabulary add", "vocabulary edit", "vocabulary remove" ->
+          Boms.setVoc(text, e.path("key").asString(), e.path("kind").asString().equals("remove") ? null : e.path("text").asString(), e.path("class").asString(), !e.path("kind").asString().equals("add"), e.path("kind").asString().equals("add"), file.eol());
+      case "b2x edit" -> Boms.setB2x(text, e.path("class").asString(), e.path("name").asString(), e.path("params").isArray() ? strings(e.path("params")) : null, e.path("body").asString(), file.eol());
+      case "java edit" -> JavaSource.add(text, e.path("simpleName").asString(), e, file.eol());
       case "ruleflow edit" -> e.has("op") ? Flows.structure(text, e, file.eol()) : Writers.selection(text, e.path("task").asString(), selected(e.path("add")), selected(e.path("remove")), file.eol());
       default -> throw new EditError("odmkit has no writer for '" + e.path("kind").asString() + " " + e.path("artifact").asString() + "'");
     };
@@ -247,7 +260,64 @@ public final class Authoring {
   }
 
   /** Reads the new file back and checks that it says what the edits say, and that no new parse error appeared. */
+  /** BOM, vocabulary and B2X files read back with their own parsers: no new error, and the edit is there. */
+  static boolean verifyModel(String path, byte[] before, byte[] after, List<JsonNode> edits) {
+    String ext = ArtifactParser.extensionOf(path);
+    if (ext.equals(".java")) {
+      String text = odmkit.core.files.Decoded.of(after).text();
+      for (JsonNode e : edits)
+        if (e.path("artifact").asString().equals("java")) {
+          String name = e.path("op").asString().equals("add-field") ? e.path("name").asString() : e.path("signature").asString().replaceAll(".*?(\\w+)\\s*\\(.*", "$1");
+          if (!text.contains(name)) throw new EditError("edit " + e.path("n").asInt() + ": after writing, " + path + " doesn't hold '" + name + "'");
+          JavaSource.body(text, e.path("simpleName").asString());
+        }
+      return true;
+    }
+    if (!List.of(".bom", ".voc", ".b2x", ".b2xa").contains(ext)) return false;
+    Provenance prov = new Provenance("", path, null);
+    List<Warning> now;
+    List<Warning> was = new ArrayList<>();
+    String text = odmkit.core.files.Decoded.of(after).text();
+    String old = before == null ? null : odmkit.core.files.Decoded.of(before).text();
+    switch (ext) {
+      case ".bom" -> {
+        odmkit.core.files.BomParser.ParsedBom b = odmkit.core.files.BomParser.parse(text, prov, path);
+        now = b.warnings();
+        if (old != null) was = odmkit.core.files.BomParser.parse(old, prov, path).warnings();
+        for (JsonNode e : edits) {
+          if (!e.path("artifact").asString().equals("bom-member")) continue;
+          boolean present = false;
+          for (odmkit.core.model.Model.BomMember m : b.members()) if (m.owner.equals(e.path("class").asString()) && m.name.equals(e.path("name").asString())) present = true;
+          boolean remove = e.path("kind").asString().equals("remove");
+          if (present == remove) throw new EditError("edit " + e.path("n").asInt() + ": after writing, the BOM " + (remove ? "still has" : "doesn't have") + " " + e.path("class").asString() + "." + e.path("name").asString());
+        }
+      }
+      case ".voc" -> {
+        odmkit.core.files.VocParser.ParsedVoc v = odmkit.core.files.VocParser.parse(text, prov);
+        now = v.warnings();
+        if (old != null) was = odmkit.core.files.VocParser.parse(old, prov).warnings();
+        for (JsonNode e : edits) {
+          if (!e.path("artifact").asString().equals("vocabulary")) continue;
+          String key = e.path("key").asString();
+          String value = null;
+          for (odmkit.core.files.VocParser.VocEntry x : v.entries()) if ((x.owner() + "#" + x.key()).equals(key)) value = x.value();
+          String want = e.path("kind").asString().equals("remove") ? null : e.path("text").asString();
+          if (!java.util.Objects.equals(value, want)) throw new EditError("edit " + e.path("n").asInt() + ": after writing, the vocabulary reads '" + value + "' for " + key);
+        }
+      }
+      default -> {
+        now = odmkit.core.files.B2xParser.parse(text, prov).warnings();
+        if (old != null) was = odmkit.core.files.B2xParser.parse(old, prov).warnings();
+      }
+    }
+    Set<String> before0 = new LinkedHashSet<>();
+    for (Warning w : was) if (w.severity.equals("error")) before0.add(w.message);
+    for (Warning w : now) if (w.severity.equals("error") && !before0.contains(w.message)) throw new EditError("the edited " + path + " reads back with an error: " + w.message);
+    return true;
+  }
+
   static void verify(String path, byte[] before, byte[] after, List<JsonNode> edits) {
+    if (verifyModel(path, before, after, edits)) return;
     String pkg = edits.get(0).path("package").asString("");
     Provenance prov = new Provenance("", path, null);
     ArtifactParser.Result now = ArtifactParser.parse(odmkit.core.files.Decoded.of(after).text(), prov, pkg);

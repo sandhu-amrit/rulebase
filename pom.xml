@@ -6,7 +6,7 @@
 
   <groupId>odmkit</groupId>
   <artifactId>odmkit-parent</artifactId>
-  <version>0.5.0</version>
+  <version>0.6.0</version>
   <packaging>pom</packaging>
   <name>odmkit</name>
   <description>Assistant tooling for IBM ODM rule projects: knowledge base, change workflow and ODM bridge, served over MCP.</description>

@@ -127,7 +127,10 @@ public final class ProjectSet {
     return null;
   }
 
-  /** The compiled classes of a Java project: its .classpath output folder, else bin/ or target/classes. */
+  /**
+   * The compiled classes of a Java project: of its .classpath output folder, bin/ and target/classes,
+   * the one compiled most recently (a XOM build in a scratch copy writes target/classes).
+   */
   public static Path classes(Path javaProject) {
     List<String> candidates = new ArrayList<>();
     try {
@@ -138,12 +141,33 @@ public final class ProjectSet {
     }
     candidates.add("bin");
     candidates.add("target/classes");
+    Path best = null;
+    long newest = Long.MIN_VALUE;
     for (String c : candidates) {
       if (c == null) continue;
       Path p = javaProject.resolve(c);
-      if (Files.isDirectory(p) && hasClasses(p)) return p;
+      if (!Files.isDirectory(p) || !hasClasses(p)) continue;
+      long t = newestClass(p);
+      if (best == null || t > newest) {
+        best = p;
+        newest = t;
+      }
     }
-    return null;
+    return best;
+  }
+
+  static long newestClass(Path dir) {
+    try (Stream<Path> walk = Files.walk(dir)) {
+      return walk.filter(p -> p.toString().endsWith(".class")).mapToLong(p -> {
+        try {
+          return Files.getLastModifiedTime(p).toMillis();
+        } catch (IOException e) {
+          return 0;
+        }
+      }).max().orElse(0);
+    } catch (IOException e) {
+      return 0;
+    }
   }
 
   private static boolean hasClasses(Path dir) {
@@ -240,7 +264,7 @@ public final class ProjectSet {
     return hash(listing());
   }
 
-  Member memberOf(Path file) {
+  public Member memberOf(Path file) {
     Member best = null;
     for (Member m : members) if (file.startsWith(m.folder()) && (best == null || m.folder().getNameCount() > best.folder().getNameCount())) best = m;
     return best;

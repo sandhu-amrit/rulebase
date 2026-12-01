@@ -19,6 +19,22 @@ public final class Preview {
       if (e.has("path")) sb.append("File: `").append(e.path("path").asString()).append("`\n\n");
       switch (e.path("artifact").asString() + " " + e.path("kind").asString() + (e.has("op") ? " op" : "")) {
         case "ruleflow edit op" -> sb.append(structure(e)).append('\n');
+        case "bom-member add" -> {
+          sb.append("In class `").append(e.path("class").asString()).append("`:\n\n```\n").append(odmkit.author.Boms.declaration(e)).append("\n```\n");
+          if (e.path("virtual").asBoolean(false)) sb.append("\nVirtual: computed by its B2X code, not backed by the XOM.\n");
+        }
+        case "bom-member edit" -> sb.append("`").append(e.path("class").asString()).append('.').append(e.path("name").asString()).append("`: ")
+            .append(e.has("type") ? "type becomes `" + e.path("type").asString() + "`" : "").append(e.has("type") && e.has("readonly") ? ", " : "")
+            .append(e.has("readonly") ? (e.path("readonly").asBoolean() ? "read-only" : "writable") : "").append('\n');
+        case "bom-member remove" -> sb.append("Removes `").append(e.path("member").asString()).append("` from the BOM.\n");
+        case "vocabulary add", "vocabulary edit" -> sb.append("Wording (").append(e.path("locale").asString()).append("):\n\n```\n").append(e.path("key").asString()).append(" = ").append(e.path("text").asString()).append("\n```\n");
+        case "vocabulary remove" -> sb.append("Removes the ").append(e.path("locale").asString()).append(" wording `").append(e.path("key").asString()).append("`.\n");
+        case "b2x edit" -> sb.append("B2X code of `").append(e.path("member").asString()).append("`:\n\n```java\n").append(e.path("body").asString()).append("\n```\n");
+        case "java edit" -> {
+          sb.append("Adds to class `").append(e.path("class").asString()).append("` (the XOM's Java; commit it yourself):\n\n```diff\n");
+          for (String l : odmkit.author.JavaSource.code(e)) sb.append("+ ").append(l).append('\n');
+          sb.append("```\n");
+        }
         case "rename edit" -> {
           sb.append("Renamed to **").append(e.path("newName").asString()).append("**; the file becomes `").append(e.path("newPath").asString()).append("`. Its UUID stays, so Decision Center can follow it.\n");
           references(sb, e, "updated");
@@ -126,6 +142,14 @@ public final class Preview {
       case "delete remove" -> "Delete " + e.path("name").asString();
       case "table add" -> "New table " + e.path("package").asString() + "." + e.path("name").asString();
       case "table-column add" -> "New column in table " + e.path("name").asString();
+      case "bom-member add" -> "New BOM member " + e.path("class").asString() + "." + e.path("name").asString();
+      case "bom-member edit" -> "Change BOM member " + e.path("class").asString() + "." + e.path("name").asString();
+      case "bom-member remove" -> "Remove BOM member " + e.path("member").asString();
+      case "vocabulary add" -> "New wording for " + e.path("member").asString() + " (" + e.path("locale").asString() + ")";
+      case "vocabulary edit" -> "Change wording of " + e.path("member").asString() + " (" + e.path("locale").asString() + ")";
+      case "vocabulary remove" -> "Remove wording of " + e.path("member").asString() + " (" + e.path("locale").asString() + ")";
+      case "b2x edit" -> "B2X code of " + e.path("member").asString();
+      case "java edit" -> "XOM Java: " + e.path("class").asString();
       default -> e.path("kind").asString() + " " + e.path("artifact").asString();
     };
   }

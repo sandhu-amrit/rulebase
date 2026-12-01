@@ -68,6 +68,10 @@ public final class Config {
     public List<String> ruleDesignerArgs;
     /** How long one build may take. */
     public Integer buildTimeoutMinutes;
+    /** The Maven executable that builds a changed XOM; mvn on the PATH when null. */
+    public String maven;
+    /** The XOM build's command line after the Maven executable; "-q -DskipTests compile" when null. */
+    public List<String> xomBuildArgs;
 
     /** These settings as the build reads them. */
     public odmkit.odm.OdmSettings settings() {
@@ -78,7 +82,9 @@ public final class Config {
           compilerArgs,
           compilerProperties,
           ruleDesignerArgs,
-          java.time.Duration.ofMinutes(buildTimeoutMinutes == null ? 15 : buildTimeoutMinutes));
+          java.time.Duration.ofMinutes(buildTimeoutMinutes == null ? 15 : buildTimeoutMinutes),
+          maven == null ? null : Path.of(maven),
+          xomBuildArgs);
     }
   }
 

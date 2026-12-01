@@ -95,11 +95,12 @@ public final class Proposals {
       else if (artifact.equals("delete") && kind.equals("remove")) Refactors.delete(kb, e, norm, p, warnings, label);
       else if (artifact.equals("table") && kind.equals("add")) NewArtifacts.table(kb, e, norm, p, warnings, label);
       else if (artifact.equals("table-column") && kind.equals("add")) NewArtifacts.column(kb, e, norm, p);
+      else if (Set.of("bom-member", "vocabulary", "b2x", "java").contains(artifact)) BomEdits.check(kb, e, norm, p, warnings, label, edits);
       else if (artifact.equals("status") && kind.equals("edit")) status(kb, e, norm, p);
       else if (artifact.equals("table-row") && Set.of("edit", "add", "remove").contains(kind)) tableRow(kb, e, norm, p, kind);
       else
         p.add(
-            "'" + kind + " " + artifact + "' is not an edit this version can make (rule edit, rule add, status edit, table-row edit/add/remove, table add, table-column add, ruleflow edit of a task's selection or structure, rename edit, move edit, delete remove)");
+            "'" + kind + " " + artifact + "' is not an edit this version can make (rule edit, rule add, status edit, table-row edit/add/remove, table add, table-column add, ruleflow edit of a task's selection or structure, rename edit, move edit, delete remove, bom-member add/edit/remove, vocabulary add/edit/remove, b2x edit, java edit)");
       for (String x : p) problems.add(label + ": " + x);
       out.add(norm);
     }

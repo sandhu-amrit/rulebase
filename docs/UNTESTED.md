@@ -31,6 +31,12 @@ What has been built but not yet checked against a real IBM ODM install, Rule Des
 | 25 | 0.5 | Decision trees: assumed to use the decision-table form (partitions, action sets). No tree from Rule Designer is among the fixtures; a tree in another form is read as text and its edits are refused | Look at a real `.dtr`; if it differs, write its parser and writers from it |
 | 26 | 0.5 | Reference packs on IBM's real ODM AI toolkit: whether every `.md` file is the right set, and whether search finds the right section for real compiler errors | `odmkit reference add` on a clone of the toolkit; fail a build on purpose; read the `advice` |
 | 27 | 0.5 | `doctor`'s warning for the toolkit's skill installed as an active skill (matched by name: `odm-builder`, `odm`, `odm-ai`) | Install the skill, run `doctor` |
+| 28 | 0.6 | A BOM member written into the `.bom` text (placement last in the class, documentation property) opens in Rule Designer's BOM editor and builds | Add an attribute and a method through odmkit; open the BOM; build |
+| 29 | 0.6 | Vocabulary lines (key form for methods with Java parameter types, `\uXXXX` escaping) match what Rule Designer writes | Add wording through odmkit and through Rule Designer; compare |
+| 30 | 0.6 | B2X written for a virtual attribute and method compiles in IBM's build, and the BOM needs no extra marker for a virtual member | Add a virtual member through odmkit; build |
+| 31 | 0.6 | The XOM build: Maven's `-q -DskipTests compile` in the scratch copy with the person's own Maven and settings (corporate repositories, offline) | Change the XOM's Java through odmkit at work; apply |
+| 32 | 0.6 | Reading the XOM from compiled classes (the class-file reader) and from source, on a real XOM (Lombok, XSD-generated, nested classes) | Add a member backed by an existing getter of a real XOM |
+| 33 | 0.6 | Whether odmkit's direct BOM edits match what Rule Designer's "Update BOM from XOM" would produce | Make the same change both ways; compare |
 
 ## Known gaps (built later)
 
@@ -40,4 +46,5 @@ What has been built but not yet checked against a real IBM ODM install, Rule Des
 - Renaming or moving a package (its folder and every rule in it) isn't supported; rules, tables, trees and ruleflows are.
 - A new condition column can't split rows (one value per existing row only).
 - Decision trees: only the edits a table row has; no tree-specific edits (add a branch at a node) and no outline view.
+- BOM: no new classes, no domains or member properties beyond documentation, no `patch` edits of Java, and no "update BOM from XOM" of odmkit's own.
 - Reference packs: Markdown only, word search only (no synonyms or meaning); a toolkit file in another format is not read.

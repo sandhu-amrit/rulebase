@@ -3,6 +3,7 @@ package odmkit.odm;
 import java.nio.file.Path;
 import java.time.Duration;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 /**
@@ -24,9 +25,35 @@ import java.util.Map;
  * @param compilerProperties the properties odmkit writes for the rules compiler; null for the default
  * @param ruleDesignerArgs Rule Designer's headless build command line after {@code {eclipse}}; null when not set
  * @param timeout how long one build may take
+ * @param maven the Maven executable that builds a changed XOM; null for {@code mvn} on the PATH
+ * @param xomBuildArgs the XOM build's command line after {@code {maven}}, run in the XOM project's scratch copy; null for the default
  */
 public record OdmSettings(
-    Path rulesCompiler, Path ruleDesigner, Path java, List<String> compilerArgs, Map<String, String> compilerProperties, List<String> ruleDesignerArgs, Duration timeout) {
+    Path rulesCompiler,
+    Path ruleDesigner,
+    Path java,
+    List<String> compilerArgs,
+    Map<String, String> compilerProperties,
+    List<String> ruleDesignerArgs,
+    Duration timeout,
+    Path maven,
+    List<String> xomBuildArgs) {
+
+  public OdmSettings(Path rulesCompiler, Path ruleDesigner, Path java, List<String> compilerArgs, Map<String, String> compilerProperties, List<String> ruleDesignerArgs, Duration timeout) {
+    this(rulesCompiler, ruleDesigner, java, compilerArgs, compilerProperties, ruleDesignerArgs, timeout, null, null);
+  }
+
+  /** The XOM build when its Java changed: Maven's compile, using the person's own Maven and settings. */
+  public static final List<String> DEFAULT_XOM_BUILD_ARGS = List.of("-q", "-DskipTests", "compile");
+
+  public List<String> xomBuildArgsOrDefault() {
+    return xomBuildArgs == null || xomBuildArgs.isEmpty() ? DEFAULT_XOM_BUILD_ARGS : xomBuildArgs;
+  }
+
+  public String mavenOrDefault() {
+    if (maven != null) return maven.toString();
+    return System.getProperty("os.name", "").toLowerCase(Locale.ROOT).startsWith("windows") ? "mvn.cmd" : "mvn";
+  }
 
   public static final List<String> DEFAULT_COMPILER_ARGS = List.of("-jar", "{jar}", "{properties}");
 
