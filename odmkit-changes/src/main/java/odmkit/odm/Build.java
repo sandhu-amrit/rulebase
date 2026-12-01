@@ -120,7 +120,7 @@ public final class Build {
       return new Tool("rule-designer", "Rule Designer headless build", cmd, eclipse.getParent());
     }
     throw new Unavailable(
-        "IBM's build is not set up: no rules compiler (odm.rulesCompiler) and no Rule Designer (odm.ruleDesigner) in config.yaml. Run 'odmkit setup', or set them by hand.");
+        "IBM's build is not set up: no rules compiler (odm.buildCommand) and no Rule Designer (odm.ruleDesigner) in config.yaml. Run 'odmkit setup', or set them by hand.");
   }
 
   /** True when a build can run. */
@@ -152,14 +152,19 @@ public final class Build {
     long start = System.nanoTime();
     try {
       for (ProjectSet.Member m : set.members) {
-        if (!m.java() || !changedXom.contains(m.name())) continue;
+        if (!m.java()) continue;
+        // A changed XOM is built; so is one that was never compiled, when odmkit knows how to build it.
+        boolean neverCompiled = ProjectSet.classes(set.scratchFolder(scratch, m)) == null;
+        boolean canBuild = (settings.xomBuildArgs() != null && !settings.xomBuildArgs().isEmpty()) || Files.isRegularFile(set.scratchFolder(scratch, m).resolve("pom.xml"));
+        if (!changedXom.contains(m.name()) && !(neverCompiled && canBuild)) continue;
         Result xom = buildXom(set, m, scratch, work, log, progress, start);
         if (xom != null) return xom;
       }
       Path output = work.resolve("output");
       deleteTree(output);
       Files.createDirectories(output);
-      List<Path> xom = tool.kind().equals("compiler") ? set.xomForCompiler(cache) : List.of();
+      // The XOM as built in the scratch copy: never the workspace's own classes, which may be older.
+      List<Path> xom = tool.kind().equals("compiler") ? set.xomForCompiler(cache, scratch) : List.of();
       ProjectSet.Member main = set.main();
       if (main == null) throw new Unavailable("the decision service has no projects");
       List<String> projects = new ArrayList<>();

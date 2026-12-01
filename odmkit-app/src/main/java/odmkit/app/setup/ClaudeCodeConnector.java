@@ -10,7 +10,7 @@ import tools.jackson.databind.node.ObjectNode;
 /** Claude Code: {@code claude mcp add --scope user}, else its user config file. */
 final class ClaudeCodeConnector implements Connector {
   private static Path home() {
-    return Path.of(System.getProperty("user.home"));
+    return odmkit.app.config.Paths.userHome();
   }
 
   private static Path configFile() {

@@ -26,19 +26,24 @@ import org.junit.jupiter.api.io.TempDir;
 
 class SetupTest {
   static String savedHome;
+  static String savedUserHome;
 
   @TempDir static Path home;
 
   @BeforeAll
   static void sandbox() {
     savedHome = System.getProperty("user.home");
+    savedUserHome = System.getProperty("odmkit.userHome");
     System.setProperty("user.home", home.toString());
+    System.setProperty("odmkit.userHome", home.toString());
     System.setProperty("odmkit.noAssistantCli", "true");
   }
 
   @AfterAll
   static void restore() {
     System.setProperty("user.home", savedHome);
+    if (savedUserHome == null) System.clearProperty("odmkit.userHome");
+    else System.setProperty("odmkit.userHome", savedUserHome);
     System.clearProperty("odmkit.noAssistantCli");
   }
 

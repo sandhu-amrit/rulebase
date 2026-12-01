@@ -97,6 +97,16 @@ class BomXomTest {
     assertTrue(valid.path("ok").asBoolean(), valid.toString());
     assertTrue(Files.exists(m.root().resolve("miniloan-xom/src/main/java/miniloan/Borrower.java")));
     assertFalse(Files.exists(m.root().resolve("miniloan-xom/target")), "the XOM is built in the scratch copy, never in the workspace");
+    // The rules compiler was given the XOM as just built (with 'age'), not the workspace's older classes.
+    boolean fresh = false;
+    try (var jars = Files.list(dir.resolve("cache/xom"))) {
+      for (Path jar : jars.filter(j -> j.toString().endsWith(".jar")).toList())
+        try (java.util.jar.JarFile jf = new java.util.jar.JarFile(jar.toFile())) {
+          var e = jf.getJarEntry("miniloan/Borrower.class");
+          if (e != null && odmkit.odm.Xom.read(jf.getInputStream(e).readAllBytes()).contains("field:age")) fresh = true;
+        }
+    }
+    assertTrue(fresh, "the XOM jar handed to the compiler holds the new field");
   }
 
   @Test

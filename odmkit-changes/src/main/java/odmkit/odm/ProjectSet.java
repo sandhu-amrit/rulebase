@@ -305,12 +305,12 @@ public final class ProjectSet {
    * The XOM as jars for the rules compiler: jars named by the projects as they are, and each Java
    * project's compiled classes packaged into a jar in {@code cache} (same classes, same jar bytes).
    */
-  public List<Path> xomForCompiler(Path cache) {
+  public List<Path> xomForCompiler(Path cache, Path scratch) {
     List<Path> out = new ArrayList<>(xomJars);
     for (Member m : members) {
       if (!m.java()) continue;
-      Path classes = classes(m.folder());
-      if (classes == null) throw new IllegalStateException("the XOM project '" + m.name() + "' has no compiled classes; build it in Eclipse or with Maven first");
+      Path classes = classes(scratchFolder(scratch, m));
+      if (classes == null) throw new IllegalStateException("the XOM project '" + m.name() + "' has no compiled classes and odmkit can't build it (no pom.xml, and no odm.xomBuildArgs in config.yaml); build it in Eclipse or with Maven first");
       out.add(packageClasses(classes, cache));
     }
     return out;

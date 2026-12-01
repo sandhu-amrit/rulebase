@@ -57,7 +57,7 @@ public final class OdmLocator {
         }
       }
     } else {
-      Path home = Path.of(System.getProperty("user.home"));
+      Path home = odmkit.app.config.Paths.userHome();
       places.add(Path.of("/Applications/Eclipse.app"));
       places.add(home.resolve("eclipse"));
       places.add(Path.of("/opt/IBM/ODM96/studio"));

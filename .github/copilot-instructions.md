@@ -57,6 +57,8 @@ passes (with a JDK 17 or 21, and a UTF-8 locale such as `LC_ALL=C.UTF-8`: the fi
 ./mvnw -pl odmkit-core test -Dtest=BenchmarkTest -Dodmkit.bench=5000
 ```
 
+To check the whole program as a developer uses it, run `sh dev/e2e.sh` after `./mvnw verify`: it installs the release zip into a throwaway home folder and drives `odmkit mcp` over stdio through propose, approve, apply (with a BOM and XOM change), a failing build and undo, against the stand-in compiler and Maven.
+
 Anything built that can't be checked here (a real ODM install, Rule Designer, Windows, a live assistant) gets a row in `docs/UNTESTED.md`; remove the row once it has been checked.
 
 ### Golden answers

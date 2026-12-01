@@ -166,7 +166,7 @@ public final class Doctor {
         out.add(new Check(Status.WARN, "Reference " + i.name(), String.join("; ", i.problems()), "odmkit reference add " + i.name() + " <folder>, or odmkit reference remove " + i.name()));
       else out.add(new Check(Status.PASS, "Reference " + i.name(), i.version() + ", " + i.files() + " file(s), " + i.sections() + " section(s)" + (i.problems().isEmpty() ? "" : "; " + String.join("; ", i.problems())), null));
     }
-    Path home = Path.of(System.getProperty("user.home"));
+    Path home = odmkit.app.config.Paths.userHome();
     for (Path skills : List.of(home.resolve(".claude/skills"), home.resolve(".copilot/skills"), home.resolve(".agents/skills"))) {
       if (!Files.isDirectory(skills)) continue;
       try (var list = Files.list(skills)) {

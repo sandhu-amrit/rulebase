@@ -10,7 +10,7 @@ import tools.jackson.databind.node.ObjectNode;
 /** Copilot in VS Code: {@code code --add-mcp}, else the user {@code mcp.json}. */
 final class CopilotVsCodeConnector implements Connector {
   private static Path home() {
-    return Path.of(System.getProperty("user.home"));
+    return odmkit.app.config.Paths.userHome();
   }
 
   /** VS Code's user settings folder. */

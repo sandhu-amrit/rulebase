@@ -15,8 +15,16 @@ public final class Paths {
     return System.getProperty("os.name", "").toLowerCase(Locale.ROOT).startsWith("mac");
   }
 
-  private static Path userHome() {
-    return Path.of(System.getProperty("user.home"));
+  /**
+   * The user's home folder: $HOME where it is set (macOS, Linux), as the install and launcher scripts
+   * use it, so odmkit and its scripts always agree; Java's user.home otherwise (Windows). The system
+   * property odmkit.userHome overrides both (tests use it, so they never touch a real home folder).
+   */
+  public static Path userHome() {
+    String override = System.getProperty("odmkit.userHome");
+    if (override != null && !override.isBlank()) return Path.of(override);
+    String home = windows() ? null : env("HOME");
+    return Path.of(home != null ? home : System.getProperty("user.home"));
   }
 
   private static String env(String name) {
