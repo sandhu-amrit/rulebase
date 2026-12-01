@@ -36,6 +36,25 @@ class WindowsPathsTest {
     }
   }
 
+  static Path jdk(Path dir, String version, String implementor) throws Exception {
+    Files.createDirectories(dir.resolve("bin"));
+    Files.writeString(dir.resolve("bin/java"), "");
+    Files.writeString(dir.resolve("bin/java.exe"), "");
+    Files.writeString(dir.resolve("release"), "IMPLEMENTOR=\"" + implementor + "\"\nJAVA_VERSION=\"" + version + "\"\n");
+    return dir;
+  }
+
+  @Test
+  void anyJdk17FromAnyVendorIsFine(@TempDir Path dir) throws Exception {
+    Path odm = dir.resolve("IBM/ODM96/studio");
+    Files.createDirectories(odm);
+    Path semeru = jdk(dir.resolve("Java/ibm-semeru-open-jdk_x64_windows_21.0.10_7_openj9-0.57.0/jdk-21.0.10+7"), "21.0.10", "IBM Corporation");
+    assertEquals(null, odmkit.app.setup.DoctorAccess.unsuitableJdk(semeru, odm), "IBM Semeru 21 is a JDK like any other");
+    assertEquals("is Java 11", odmkit.app.setup.DoctorAccess.unsuitableJdk(jdk(dir.resolve("old"), "11.0.2", "Oracle"), odm));
+    assertEquals("is the JDK inside the ODM install", odmkit.app.setup.DoctorAccess.unsuitableJdk(jdk(dir.resolve("IBM/ODM96/jdk"), "21.0.1", "IBM Corporation"), odm));
+    assertEquals(null, odmkit.app.setup.DoctorAccess.unsuitableJdk(semeru, dir.resolve("ODM9.6RD")), "an ODM folder at the top of a drive doesn't claim the whole drive");
+  }
+
   @Test
   void theDownloadMarkCheckNeverThrows(@TempDir Path dir) throws Exception {
     Path launcher = dir.resolve("odmkit.cmd");

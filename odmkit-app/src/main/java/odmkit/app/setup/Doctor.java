@@ -30,7 +30,7 @@ public final class Doctor {
 
   public static List<Check> run(Config config) {
     List<Check> out = new ArrayList<>();
-    java(out);
+    java(out, config);
     program(out);
     folders(out);
     if (Paths.windows()) blocked(out);
@@ -44,7 +44,7 @@ public final class Doctor {
     return out;
   }
 
-  private static void java(List<Check> out) {
+  private static void java(List<Check> out, Config config) {
     int feature = Runtime.version().feature();
     String home = System.getProperty("java.home");
     if (feature < 17) {
@@ -52,26 +52,35 @@ public final class Doctor {
       return;
     }
     String javaHome = System.getenv("JAVA_HOME");
-    if (javaHome != null && looksLikeOdmJdk(Path.of(javaHome)))
+    String why = javaHome == null ? null : unsuitableJdk(Path.of(javaHome), config.odm.ruleDesigner == null ? null : Path.of(config.odm.ruleDesigner));
+    if (why != null)
       out.add(
           new Check(
               Status.WARN,
               "Java",
-              "JAVA_HOME points at an ODM-bundled JDK (" + javaHome + "); odmkit runs on " + home,
-              "Set ODMKIT_JAVA (or JAVA_HOME) to a JDK 17 or later"));
+              "JAVA_HOME (" + javaHome + ") " + why + "; odmkit runs on " + home,
+              "Set ODMKIT_JAVA (or JAVA_HOME) to a JDK 17 or later of your own"));
     else out.add(new Check(Status.PASS, "Java", "Java " + Runtime.version() + " at " + home, null));
   }
 
-  static boolean looksLikeOdmJdk(Path javaHome) {
-    String p = javaHome.toString().toLowerCase(Locale.ROOT);
-    if (p.contains("odm") || p.contains(java.io.File.separator + "ibm" + java.io.File.separator)) return true;
-    try {
-      Path release = javaHome.resolve("release");
-      return Files.exists(release) && Files.readString(release, StandardCharsets.UTF_8).contains("IMPLEMENTOR=\"IBM");
-    } catch (IOException e) {
-      return false;
+  /**
+   * Why JAVA_HOME shouldn't run odmkit, or null when it's fine: a Java older than 17, or the JDK that
+   * ships inside the ODM or Rule Designer install (kept for ODM, and replaced when ODM is). Any other
+   * JDK 17+ is fine, whoever makes it (IBM Semeru included).
+   */
+  static String unsuitableJdk(Path javaHome, Path odmInstall) {
+    Integer v = odmkit.odm.Jdks.version(javaHome);
+    if (v != null && v < 17) return "is Java " + v;
+    Path jh = javaHome.toAbsolutePath().normalize();
+    if (odmInstall != null) {
+      Path odm = odmInstall.toAbsolutePath().normalize();
+      Path parent = odm.getParent();
+      // Inside the install, or ODM's own jdk/jre beside its studio folder (<ODM_HOME>/jdk).
+      if (jh.startsWith(odm) || parent != null && (jh.startsWith(parent.resolve("jdk")) || jh.startsWith(parent.resolve("jre")))) return "is the JDK inside the ODM install";
     }
+    return null;
   }
+
 
   private static void program(List<Check> out) {
     Path installed = Launcher.installed();
