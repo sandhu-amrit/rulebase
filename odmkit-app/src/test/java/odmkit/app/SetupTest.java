@@ -76,6 +76,7 @@ class SetupTest {
     assertTrue(Files.readString(home.resolve(".claude.json")).contains("\"odmkit\""));
     assertTrue(Files.exists(home.resolve(".claude/skills/odmkit-ask/SKILL.md")));
     assertFalse(Files.exists(home.resolve(".copilot/skills/odmkit-ask")), "skills are installed once, not twice");
+    assertTrue(Files.readString(home.resolve(".copilot/mcp-config.json")).contains("\"odmkit\""), "Copilot's agent runtime gets the server too");
     String skill = Files.readString(home.resolve(".claude/skills/odmkit-ask/SKILL.md"));
     assertTrue(skill.contains("odmkit-version: \"" + Version.get() + "\""));
     List<Doctor.Check> checks = Doctor.run(config);

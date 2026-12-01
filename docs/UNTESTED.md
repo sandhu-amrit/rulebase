@@ -38,6 +38,7 @@ What has been built but not yet checked against a real IBM ODM install, Rule Des
 | 32 | 0.6 | Reading the XOM from compiled classes (the class-file reader) and from source, on a real XOM (Lombok, XSD-generated, nested classes) | Add a member backed by an existing getter of a real XOM |
 | 33 | 0.6 | Whether odmkit's direct BOM edits match what Rule Designer's "Update BOM from XOM" would produce | Make the same change both ways; compare |
 | 34 | 0.6 | On a real Windows install: `doctor`'s "downloaded from the internet" check reads the `Zone.Identifier` stream through `java.io.File` (tested on Linux with a stand-in file only) | Run `odmkit doctor` on a work laptop with odmkit installed from a downloaded zip, before and after Unblock-File |
+| 35 | 0.6 | Copilot's agent runtime file `~/.copilot/mcp-config.json`: odmkit writes `mcpServers.odmkit` as `type: local` with `tools: ["*"]` (the Copilot CLI form), keeping any fields VS Code's migration wrote | `odmkit setup --assistant copilot-vscode`, then ask Copilot for the decision services; compare with the entry VS Code's migration writes |
 
 ## Known gaps (built later)
 

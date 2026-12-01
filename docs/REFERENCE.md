@@ -192,6 +192,7 @@ An error sets `isError` and returns `{ "error": { "code", "message", … } }`, k
 | `<workspace>\.odmkit\id` | The workspace's id, so a moved or re-added workspace is recognised |
 | `<workspace>\.odmkit/config.yaml` | Optional: `decisionService`, `include`, `exclude` (project names), `locale`, `glossary` |
 | `<workspace>\.odmkit/glossary.yaml` | Optional: team words and what they mean in the vocabulary (`phrase`, `means`, `note`) |
+| Assistant connections | Claude Code: `~/.claude.json` (`mcpServers.odmkit`). Copilot in VS Code: VS Code's user `mcp.json` (`servers.odmkit`) and Copilot's agent runtime `~/.copilot/mcp-config.json` (`mcpServers.odmkit`); setup keeps both, uninstall removes both |
 | Assistant skills: `~/.claude/skills/odmkit-*` or `~/.copilot/skills/odmkit-*` | The procedure; installed in one of the two only, since Copilot reads both |
 | Reference pack folders | Yours: odmkit only reads them |
 
