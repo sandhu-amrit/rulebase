@@ -97,8 +97,7 @@ public final class Doctor {
   private static void blocked(List<Check> out) {
     Path launcher = Launcher.installed();
     if (launcher == null) return;
-    Path mark = Path.of(launcher + ":Zone.Identifier");
-    if (Files.exists(mark))
+    if (markedFromInternet(launcher))
       out.add(
           new Check(
               Status.WARN,
@@ -106,6 +105,20 @@ public final class Doctor {
               "the program files are marked as downloaded from the internet",
               "In PowerShell: Get-ChildItem -Recurse '" + launcher.getParent() + "' | Unblock-File"));
     else out.add(new Check(Status.PASS, "Blocked files", "not marked as downloaded", null));
+  }
+
+  /**
+   * Whether a file carries Windows' "downloaded from the internet" mark: an NTFS alternate data stream
+   * named {@code Zone.Identifier}. {@code Path.of} rejects the ':' in "file:Zone.Identifier" on Windows,
+   * so the stream is looked up through java.io.File, which passes the name to the file system as it is.
+   * Anything that can't be read counts as not marked: this check only ever warns.
+   */
+  static boolean markedFromInternet(Path file) {
+    try {
+      return new java.io.File(file.toString() + ":Zone.Identifier").exists();
+    } catch (RuntimeException e) {
+      return false;
+    }
   }
 
   private static void longPaths(List<Check> out, Config config) {

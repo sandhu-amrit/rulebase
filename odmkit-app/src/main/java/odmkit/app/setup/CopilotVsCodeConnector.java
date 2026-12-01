@@ -15,13 +15,9 @@ final class CopilotVsCodeConnector implements Connector {
 
   /** VS Code's user settings folder. */
   static Path userDir() {
-    if (Paths.windows()) {
-      String appData = System.getenv("APPDATA");
-      return (appData != null ? Path.of(appData) : home().resolve("AppData/Roaming")).resolve("Code").resolve("User");
-    }
+    if (Paths.windows()) return Paths.roamingAppData().resolve("Code").resolve("User");
     if (Paths.mac()) return home().resolve("Library/Application Support/Code/User");
-    String xdg = System.getenv("XDG_CONFIG_HOME");
-    return (xdg != null ? Path.of(xdg) : home().resolve(".config")).resolve("Code").resolve("User");
+    return Paths.xdgConfig().resolve("Code").resolve("User");
   }
 
   private static Path mcpFile() {

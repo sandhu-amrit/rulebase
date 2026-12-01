@@ -37,6 +37,7 @@ What has been built but not yet checked against a real IBM ODM install, Rule Des
 | 31 | 0.6 | The XOM build: Maven's `-q -DskipTests compile` in the scratch copy with the person's own Maven and settings (corporate repositories, offline) | Change the XOM's Java through odmkit at work; apply |
 | 32 | 0.6 | Reading the XOM from compiled classes (the class-file reader) and from source, on a real XOM (Lombok, XSD-generated, nested classes) | Add a member backed by an existing getter of a real XOM |
 | 33 | 0.6 | Whether odmkit's direct BOM edits match what Rule Designer's "Update BOM from XOM" would produce | Make the same change both ways; compare |
+| 34 | 0.6 | On a real Windows install: `doctor`'s "downloaded from the internet" check reads the `Zone.Identifier` stream through `java.io.File` (tested on Linux with a stand-in file only) | Run `odmkit doctor` on a work laptop with odmkit installed from a downloaded zip, before and after Unblock-File |
 
 ## Known gaps (built later)
 

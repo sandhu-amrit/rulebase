@@ -39,25 +39,43 @@ public final class Paths {
     return userHome().resolve("odmkit");
   }
 
+  /** True when the odmkit.userHome property redirects the home folder (tests): then nothing comes from the real environment's folders. */
+  static boolean redirected() {
+    String override = System.getProperty("odmkit.userHome");
+    return override != null && !override.isBlank();
+  }
+
+  /** %LOCALAPPDATA% on Windows, or its place under the (possibly redirected) home folder. */
+  static Path localAppData() {
+    String local = redirected() ? null : env("LOCALAPPDATA");
+    return local != null ? Path.of(local) : userHome().resolve("AppData").resolve("Local");
+  }
+
+  /** %APPDATA% on Windows (roaming settings, where VS Code keeps its own), or its place under the (possibly redirected) home folder. */
+  public static Path roamingAppData() {
+    String roaming = redirected() ? null : env("APPDATA");
+    return roaming != null ? Path.of(roaming) : userHome().resolve("AppData").resolve("Roaming");
+  }
+
+  /** $XDG_CONFIG_HOME on Linux, or ~/.config. */
+  public static Path xdgConfig() {
+    String xdg = redirected() ? null : env("XDG_CONFIG_HOME");
+    return xdg != null ? Path.of(xdg) : userHome().resolve(".config");
+  }
+
   /** The disposable index cache. */
   public static Path cache() {
     String override = env("ODMKIT_CACHE");
     if (override != null) return Path.of(override);
-    if (windows()) {
-      String local = env("LOCALAPPDATA");
-      return (local != null ? Path.of(local) : userHome().resolve("AppData/Local")).resolve("odmkit").resolve("cache");
-    }
+    if (windows()) return localAppData().resolve("odmkit").resolve("cache");
     if (mac()) return userHome().resolve("Library/Caches/odmkit");
-    String xdg = env("XDG_CACHE_HOME");
+    String xdg = redirected() ? null : env("XDG_CACHE_HOME");
     return (xdg != null ? Path.of(xdg) : userHome().resolve(".cache")).resolve("odmkit");
   }
 
   /** Where the program is installed. */
   public static Path programs() {
-    if (windows()) {
-      String local = env("LOCALAPPDATA");
-      return (local != null ? Path.of(local) : userHome().resolve("AppData/Local")).resolve("Programs").resolve("odmkit");
-    }
+    if (windows()) return localAppData().resolve("Programs").resolve("odmkit");
     return userHome().resolve(".local/share/odmkit");
   }
 
